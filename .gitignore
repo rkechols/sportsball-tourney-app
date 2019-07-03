@@ -1,0 +1,5 @@
+app.iml
+.idea/workspace.xml
+.gradle/*
+/build
+.externalNativeBuild
