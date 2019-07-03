@@ -1,11 +1,11 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.coordinatorlayout:coordinatorlayout:1.0.0@aar">
     <ANNOTATIONS>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/22f1261aa053deebde2ac763963d6669/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/69e47b7bbc5a08b6dcb0c628458c1822/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/22f1261aa053deebde2ac763963d6669/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/22f1261aa053deebde2ac763963d6669/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/69e47b7bbc5a08b6dcb0c628458c1822/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/69e47b7bbc5a08b6dcb0c628458c1822/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

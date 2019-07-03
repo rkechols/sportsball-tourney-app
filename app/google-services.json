@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "1075539376553",
+    "firebase_url": "https://sportsballtourney.firebaseio.com",
+    "project_id": "sportsballtourney",
+    "storage_bucket": "sportsballtourney.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1075539376553:android:af9932c66e1614f7",
+        "android_client_info": {
+          "package_name": "ss.virovitica.sportsballtourney"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1075539376553-3nsriu2i18f5hv8t65rqe5khijgpnatt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBC_112HEaAVKFsqhLo3GcllAoNIZzctL8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1075539376553-3nsriu2i18f5hv8t65rqe5khijgpnatt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

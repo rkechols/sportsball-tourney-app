@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.cursoradapter:cursoradapter:1.0.0@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/81e4eaa16bb2eb8d8afb9519e76e606b/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/81e4eaa16bb2eb8d8afb9519e76e606b/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/5ee3992ce172ea3834597de8ae03c8ef/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/5ee3992ce172ea3834597de8ae03c8ef/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

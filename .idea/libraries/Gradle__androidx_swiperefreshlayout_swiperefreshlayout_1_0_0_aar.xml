@@ -1,11 +1,11 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.swiperefreshlayout:swiperefreshlayout:1.0.0@aar">
     <ANNOTATIONS>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/301484a6abd7adb2288489410782cd15/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f41ee4e88e66511db5c449eb22c4a1f0/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/301484a6abd7adb2288489410782cd15/res" />
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/301484a6abd7adb2288489410782cd15/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f41ee4e88e66511db5c449eb22c4a1f0/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/f41ee4e88e66511db5c449eb22c4a1f0/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

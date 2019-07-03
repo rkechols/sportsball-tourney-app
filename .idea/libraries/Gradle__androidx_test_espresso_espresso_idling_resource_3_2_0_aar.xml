@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.test.espresso:espresso-idling-resource:3.2.0@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/1646c80026efe1a3df8b22e45fc127a1/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/1646c80026efe1a3df8b22e45fc127a1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/932e88d617881d990efeb8f6eb1badf8/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/932e88d617881d990efeb8f6eb1badf8/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>
