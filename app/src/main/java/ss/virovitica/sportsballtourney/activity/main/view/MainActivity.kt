@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.activity.main.view
 
+import android.content.Context
 import android.os.Bundle
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
@@ -11,9 +12,16 @@ import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import android.view.Menu
+import org.koin.android.ext.android.inject
+import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 
-class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigationItemSelectedListener {
+    //members
+    override val ctx: Context
+        get() = this
+    private val presenter: IMainPresenter by inject { parametersOf(this) }
 
     //***AppCompatActivity***//
 
