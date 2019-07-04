@@ -16,9 +16,12 @@ import ss.virovitica.sportsballtourney.activity.tournaments.presenter.ITournamen
 import ss.virovitica.sportsballtourney.adapter.TournamentRecyclerAdapter
 import ss.virovitica.sportsballtourney.dialog.LogoutDialog
 import ss.virovitica.sportsballtourney.dialog.LogoutDialog.Companion.LOGOUT_DIALOG
+import ss.virovitica.sportsballtourney.dialog.NewTournamentDialog
+import ss.virovitica.sportsballtourney.dialog.NewTournamentDialog.Companion.NEW_TOURNAMENT_DIALOG
+import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
-class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.Listener, ToolbarManager {
+class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.Listener, NewTournamentDialog.Listener, ToolbarManager {
     companion object {
         const val KEY_LOGGED_IN = "ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity.KEY_LOGGED_IN"
     }
@@ -46,20 +49,32 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
         //set up the RecyclerView
         tournamentRecycler.layoutManager = LinearLayoutManager(this)
         tournamentRecycler.adapter = adapter
+        //pull tournaments from the database
+        presenter.fetchTournaments()
     }
 
     override fun onBackPressed() { attemptLogout() }
 
+    //***ITournamentsView***//
+
+    override fun setTournaments(tournaments: List<Tournament>) { adapter.setTournaments(tournaments) }
+
     //***LogoutDialog.Listener***//
 
     override fun onLogout() { executeLogout() }
+
+    //***NewTournamentDialog.Listener***//
+
+    override fun onSubmit(tourneyName: String) {
+        presenter.makeTournament(tourneyName)
+    }
 
     //***ToolbarManager***//
 
     override fun logout() { attemptLogout() }
 
     override fun newTournament() {
-        toast("NEW TOURNAMENT BUTTON")
+        NewTournamentDialog(this).show(supportFragmentManager, NEW_TOURNAMENT_DIALOG)
     }
 
     //private

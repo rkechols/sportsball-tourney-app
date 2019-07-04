@@ -28,6 +28,7 @@
     <string name="logout">Log out</string>
     <string name="logout_confirm_message">Are you sure you want to log out?</string>
     <string name="logged_out">Logged out</string>
-    <string name="new_tournament">New tournament</string>
     <string name="all_tournaments">All Tournaments</string>
+    <string name="new_tournament">New tournament</string>
+    <string name="tournament_name">Tournament name</string>
 </resources>
