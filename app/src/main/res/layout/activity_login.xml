@@ -21,28 +21,23 @@
             <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/gap_small"
+                    android:padding="@dimen/gap_normal"
                     android:textSize="@dimen/text_large"
                     android:text="@string/app_name"/>
 
             <Button
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/gap_normal"
+                    android:layout_margin="@dimen/gap_extra_small"
+                    android:padding="@dimen/gap_large"
                     android:id="@+id/loginButton"
                     android:text="@string/login"/>
 
             <Button
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/gap_normal"
-                    android:id="@+id/registerButton"
-                    android:text="@string/new_user"/>
-
-            <Button
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/gap_normal"
+                    android:layout_margin="@dimen/gap_extra_small"
+                    android:padding="@dimen/gap_large"
                     android:id="@+id/guestButton"
                     android:text="@string/continue_as_guest"/>
 

@@ -1,6 +1,7 @@
 package ss.virovitica.sportsballtourney.activity.login.presenter
 
+import android.content.Intent
+
 interface ILoginPresenter {
-    fun attemptLogin(username: String, password: String)
-    fun attemptRegister(username: String, password: String)
+    fun buildLoginIntent(): Intent
 }

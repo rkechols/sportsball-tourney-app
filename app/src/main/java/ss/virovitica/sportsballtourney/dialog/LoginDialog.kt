@@ -40,7 +40,7 @@ class LoginDialog(private val listener: Listener): DialogFragment() {
             val username = dialog.usernameInput.editableText.toString()
             val password = dialog.passwordInput.editableText.toString()
             val thisContext = context
-            if(username == "" || password == "") thisContext?.toast(thisContext.getString(R.string.empty_field))
+            if(username == "" || password == "") thisContext?.toast(R.string.empty_field)
             else {
                 listener.onLogin(username, password)
                 dialog.dismiss()
