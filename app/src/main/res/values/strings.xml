@@ -26,6 +26,7 @@
     <string name="empty_field">Please fill all required fields</string>
     <string name="password_mismatch">Password doesn\'t match</string>
     <string name="logout">Log out</string>
+    <string name="logout_confirm_message">Are you sure you want to log out?</string>
     <string name="logged_out">Logged out</string>
     <string name="new_tournament">New tournament</string>
     <string name="all_tournaments">All Tournaments</string>

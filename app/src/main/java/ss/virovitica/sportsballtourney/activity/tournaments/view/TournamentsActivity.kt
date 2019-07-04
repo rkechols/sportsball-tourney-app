@@ -14,9 +14,11 @@ import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.login.view.LoginActivity
 import ss.virovitica.sportsballtourney.activity.tournaments.presenter.ITournamentsPresenter
 import ss.virovitica.sportsballtourney.adapter.TournamentRecyclerAdapter
+import ss.virovitica.sportsballtourney.dialog.LogoutDialog
+import ss.virovitica.sportsballtourney.dialog.LogoutDialog.Companion.LOGOUT_DIALOG
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
-class TournamentsActivity: AppCompatActivity(), ITournamentsView, ToolbarManager {
+class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.Listener, ToolbarManager {
     companion object {
         const val KEY_LOGGED_IN = "ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity.KEY_LOGGED_IN"
     }
@@ -46,16 +48,30 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, ToolbarManager
         tournamentRecycler.adapter = adapter
     }
 
+    override fun onBackPressed() { attemptLogout() }
+
+    //***LogoutDialog.Listener***//
+
+    override fun onLogout() { executeLogout() }
+
     //***ToolbarManager***//
 
-    override fun logout() {
+    override fun logout() { attemptLogout() }
+
+    override fun newTournament() {
+        toast("NEW TOURNAMENT BUTTON")
+    }
+
+    //private
+
+    private fun attemptLogout() {
+        LogoutDialog(this).show(supportFragmentManager, LOGOUT_DIALOG)
+    }
+
+    private fun executeLogout() {
         authUI.signOut(this).addOnCompleteListener {
             startActivity(intentFor<LoginActivity>().clearTop())
             toast(R.string.logged_out)
         }
-    }
-
-    override fun newTournament() {
-        toast("NEW TOURNAMENT BUTTON")
     }
 }
