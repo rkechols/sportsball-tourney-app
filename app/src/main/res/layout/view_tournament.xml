@@ -5,6 +5,29 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-    <!-- TODO -->
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/gap_extra_small">
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/gap_small"
+                android:layout_toStartOf="@id/inProgressText"
+                android:layout_toLeftOf="@id/inProgressText"
+                android:textSize="@dimen/text_normal"
+                android:id="@+id/tournamentNameText"/>
+
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/gap_small"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:textSize="@dimen/text_normal"
+                android:id="@+id/inProgressText"/>
+
+    </RelativeLayout>
 
 </LinearLayout>

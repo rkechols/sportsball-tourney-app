@@ -48,7 +48,6 @@ class LoginActivity: AppCompatActivity(), ILoginView, ToolbarManager {
         if (requestCode == RC_SIGN_IN) { //firebase login/register ended
             if (resultCode == Activity.RESULT_OK) { //successfully signed in
                 startActivity<TournamentsActivity>(KEY_LOGGED_IN to true)
-                //val user = FirebaseAuth.getInstance().currentUser //TODO: use this somewhere
             }
             /* else: Sign in failed.
             If response is null the user canceled the sign-in flow using the back button.

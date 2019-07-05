@@ -1,6 +1,7 @@
 package ss.virovitica.sportsballtourney.di
 
 import com.firebase.ui.auth.AuthUI
+import com.google.firebase.auth.FirebaseAuth
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.koin.experimental.builder.singleBy
@@ -20,6 +21,7 @@ import ss.virovitica.sportsballtourney.database.ILiveDatabase
 
 val authModule = module {
     single { AuthUI.getInstance() }
+    single { FirebaseAuth.getInstance() }
 }
 
 val databaseModule = module {
@@ -29,7 +31,7 @@ val databaseModule = module {
 
 val activityModule = module {
     factory<ILoginPresenter> { (view: ILoginView) -> LoginPresenter(view, get()) }
-    factory<ITournamentsPresenter> { (view: ITournamentsView) -> TournamentsPresenter(view, get()) }
+    factory<ITournamentsPresenter> { (view: ITournamentsView) -> TournamentsPresenter(view, get(), get()) }
     factory<IMainPresenter> { (view: IMainView) -> MainPresenter(view) }
     //TODO: add other activities' things
 }

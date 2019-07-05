@@ -1,4 +1,8 @@
 package ss.virovitica.sportsballtourney.model
 
-class User {
+data class User(val userID: String, val name: String) {
+    constructor(): this(ANONYMOUS, ANONYMOUS)
+    companion object {
+        const val ANONYMOUS = "Anonymous"
+    }
 }

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import kotlinx.android.synthetic.main.view_tournament.view.*
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Tournament
@@ -35,11 +36,17 @@ class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.
         //functions
         internal fun bind(tournament: Tournament) {
             context = itemView.context
-            //set fields //TODO
-            //itemView.titleText.text = tournament.title
+            //set fields
+            itemView.tournamentNameText.text = tournament.name
+            itemView.inProgressText.text =
+                if(!tournament.started) context.getString(R.string.not_started)
+                else {
+                    if(!tournament.finished) context.getString(R.string.in_progress)
+                    else context.getString(R.string.finished)
+                }
         }
         override fun onClick(view: View) {
-            //TODO:
+            //TODO: open main activity with the given tournament
             context.toast("CLICK")
         }
     }
