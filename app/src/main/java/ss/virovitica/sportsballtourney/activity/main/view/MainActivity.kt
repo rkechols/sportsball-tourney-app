@@ -63,7 +63,12 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
         navView.setNavigationItemSelectedListener(this)
-        navView.setCheckedItem(R.id.nav_matches) //switch to the Matches fragment
+        //switch to the first fragment
+        if (savedInstanceState == null) {
+            navView.setCheckedItem(R.id.nav_matches)
+            navView.menu.performIdentifierAction(R.id.nav_matches, 0)
+        }
+
     }
 
     override fun onBackPressed() {
