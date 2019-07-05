@@ -23,10 +23,6 @@ import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
 class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.Listener, NewTournamentDialog.Listener, ToolbarManager, LogoutManager {
-    companion object {
-        const val KEY_LOGGED_IN = "ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity.KEY_LOGGED_IN"
-    }
-
     //members
     override val ctx: Context
         get() = this
@@ -46,8 +42,6 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tournaments)
-        //get stuff from the intent
-        presenter.loggedIn = intent.getBooleanExtra(KEY_LOGGED_IN, false)
         //set up the toolbar
         initToolbarTournaments(presenter.loggedIn)
         toolbarTitle = getString(R.string.all_tournaments)

@@ -14,7 +14,6 @@ import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.login.presenter.ILoginPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
-import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity.Companion.KEY_LOGGED_IN
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
 class LoginActivity: AppCompatActivity(), ILoginView, ToolbarManager {
@@ -41,13 +40,13 @@ class LoginActivity: AppCompatActivity(), ILoginView, ToolbarManager {
         loginButton.setOnClickListener { //opens firebase login/register screen
             startActivityForResult(presenter.buildLoginIntent(), RC_SIGN_IN)
         }
-        guestButton.setOnClickListener { startActivity<TournamentsActivity>(KEY_LOGGED_IN to false) }
+        guestButton.setOnClickListener { startActivity<TournamentsActivity>() }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == RC_SIGN_IN) { //firebase login/register ended
             if (resultCode == Activity.RESULT_OK) { //successfully signed in
-                startActivity<TournamentsActivity>(KEY_LOGGED_IN to true)
+                startActivity<TournamentsActivity>()
             }
             /* else: Sign in failed.
             If response is null the user canceled the sign-in flow using the back button.

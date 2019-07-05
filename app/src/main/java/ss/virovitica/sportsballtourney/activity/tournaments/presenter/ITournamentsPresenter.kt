@@ -1,7 +1,7 @@
 package ss.virovitica.sportsballtourney.activity.tournaments.presenter
 
 interface ITournamentsPresenter {
-    var loggedIn: Boolean
+    val loggedIn: Boolean
     fun fetchTournaments()
     fun makeTournament(tourneyName: String)
 }

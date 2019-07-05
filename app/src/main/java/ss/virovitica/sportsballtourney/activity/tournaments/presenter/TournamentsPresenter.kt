@@ -11,7 +11,8 @@ import ss.virovitica.sportsballtourney.model.Tournament
 class TournamentsPresenter(private val view: ITournamentsView, private val database: ILiveDatabase, private val auth: FirebaseAuth):
     ITournamentsPresenter, ILiveDatabase.Listener {
     //members
-    override var loggedIn = false
+    override val loggedIn
+        get() = (auth.currentUser != null)
 
     //functions
 
