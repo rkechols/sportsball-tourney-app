@@ -10,14 +10,12 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
-import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
-import kotlinx.android.synthetic.main.nav_header_main.*
 import kotlinx.android.synthetic.main.nav_header_main.view.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
@@ -29,7 +27,7 @@ import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment
 import ss.virovitica.sportsballtourney.fragment.teams.TeamsFragment
-import ss.virovitica.sportsballtourney.fragment.tournamentinfo.TournamentInfoFragment
+import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment
 import ss.virovitica.sportsballtourney.model.User
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 
@@ -122,7 +120,9 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         when (item.itemId) {
             R.id.nav_matches -> { switchToFragment(supportFragmentManager, MatchesFragment()) }
             R.id.nav_teams -> { switchToFragment(supportFragmentManager, TeamsFragment()) }
-            R.id.nav_tourney_details -> { switchToFragment(supportFragmentManager, TournamentInfoFragment()) }
+            R.id.nav_tourney_details -> { switchToFragment(supportFragmentManager,
+                TournamentInfoFragment()
+            ) }
             R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
         val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)

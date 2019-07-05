@@ -39,8 +39,14 @@
     <string name="not_started">not yet started</string>
     <string name="in_progress">in progress</string>
     <string name="finished">finished</string>
-
     <string name="teams">Teams</string>
     <string name="matches">Matches</string>
     <string name="tourney_details">Tourney Details</string>
+
+    <string name="delete_tournament">Delete Tournament</string>
+    <string name="start_tournament">Start Tournament</string>
+    <string name="managing_users">Managing users</string>
+    <string name="edit_users">Edit Users</string>
+    <string name="request_to_be_a_manager">Request to be a manager</string>
+    <string name="edit_teams">Edit Teams</string>
 </resources>

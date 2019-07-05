@@ -16,6 +16,9 @@ import ss.virovitica.sportsballtourney.activity.tournaments.presenter.Tournament
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
 import ss.virovitica.sportsballtourney.database.FirebaseDao
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
+import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
+import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.TournamentInfoPresenter
+import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
 
 //activities
 
@@ -36,5 +39,10 @@ val activityModule = module {
     //TODO: add other activities' things
 }
 
+val fragmentModule = module {
+    factory<ITournamentInfoPresenter> { (view: ITournamentInfoView) -> TournamentInfoPresenter(view, get()) }
+    //TODO: add other fragments' things
+}
+
 //component
-val appComponent: List<Module> = listOf(authModule, databaseModule, activityModule)
+val appComponent: List<Module> = listOf(authModule, databaseModule, activityModule, fragmentModule)
