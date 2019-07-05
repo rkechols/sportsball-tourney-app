@@ -10,10 +10,11 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
+import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
-import kotlinx.android.synthetic.main.content_main.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.toast
@@ -22,6 +23,8 @@ import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
+import ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment
+import ss.virovitica.sportsballtourney.fragment.teams.TeamsFragment
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.TournamentInfoFragment
 import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
@@ -49,8 +52,6 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         val tournamentID = intent.getStringExtra(KEY_TOURNAMENT_ID)
         presenter.setTournament(tournamentID)
         //set up the toolbar
-        //val toolbar: Toolbar = findViewById(R.id.mainToolbar)
-        mainToolbar.title = "My tourney"
         setSupportActionBar(mainToolbar)
         //set up the floating button
         floatingButton.setOnClickListener { view ->
@@ -58,17 +59,15 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
                 .setAction("Action", null).show()
         }
         //set up the drawer
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
-        val navView: NavigationView = findViewById(R.id.nav_view)
         val toggle = ActionBarDrawerToggle(this, drawerLayout, mainToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
         navView.setNavigationItemSelectedListener(this)
-
+        navView.setCheckedItem(R.id.nav_matches) //switch to the Matches fragment
     }
 
     override fun onBackPressed() {
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
+        val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
@@ -77,7 +76,6 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.main_toolbar, menu)
         return true
     }
@@ -107,24 +105,22 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     //***OnNavigationItemSelectedListener***//
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        val fm = supportFragmentManager
-        val currentFragment = fm.findFragmentById(R.id.fragmentHolder)
         when (item.itemId) {
-            R.id.nav_teams -> {
-                toast("teams")
-            }
-            R.id.nav_matches -> {
-                toast("matches")
-            }
-            R.id.nav_tourney_details -> {
-                if(currentFragment != null) fm.beginTransaction().remove(currentFragment).commit()
-                val newFragment = TournamentInfoFragment()
-                fm.beginTransaction().add(R.id.fragmentHolder, newFragment).commit()
-            }
+            R.id.nav_matches -> { switchToFragment(supportFragmentManager, MatchesFragment()) }
+            R.id.nav_teams -> { switchToFragment(supportFragmentManager, TeamsFragment()) }
+            R.id.nav_tourney_details -> { switchToFragment(supportFragmentManager, TournamentInfoFragment()) }
             R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
+        val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
         drawerLayout.closeDrawer(GravityCompat.START)
         return true
+    }
+
+    //private
+
+    private fun switchToFragment(fm: FragmentManager, newFragment: Fragment) {
+        val currentFragment = fm.findFragmentById(R.id.fragmentHolder)
+        if(currentFragment != null) fm.beginTransaction().remove(currentFragment).commit()
+        fm.beginTransaction().add(R.id.fragmentHolder, newFragment).commit()
     }
 }

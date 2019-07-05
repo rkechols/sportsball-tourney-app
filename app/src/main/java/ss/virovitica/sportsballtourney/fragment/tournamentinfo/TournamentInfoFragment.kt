@@ -23,6 +23,6 @@ class TournamentInfoFragment: Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        testText.text = "POTATO"
+        testText.text = "Tournament info"
     }
 }
