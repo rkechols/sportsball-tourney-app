@@ -22,7 +22,7 @@
 
     </group>
 
-    <item android:title="Test title">
+    <item android:title="Test title"> <!-- TODO -->
         <menu>
             <item android:id="@+id/nav_all_tournaments"
                   android:icon="@drawable/ic_menu_share"

@@ -7,6 +7,8 @@ import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.utility.detail
+import ss.virovitica.sportsballtourney.utility.safeDisplayName
 
 class TournamentsPresenter(private val view: ITournamentsView, private val database: ILiveDatabase, private val auth: FirebaseAuth):
     ITournamentsPresenter, ILiveDatabase.Listener {
@@ -30,7 +32,7 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
             return
         }
         val newTournament = Tournament(tourneyName)
-        newTournament.addManager(user.uid, user.displayName)
+        newTournament.addManager(user.uid, user.safeDisplayName, user.detail)
         database.addTournament(newTournament)
     }
 

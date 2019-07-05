@@ -45,11 +45,11 @@ class Tournament(val name: String) {
         return true
     }
 
-    fun addManager(managerID: String, managerName: String?): Boolean {
+    fun addManager(managerID: String, managerName: String, detail: String): Boolean {
         for (user in managers) {
             if (user.userID == managerID) return false
         }
-        managers.add(User(managerID, managerName ?: ANONYMOUS))
+        managers.add(User(managerID, managerName, detail))
         return true
     }
 }

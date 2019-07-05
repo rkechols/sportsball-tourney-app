@@ -10,11 +10,14 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
+import kotlinx.android.synthetic.main.nav_header_main.*
+import kotlinx.android.synthetic.main.nav_header_main.view.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.toast
@@ -26,7 +29,7 @@ import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActi
 import ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment
 import ss.virovitica.sportsballtourney.fragment.teams.TeamsFragment
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.TournamentInfoFragment
-import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.model.User
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 
 class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigationItemSelectedListener, LogoutManager {
@@ -68,11 +71,12 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
             navView.setCheckedItem(R.id.nav_matches)
             navView.menu.performIdentifierAction(R.id.nav_matches, 0)
         }
-
+        //load user data into the drawer header
+        presenter.getUserDetails()
     }
 
     override fun onBackPressed() {
-        val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
+        //val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
@@ -101,10 +105,13 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
 
     //***IMainView***//
 
-    override fun setTournament(tournament: Tournament) {
-        toast("fill views")
-        //mainText.text = tournament.id
-        mainToolbar.title = tournament.name
+    override fun setToolbarTitle(title: String) {
+        mainToolbar.title = title
+    }
+
+    override fun setUserDetails(user: User) {
+        navView.getHeaderView(0).usernameText.text = user.name
+        navView.getHeaderView(0).userDetailText.text = user.detail
     }
 
     //***OnNavigationItemSelectedListener***//
