@@ -22,6 +22,7 @@ import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
+import ss.virovitica.sportsballtourney.fragment.tournamentinfo.TournamentInfoFragment
 import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 
@@ -96,16 +97,18 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     }
 
     //***IMainView***//
+
     override fun setTournament(tournament: Tournament) {
         toast("fill views")
-        mainText.text = tournament.id
+        //mainText.text = tournament.id
         mainToolbar.title = tournament.name
     }
 
     //***OnNavigationItemSelectedListener***//
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        // Handle navigation view item clicks here.
+        val fm = supportFragmentManager
+        val currentFragment = fm.findFragmentById(R.id.fragmentHolder)
         when (item.itemId) {
             R.id.nav_teams -> {
                 toast("teams")
@@ -114,7 +117,9 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
                 toast("matches")
             }
             R.id.nav_tourney_details -> {
-                toast("details")
+                if(currentFragment != null) fm.beginTransaction().remove(currentFragment).commit()
+                val newFragment = TournamentInfoFragment()
+                fm.beginTransaction().add(R.id.fragmentHolder, newFragment).commit()
             }
             R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
