@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.firebase.ui.auth.AuthUI
@@ -12,17 +13,16 @@ import org.jetbrains.anko.*
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
-import ss.virovitica.sportsballtourney.activity.login.view.LoginActivity
 import ss.virovitica.sportsballtourney.activity.tournaments.presenter.ITournamentsPresenter
 import ss.virovitica.sportsballtourney.adapter.TournamentRecyclerAdapter
 import ss.virovitica.sportsballtourney.dialog.LogoutDialog
-import ss.virovitica.sportsballtourney.dialog.LogoutDialog.Companion.LOGOUT_DIALOG
 import ss.virovitica.sportsballtourney.dialog.NewTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.NewTournamentDialog.Companion.NEW_TOURNAMENT_DIALOG
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
-class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.Listener, NewTournamentDialog.Listener, ToolbarManager {
+class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.Listener, NewTournamentDialog.Listener, ToolbarManager, LogoutManager {
     companion object {
         const val KEY_LOGGED_IN = "ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity.KEY_LOGGED_IN"
     }
@@ -32,8 +32,12 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
     private val presenter: ITournamentsPresenter by inject { parametersOf(this) }
-    private val authUI: AuthUI by inject()
     private val adapter = TournamentRecyclerAdapter()
+    override val context: Context
+        get() = this
+    override val fragmentManager: FragmentManager
+        get() = supportFragmentManager
+    override val authUI: AuthUI by inject()
 
     //functions
 
@@ -61,10 +65,6 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
 
     override fun setTournaments(tournaments: List<Tournament>) { adapter.setTournaments(tournaments) }
 
-    //***LogoutDialog.Listener***//
-
-    override fun onLogout() { executeLogout() }
-
     //***NewTournamentDialog.Listener***//
 
     override fun onSubmit(tourneyName: String) {
@@ -77,18 +77,5 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
 
     override fun newTournament() {
         NewTournamentDialog(this).show(supportFragmentManager, NEW_TOURNAMENT_DIALOG)
-    }
-
-    //private
-
-    private fun attemptLogout() {
-        LogoutDialog(this).show(supportFragmentManager, LOGOUT_DIALOG)
-    }
-
-    private fun executeLogout() {
-        authUI.signOut(this).addOnCompleteListener {
-            startActivity(intentFor<LoginActivity>().clearTop())
-            toast(R.string.logged_out)
-        }
     }
 }

@@ -6,8 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.view_tournament.view.*
-import org.jetbrains.anko.toast
+import org.jetbrains.anko.startActivity
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.main.view.MainActivity
+import ss.virovitica.sportsballtourney.activity.main.view.MainActivity.Companion.KEY_TOURNAMENT_ID
 import ss.virovitica.sportsballtourney.model.Tournament
 
 class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.TournamentHolder>() {
@@ -32,9 +34,11 @@ class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.
 
         //members
         private lateinit var context: Context
+        private lateinit var tournament: Tournament
 
         //functions
         internal fun bind(tournament: Tournament) {
+            this.tournament = tournament
             context = itemView.context
             //set fields
             itemView.tournamentNameText.text = tournament.name
@@ -46,8 +50,7 @@ class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.
                 }
         }
         override fun onClick(view: View) {
-            //TODO: open main activity with the given tournament
-            context.toast("CLICK")
+            context.startActivity<MainActivity>(KEY_TOURNAMENT_ID to tournament.id)
         }
     }
 }

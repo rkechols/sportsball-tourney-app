@@ -2,7 +2,6 @@ package ss.virovitica.sportsballtourney.activity.main.view
 
 import android.content.Context
 import android.os.Bundle
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 import androidx.core.view.GravityCompat
 import androidx.appcompat.app.ActionBarDrawerToggle
@@ -12,41 +11,60 @@ import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import android.view.Menu
+import androidx.fragment.app.FragmentManager
+import com.firebase.ui.auth.AuthUI
+import kotlinx.android.synthetic.main.app_bar_main.*
+import kotlinx.android.synthetic.main.content_main.*
+import org.jetbrains.anko.clearTop
+import org.jetbrains.anko.intentFor
+import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
+import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
+import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 
-class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigationItemSelectedListener {
+class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigationItemSelectedListener, LogoutManager {
+    companion object {
+        const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.activity.main.view.MainActivity.KEY_TOURNAMENT_ID"
+    }
     //members
     override val ctx: Context
         get() = this
     private val presenter: IMainPresenter by inject { parametersOf(this) }
+    override val context: Context
+        get() = this
+    override val fragmentManager: FragmentManager
+        get() = supportFragmentManager
+    override val authUI: AuthUI by inject()
 
     //***AppCompatActivity***//
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        //get info from the intent
+        val tournamentID = intent.getStringExtra(KEY_TOURNAMENT_ID)
+        presenter.setTournament(tournamentID)
+        mainText.text = tournamentID ?: "NULL"
+        //set up the toolbar
         val toolbar: Toolbar = findViewById(R.id.toolbar)
+        toolbar.title = "My tourney"
         setSupportActionBar(toolbar)
-
-        val fab: FloatingActionButton = findViewById(R.id.fab)
-        fab.setOnClickListener { view ->
+        //set up the floating button
+        floatingButton.setOnClickListener { view ->
             Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
                 .setAction("Action", null).show()
         }
+        //set up the drawer
         val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
         val navView: NavigationView = findViewById(R.id.nav_view)
-        val toggle = ActionBarDrawerToggle(
-            this, drawerLayout, toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
+        val toggle = ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
-
         navView.setNavigationItemSelectedListener(this)
+
     }
 
     override fun onBackPressed() {
@@ -60,16 +78,20 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.main, menu)
+        menuInflater.inflate(R.menu.main_toolbar, menu)
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         return when (item.itemId) {
-            R.id.action_settings -> true
+            R.id.action_settings -> {
+                toast("test")
+                true
+            }
+            R.id.action_logout -> {
+                attemptLogout()
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -79,24 +101,16 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         // Handle navigation view item clicks here.
         when (item.itemId) {
-            R.id.nav_home -> {
-                // Handle the camera action
+            R.id.nav_teams -> {
+                toast("teams")
             }
-            R.id.nav_gallery -> {
-
+            R.id.nav_matches -> {
+                toast("matches")
             }
-            R.id.nav_slideshow -> {
-
+            R.id.nav_tourney_details -> {
+                toast("details")
             }
-            R.id.nav_tools -> {
-
-            }
-            R.id.nav_share -> {
-
-            }
-            R.id.nav_send -> {
-
-            }
+            R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
         val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
         drawerLayout.closeDrawer(GravityCompat.START)

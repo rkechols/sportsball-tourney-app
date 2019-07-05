@@ -39,8 +39,8 @@ interface ToolbarManager {
     }*/
 
     fun initToolbarTournaments(loggedIn: Boolean){
-        if(loggedIn) { toolbar.inflateMenu(R.menu.menu_tournaments_toolbar) }
-        else { toolbar.inflateMenu(R.menu.menu_tournaments_toolbar_guest) }
+        if(loggedIn) { toolbar.inflateMenu(R.menu.tournaments_toolbar) }
+        else { toolbar.inflateMenu(R.menu.tournaments_toolbar_guest) }
         toolbar.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.action_logout -> logout()

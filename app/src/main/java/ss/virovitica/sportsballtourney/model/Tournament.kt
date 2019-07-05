@@ -10,6 +10,7 @@ class Tournament(val name: String) {
         private const val TOURNAMENT_SIZE = 16
     }
     //members
+    val id = UUID.randomUUID().toString()
     val teamIDs: MutableList<String> = LinkedList()
     val matchIDs: MutableList<String> = LinkedList()
     val managers: MutableList<User> = LinkedList()

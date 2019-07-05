@@ -36,4 +36,8 @@
     <string name="not_started">not yet started</string>
     <string name="in_progress">in progress</string>
     <string name="finished">finished</string>
+
+    <string name="teams">Teams</string>
+    <string name="matches">Matches</string>
+    <string name="tourney_details">Tourney Details</string>
 </resources>
