@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.firebase.ui.auth.AuthUI
 import kotlinx.android.synthetic.main.activity_tournaments.*
@@ -48,6 +49,7 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
         toolbarTitle = getString(R.string.all_tournaments)
         //set up the RecyclerView
         tournamentRecycler.layoutManager = LinearLayoutManager(this)
+        tournamentRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         tournamentRecycler.adapter = adapter
         //pull tournaments from the database
         presenter.fetchTournaments()

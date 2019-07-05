@@ -31,8 +31,7 @@ class FirebaseDao: ILiveDatabase {
                 val newTournaments = LinkedList<Tournament>()
                 data.children.forEach {
                     val tournament = it.getValue(Tournament::class.java)
-                    println("wait")
-                    //newTournaments.add(it.value as Tournament)
+                    if(tournament != null) newTournaments.add(tournament)
                 }
                 listener.tournamentsUpdate(newTournaments)
             }
