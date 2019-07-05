@@ -5,6 +5,7 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
+import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Tournament
 import java.util.*
 
@@ -21,7 +22,7 @@ class FirebaseDao: ILiveDatabase {
         table.push().setValue(tournament)
     }
 
-    override fun getTournaments(listener: ILiveDatabase.Listener) {
+    override fun getAllTournaments(listener: ILiveDatabase.Listener) {
         val table = database.getReference(TOURNAMENT_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
@@ -33,7 +34,28 @@ class FirebaseDao: ILiveDatabase {
                     val tournament = it.getValue(Tournament::class.java)
                     if(tournament != null) newTournaments.add(tournament)
                 }
-                listener.tournamentsUpdate(newTournaments)
+                listener.tournamentsAllUpdate(newTournaments)
+            }
+        })
+    }
+
+    override fun getTournament(listener: ILiveDatabase.Listener, tournamentID: String) {
+        val table = database.getReference(TOURNAMENT_TABLE)
+        table.addValueEventListener(object: ValueEventListener {
+            override fun onCancelled(e: DatabaseError) {
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                listener.dataError(R.string.database_error)
+            }
+            override fun onDataChange(data: DataSnapshot) {
+                var success = false
+                data.children.forEach {
+                    val tournament = it.getValue(Tournament::class.java)
+                    if(tournament != null && tournament.id == tournamentID) {
+                        listener.tournamentUpdate(tournament)
+                        success = true
+                    }
+                }
+                if(!success) listener.dataError(R.string.tournament_not_found)
             }
         })
     }

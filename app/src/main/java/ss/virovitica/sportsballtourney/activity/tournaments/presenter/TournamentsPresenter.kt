@@ -19,7 +19,7 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
     //***ITournamentsPresenter***//
 
     override fun fetchTournaments() {
-        database.getTournaments(this)
+        database.getAllTournaments(this)
     }
 
     override fun makeTournament(tourneyName: String) {
@@ -36,7 +36,7 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
 
     //***ILiveDatabase.Listener***//
 
-    override fun tournamentsUpdate(tournaments: List<Tournament>) {
+    override fun tournamentsAllUpdate(tournaments: List<Tournament>) {
         view.setTournaments(tournaments)
     }
 }

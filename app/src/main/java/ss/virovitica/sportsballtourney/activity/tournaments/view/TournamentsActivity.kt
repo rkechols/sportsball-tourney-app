@@ -26,7 +26,7 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
     //members
     override val ctx: Context
         get() = this
-    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
+    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: ITournamentsPresenter by inject { parametersOf(this) }
     private val adapter = TournamentRecyclerAdapter()
     override val context: Context

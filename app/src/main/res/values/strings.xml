@@ -8,6 +8,9 @@
     <string name="action_settings">Settings</string>
     <string name="unknown_option">Error: unknown option</string>
     <string name="please_login">Error: please login</string>
+    <string name="database_error">Error: could not reach server</string>
+    <string name="tournament_not_found">Error: tournament not found</string>
+    <string name="no_tournament">Error: no tournament selected</string>
 
     <string name="menu_home">Home</string>
     <string name="menu_gallery">Gallery</string>

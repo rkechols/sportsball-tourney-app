@@ -9,7 +9,6 @@ import android.view.MenuItem
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 import android.view.Menu
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
@@ -23,6 +22,7 @@ import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
+import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
 
 class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigationItemSelectedListener, LogoutManager {
@@ -47,11 +47,10 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         //get info from the intent
         val tournamentID = intent.getStringExtra(KEY_TOURNAMENT_ID)
         presenter.setTournament(tournamentID)
-        mainText.text = tournamentID ?: "NULL"
         //set up the toolbar
-        val toolbar: Toolbar = findViewById(R.id.toolbar)
-        toolbar.title = "My tourney"
-        setSupportActionBar(toolbar)
+        //val toolbar: Toolbar = findViewById(R.id.mainToolbar)
+        mainToolbar.title = "My tourney"
+        setSupportActionBar(mainToolbar)
         //set up the floating button
         floatingButton.setOnClickListener { view ->
             Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
@@ -60,7 +59,7 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         //set up the drawer
         val drawerLayout: DrawerLayout = findViewById(R.id.drawer_layout)
         val navView: NavigationView = findViewById(R.id.nav_view)
-        val toggle = ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
+        val toggle = ActionBarDrawerToggle(this, drawerLayout, mainToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
         navView.setNavigationItemSelectedListener(this)
@@ -94,6 +93,13 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
             }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    //***IMainView***//
+    override fun setTournament(tournament: Tournament) {
+        toast("fill views")
+        mainText.text = tournament.id
+        mainToolbar.title = tournament.name
     }
 
     //***OnNavigationItemSelectedListener***//
