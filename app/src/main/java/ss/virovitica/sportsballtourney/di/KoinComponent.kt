@@ -30,7 +30,7 @@ val databaseModule = module {
 }
 
 val activityModule = module {
-    factory<ILoginPresenter> { (view: ILoginView) -> LoginPresenter(view, get()) }
+    factory<ILoginPresenter> { (view: ILoginView) -> LoginPresenter(view, get(), get()) }
     factory<ITournamentsPresenter> { (view: ITournamentsView) -> TournamentsPresenter(view, get(), get()) }
     factory<IMainPresenter> { (view: IMainView) -> MainPresenter(view) }
     //TODO: add other activities' things

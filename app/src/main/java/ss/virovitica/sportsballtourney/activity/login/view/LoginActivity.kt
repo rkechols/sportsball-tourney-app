@@ -43,6 +43,11 @@ class LoginActivity: AppCompatActivity(), ILoginView, ToolbarManager {
         guestButton.setOnClickListener { startActivity<TournamentsActivity>() }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if(presenter.loggedIn) startActivity<TournamentsActivity>()
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == RC_SIGN_IN) { //firebase login/register ended
             if (resultCode == Activity.RESULT_OK) { //successfully signed in
