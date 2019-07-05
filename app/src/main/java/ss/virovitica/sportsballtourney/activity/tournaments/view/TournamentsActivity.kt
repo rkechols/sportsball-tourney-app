@@ -8,6 +8,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.firebase.ui.auth.AuthUI
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.android.synthetic.main.activity_tournaments.*
 import org.jetbrains.anko.*
 import org.koin.android.ext.android.inject
@@ -34,6 +35,7 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
     override val fragmentManager: FragmentManager
         get() = supportFragmentManager
     override val authUI: AuthUI by inject()
+    override val auth: FirebaseAuth by inject()
 
     //functions
 

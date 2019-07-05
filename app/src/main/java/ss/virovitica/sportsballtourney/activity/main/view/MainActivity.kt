@@ -14,6 +14,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.android.synthetic.main.app_bar_main.*
 import kotlinx.android.synthetic.main.nav_header_main.*
@@ -45,6 +46,7 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     override val fragmentManager: FragmentManager
         get() = supportFragmentManager
     override val authUI: AuthUI by inject()
+    override val auth: FirebaseAuth by inject()
 
     //***AppCompatActivity***//
 

@@ -3,6 +3,7 @@ package ss.virovitica.sportsballtourney.utility.`interface`
 import android.content.Context
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
+import com.google.firebase.auth.FirebaseAuth
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
 import org.jetbrains.anko.toast
@@ -15,11 +16,13 @@ interface LogoutManager: LogoutDialog.Listener {
     val context: Context
     val fragmentManager: FragmentManager
     val authUI: AuthUI
+    val auth: FirebaseAuth
 
     //functions
 
     fun attemptLogout() {
-        LogoutDialog(this).show(fragmentManager, LogoutDialog.LOGOUT_DIALOG)
+        if(auth.currentUser != null) LogoutDialog(this).show(fragmentManager, LogoutDialog.LOGOUT_DIALOG)
+        else executeLogout()
     }
 
     private fun executeLogout() {
