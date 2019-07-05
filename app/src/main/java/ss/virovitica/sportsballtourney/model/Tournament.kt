@@ -3,13 +3,18 @@ package ss.virovitica.sportsballtourney.model
 import java.util.*
 
 class Tournament(val name: String) {
+    constructor(): this("NAME_ERROR")
+
     companion object {
         private const val TOURNAMENT_SIZE = 16
     }
+    //members
     val teamIDs: MutableList<String> = LinkedList()
     val matchIDs: MutableList<String> = LinkedList()
     var started = false
         private set
+
+    //functions
 
     fun startTournament(): Boolean {
         if(teamIDs.size != TOURNAMENT_SIZE) return false

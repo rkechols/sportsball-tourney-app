@@ -1,6 +1,5 @@
 package ss.virovitica.sportsballtourney.activity.tournaments.presenter
 
-import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.model.Tournament
@@ -18,7 +17,6 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
     }
 
     override fun makeTournament(tourneyName: String) {
-        view.ctx.toast("make tournament $tourneyName")
         database.addTournament(Tournament(tourneyName))
     }
 

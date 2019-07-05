@@ -25,12 +25,14 @@ class FirebaseDao: ILiveDatabase {
         val table = database.getReference(TOURNAMENT_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", e.message)
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
             }
             override fun onDataChange(data: DataSnapshot) {
                 val newTournaments = LinkedList<Tournament>()
                 data.children.forEach {
-                    newTournaments.add(it.value as Tournament)
+                    val tournament = it.getValue(Tournament::class.java)
+                    println("wait")
+                    //newTournaments.add(it.value as Tournament)
                 }
                 listener.tournamentsUpdate(newTournaments)
             }
