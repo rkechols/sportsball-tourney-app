@@ -75,6 +75,11 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         presenter.getUserDetails()
     }
 
+    override fun onDestroy() {
+        presenter.unsubscribe()
+        super.onDestroy()
+    }
+
     override fun onBackPressed() {
         //val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {

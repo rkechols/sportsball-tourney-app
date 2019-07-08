@@ -1,6 +1,8 @@
 package ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter
 
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.ValueEventListener
+import ss.virovitica.sportsballtourney.database.FirebaseDao.Companion.TOURNAMENT_TABLE
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
 import ss.virovitica.sportsballtourney.model.Tournament
@@ -10,6 +12,8 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
 
     //members
     private var tournament: Tournament? = null
+    private lateinit var databaseListener: ValueEventListener
+    private var listening = false
 
     //functions
 
@@ -41,10 +45,22 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
         }
     }
 
+    override fun deleteTournament() {
+        database.deleteTournament(tournament?.id ?: "")
+    }
+
+    override fun unsubscribe() {
+        if(listening) database.removeListener(databaseListener, TOURNAMENT_TABLE)
+        listening = false
+    }
+
     //***ILiveDatabase.Listener***//
 
-    override fun tournamentUpdate(tournament: Tournament) {
+    override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
         this.tournament = tournament
+        databaseListener = listener
+        listening = true
         getVisibility()
+        view.fillViews(tournament)
     }
 }

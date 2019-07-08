@@ -4,4 +4,5 @@ interface ITournamentsPresenter {
     val loggedIn: Boolean
     fun fetchTournaments()
     fun makeTournament(tourneyName: String)
+    fun unsubscribe()
 }

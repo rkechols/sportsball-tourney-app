@@ -55,6 +55,11 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
         presenter.fetchTournaments()
     }
 
+    override fun onDestroy() {
+        presenter.unsubscribe()
+        super.onDestroy()
+    }
+
     override fun onBackPressed() { attemptLogout() }
 
     //***ITournamentsView***//

@@ -6,4 +6,5 @@ interface IMainPresenter {
     fun setTournament(tournamentID: String?)
     fun getUserDetails()
     fun getTournament(): Tournament?
+    fun unsubscribe()
 }

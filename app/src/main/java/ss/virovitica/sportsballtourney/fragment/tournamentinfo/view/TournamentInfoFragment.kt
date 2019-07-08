@@ -8,10 +8,16 @@ import android.view.View.VISIBLE
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import kotlinx.android.synthetic.main.fragment_tournament_info.*
+import kotlinx.android.synthetic.main.fragment_tournament_info.view.*
+import kotlinx.android.synthetic.main.view_manager.view.*
+import org.jetbrains.anko.clearTop
+import org.jetbrains.anko.intentFor
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
+import ss.virovitica.sportsballtourney.model.Tournament
 
 class TournamentInfoFragment: Fragment(), ITournamentInfoView {
     companion object {
@@ -26,13 +32,25 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView {
     //***Fragment***//
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_tournament_info, container, false)
+        val v = inflater.inflate(R.layout.fragment_tournament_info, container, false)
+        //set up buttons
+        v.deleteTournamentButton.setOnClickListener {
+            //TODO: "are you sure?" dialog
+            presenter.deleteTournament()
+            startActivity(activity!!.intentFor<TournamentsActivity>().clearTop())
+        }
+        return v
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val tournamentID = arguments?.getString(KEY_TOURNAMENT_ID) ?: ""
         if(tournamentID != "") presenter.fetchTournament(tournamentID)
+    }
+
+    override fun onDestroy() {
+        presenter.unsubscribe()
+        super.onDestroy()
     }
 
     //***ITournamentInfoView***//
@@ -59,5 +77,23 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView {
         editTeamsButton.visibility = GONE
         startTournamentButton.visibility = GONE
         deleteTournamentButton.visibility = GONE
+    }
+
+    override fun fillViews(tournament: Tournament) {
+        //fill info about managers
+        managingUsersLayout.removeAllViews()
+        if(tournament.managers.size == 0) {
+            val newView = layoutInflater.inflate(R.layout.view_manager, managingUsersLayout, true)
+            newView.usernameText.text = getString(R.string.no_managers)
+            //show the delete button so the manager-less tournament can be removed
+            deleteTournamentButton.visibility = VISIBLE
+        }
+        else {
+            for(manager in tournament.managers) {
+                val newView = layoutInflater.inflate(R.layout.view_manager, managingUsersLayout, true)
+                newView.usernameText.text = manager.name
+                newView.userDetailText.text = manager.detail
+            }
+        }
     }
 }
