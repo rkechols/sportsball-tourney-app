@@ -44,6 +44,8 @@
     <string name="tourney_details">Tourney Details</string>
 
     <string name="delete_tournament">Delete Tournament</string>
+    <string name="delete_tournament_confirm_message">Are you sure you want to delete the tournament?</string>
+    <string name="delete">Delete</string>
     <string name="start_tournament">Start Tournament</string>
     <string name="managing_users">Managing users</string>
     <string name="no_managers">No managing users</string>

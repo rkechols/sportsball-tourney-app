@@ -13,7 +13,9 @@ import ss.virovitica.sportsballtourney.model.User
 import ss.virovitica.sportsballtourney.utility.detail
 import ss.virovitica.sportsballtourney.utility.safeDisplayName
 
-class MainPresenter(private val view: IMainView, private val database: ILiveDatabase, private val auth: FirebaseAuth): IMainPresenter, ILiveDatabase.Listener {
+class MainPresenter(private val view: IMainView, private val database: ILiveDatabase, private val auth: FirebaseAuth):
+    IMainPresenter, ILiveDatabase.Listener {
+
     //members
     private var tournament: Tournament? = null
     private lateinit var databaseListener: ValueEventListener

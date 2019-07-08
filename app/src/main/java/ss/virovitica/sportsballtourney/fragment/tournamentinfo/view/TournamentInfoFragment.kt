@@ -16,10 +16,12 @@ import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
+import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
+import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog.Companion.DELETE_TOURNAMENT_DIALOG
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
 import ss.virovitica.sportsballtourney.model.Tournament
 
-class TournamentInfoFragment: Fragment(), ITournamentInfoView {
+class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener {
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment.KEY_TOURNAMENT_ID"
     }
@@ -35,9 +37,7 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView {
         val v = inflater.inflate(R.layout.fragment_tournament_info, container, false)
         //set up buttons
         v.deleteTournamentButton.setOnClickListener {
-            //TODO: "are you sure?" dialog
-            presenter.deleteTournament()
-            startActivity(activity!!.intentFor<TournamentsActivity>().clearTop())
+            DeleteTournamentDialog(this).show(activity!!.supportFragmentManager, DELETE_TOURNAMENT_DIALOG)
         }
         return v
     }
@@ -95,5 +95,12 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView {
                 newView.userDetailText.text = manager.detail
             }
         }
+    }
+
+    //***DeleteTournamentDialog.Listener***//
+
+    override fun onConfirm() {
+        presenter.deleteTournament()
+        startActivity(activity!!.intentFor<TournamentsActivity>().clearTop())
     }
 }
