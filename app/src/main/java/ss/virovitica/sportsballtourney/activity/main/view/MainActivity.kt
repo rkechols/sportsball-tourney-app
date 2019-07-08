@@ -81,7 +81,6 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     }
 
     override fun onBackPressed() {
-        //val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
@@ -118,6 +117,12 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         navView.getHeaderView(0).usernameText.text = user.name
         navView.getHeaderView(0).teamDetailText.text = user.detail
     }
+
+    override fun notifyOfDelete() {
+        presenter.notifyOfDelete()
+    }
+
+    override fun back() = onBackPressed()
 
     //***OnNavigationItemSelectedListener***//
 

@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.activity.main.presenter
 
+import android.util.Log
 import androidx.annotation.StringRes
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
@@ -19,6 +20,7 @@ class MainPresenter(private val view: IMainView, private val database: ILiveData
     //members
     private var tournament: Tournament? = null
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
+    private var deleting = false
 
     //functions
 
@@ -44,6 +46,10 @@ class MainPresenter(private val view: IMainView, private val database: ILiveData
         databaseListeners.clear()
     }
 
+    override fun notifyOfDelete() {
+        deleting = true
+    }
+
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
@@ -53,6 +59,12 @@ class MainPresenter(private val view: IMainView, private val database: ILiveData
     }
 
     override fun dataError(@StringRes messageID: Int) {
+        if(deleting) {
+            deleting = false
+            return
+        }
+        Log.i("MainPresenter", "dataError called")
         view.ctx.toast(messageID)
+        view.back()
     }
 }

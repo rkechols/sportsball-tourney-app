@@ -55,6 +55,7 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
     }
 
     override fun dataError(messageID: Int) {
+        Log.i("TournamentsPresenter", "dataError called")
         view.ctx.toast(messageID)
     }
 }

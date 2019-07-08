@@ -17,6 +17,7 @@ import org.jetbrains.anko.intentFor
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.main.view.IMainView
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog.Companion.DELETE_TOURNAMENT_DIALOG
@@ -133,6 +134,10 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     //***DeleteTournamentDialog.Listener***//
 
     override fun onConfirm() {
+        if(activity is IMainView) {
+            val parentView = activity as IMainView
+            parentView.notifyOfDelete()
+        }
         presenter.deleteTournament()
         startActivity(activity!!.intentFor<TournamentsActivity>().clearTop())
     }

@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter
 
+import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
@@ -15,6 +16,7 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     //members
     private var tournament: Tournament? = null
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
+    private var isDeleting = false
 
     //functions
 
@@ -47,6 +49,7 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     }
 
     override fun deleteTournament() {
+        isDeleting = true
         database.deleteTournament(tournament?.id ?: "")
     }
 
@@ -76,6 +79,10 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     }
 
     override fun dataError(messageID: Int) {
-        view.ctx.toast(messageID)
+        if(isDeleting) {
+            isDeleting = false
+            return
+        }
+        Log.i("TournamentInfoPresenter", "dataError called")
     }
 }

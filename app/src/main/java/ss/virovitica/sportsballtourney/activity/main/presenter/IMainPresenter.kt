@@ -7,4 +7,5 @@ interface IMainPresenter {
     fun getUserDetails()
     fun getTournament(): Tournament?
     fun unsubscribe()
+    fun notifyOfDelete()
 }
