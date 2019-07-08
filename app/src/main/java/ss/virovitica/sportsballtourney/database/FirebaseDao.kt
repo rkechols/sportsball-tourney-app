@@ -6,6 +6,7 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 import java.util.*
 
@@ -13,6 +14,7 @@ class FirebaseDao: ILiveDatabase {
     companion object {
         private val database = FirebaseDatabase.getInstance()
         const val TOURNAMENT_TABLE = "tournaments"
+        const val TEAM_TABLE = "teams"
     }
     //members
     private var deleting = false
@@ -67,6 +69,38 @@ class FirebaseDao: ILiveDatabase {
         deleting = true
         val table = database.getReference(TOURNAMENT_TABLE)
         table.child(tournamentID).removeValue()
+    }
+
+    override fun getTeams(listener: ILiveDatabase.Listener, teamIDs: List<String>) {
+        val table = database.getReference(TEAM_TABLE)
+        table.addValueEventListener(object: ValueEventListener {
+            override fun onCancelled(e: DatabaseError) {
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                listener.dataError(R.string.database_error)
+            }
+            override fun onDataChange(data: DataSnapshot) {
+                val teams = LinkedList<Team>()
+                if(deleting) return
+                var teamMissing = false
+                for(teamID in teamIDs) {
+                    var success = false
+                    for(it in data.children) {
+                        val team = it.getValue(Team::class.java)
+                        if (team != null && team.teamID == teamID) {
+                            teams.add(team)
+                            success = true
+                            break
+                        }
+                    }
+                    if(!success) {
+                        teamMissing = true
+                        break
+                    }
+                }
+                if(teamMissing) listener.dataError(R.string.team_not_found)
+                else listener.teamsUpdate(teams, this)
+            }
+        })
     }
 
     override fun removeListener(listener: ValueEventListener, tableName: String) {

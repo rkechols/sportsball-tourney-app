@@ -2,18 +2,20 @@ package ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
+import ss.virovitica.sportsballtourney.database.FirebaseDao.Companion.TEAM_TABLE
 import ss.virovitica.sportsballtourney.database.FirebaseDao.Companion.TOURNAMENT_TABLE
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
+import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
+import java.util.*
 
 class TournamentInfoPresenter(private val view: ITournamentInfoView, private val auth: FirebaseAuth, private val database: ILiveDatabase):
     ITournamentInfoPresenter, ILiveDatabase.Listener {
 
     //members
     private var tournament: Tournament? = null
-    private lateinit var databaseListener: ValueEventListener
-    private var listening = false
+    private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
 
     //functions
 
@@ -49,18 +51,28 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
         database.deleteTournament(tournament?.id ?: "")
     }
 
+    override fun fetchTeams(teamIDs: List<String>) {
+        database.getTeams(this, teamIDs)
+    }
+
     override fun unsubscribe() {
-        if(listening) database.removeListener(databaseListener, TOURNAMENT_TABLE)
-        listening = false
+        for(listener in databaseListeners) {
+            database.removeListener(listener, TOURNAMENT_TABLE)
+            database.removeListener(listener, TEAM_TABLE)
+        }
     }
 
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
         this.tournament = tournament
-        databaseListener = listener
-        listening = true
+        if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         getVisibility()
         view.fillViews(tournament)
+    }
+
+    override fun teamsUpdate(teams: List<Team>, listener: ValueEventListener) {
+        if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        //view.addTeams(team) TODO
     }
 }

@@ -116,7 +116,7 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
 
     override fun setUserDetails(user: User) {
         navView.getHeaderView(0).usernameText.text = user.name
-        navView.getHeaderView(0).userDetailText.text = user.detail
+        navView.getHeaderView(0).teamDetailText.text = user.detail
     }
 
     //***OnNavigationItemSelectedListener***//

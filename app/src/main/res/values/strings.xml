@@ -10,6 +10,7 @@
     <string name="please_login">Error: please login</string>
     <string name="database_error">Error: could not reach server</string>
     <string name="tournament_not_found">Error: tournament not found</string>
+    <string name="team_not_found">Error: team not found</string>
     <string name="no_tournament">Error: no tournament selected</string>
 
     <string name="menu_home">Home</string>
@@ -51,5 +52,6 @@
     <string name="no_managers">No managing users</string>
     <string name="edit_users">Edit Users</string>
     <string name="request_to_be_a_manager">Request to be a manager</string>
+    <string name="no_teams">No teams</string>
     <string name="edit_teams">Edit Teams</string>
 </resources>

@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import kotlinx.android.synthetic.main.fragment_tournament_info.*
 import kotlinx.android.synthetic.main.fragment_tournament_info.view.*
 import kotlinx.android.synthetic.main.view_manager.view.*
+import kotlinx.android.synthetic.main.view_team.view.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
 import org.koin.android.ext.android.inject
@@ -19,6 +20,7 @@ import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActi
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog.Companion.DELETE_TOURNAMENT_DIALOG
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
+import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 
 class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener {
@@ -28,6 +30,8 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
 
     //members
     private val presenter: ITournamentInfoPresenter by inject { parametersOf(this) }
+    private var isGuest = true
+    private var isOwner = false
 
     //functions
 
@@ -56,6 +60,8 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     //***ITournamentInfoView***//
 
     override fun setGuestVisibility() {
+        isGuest = true
+        isOwner = false
         editUsersButton.visibility = GONE
         requestAccessButton.visibility = GONE
         editTeamsButton.visibility = GONE
@@ -64,6 +70,8 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     override fun setOwnerVisibility() {
+        isGuest = false
+        isOwner = true
         editUsersButton.visibility = VISIBLE
         requestAccessButton.visibility = GONE
         editTeamsButton.visibility = VISIBLE
@@ -72,6 +80,8 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     override fun setGeneralVisibility() {
+        isGuest = false
+        isOwner = false
         editUsersButton.visibility = GONE
         requestAccessButton.visibility = VISIBLE
         editTeamsButton.visibility = GONE
@@ -94,6 +104,25 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
                 newView.usernameText.text = manager.name
                 newView.userDetailText.text = manager.detail
             }
+        }
+        //fill info about teams
+        teamsLayout.removeAllViews()
+        if(tournament.teamIDs.size == 0) {
+            val newView = layoutInflater.inflate(R.layout.view_team, teamsLayout, true)
+            newView.teamNameText.text = getString(R.string.no_teams)
+        }
+        else { presenter.fetchTeams(tournament.teamIDs) }
+        if(isOwner) {
+            if (tournament.teamIDs.size == Tournament.TOURNAMENT_SIZE) startTournamentButton.visibility = VISIBLE
+            else startTournamentButton.visibility = GONE
+        }
+    }
+
+    override fun addTeams(teams: List<Team>) {
+        for(team in teams) {
+            val newView = layoutInflater.inflate(R.layout.view_manager, managingUsersLayout, true)
+            newView.teamNameText.text = team.name
+            newView.teamDetailText.text = team.playerIDs.size.toString()
         }
     }
 

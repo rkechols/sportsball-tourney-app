@@ -6,7 +6,7 @@ class Tournament(val name: String) {
     constructor(): this("NAME_ERROR")
 
     companion object {
-        private const val TOURNAMENT_SIZE = 16
+        const val TOURNAMENT_SIZE = 16
     }
     //members
     val id = UUID.randomUUID().toString()
