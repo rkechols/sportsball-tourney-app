@@ -6,19 +6,19 @@ import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
-import ss.virovitica.sportsballtourney.database.FirebaseDao
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.utility.detail
 import ss.virovitica.sportsballtourney.utility.safeDisplayName
+import java.util.*
 
 class TournamentsPresenter(private val view: ITournamentsView, private val database: ILiveDatabase, private val auth: FirebaseAuth):
     ITournamentsPresenter, ILiveDatabase.Listener {
+
     //members
     override val loggedIn
         get() = (auth.currentUser != null)
-    private lateinit var databaseListener: ValueEventListener
-    private var listening = false
+    private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
 
     //functions
 
@@ -41,15 +41,20 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
     }
 
     override fun unsubscribe() {
-        if(listening) database.removeListener(databaseListener, FirebaseDao.TOURNAMENT_TABLE)
-        listening = false
+        for(listener in databaseListeners) {
+            database.removeListener(listener)
+        }
+        databaseListeners.clear()
     }
 
     //***ILiveDatabase.Listener***//
 
     override fun tournamentsAllUpdate(tournaments: List<Tournament>, listener: ValueEventListener) {
-        databaseListener = listener
-        listening = true
+        if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         view.setTournaments(tournaments)
+    }
+
+    override fun dataError(messageID: Int) {
+        view.ctx.toast(messageID)
     }
 }

@@ -2,8 +2,7 @@ package ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
-import ss.virovitica.sportsballtourney.database.FirebaseDao.Companion.TEAM_TABLE
-import ss.virovitica.sportsballtourney.database.FirebaseDao.Companion.TOURNAMENT_TABLE
+import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
 import ss.virovitica.sportsballtourney.model.Team
@@ -57,9 +56,9 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
 
     override fun unsubscribe() {
         for(listener in databaseListeners) {
-            database.removeListener(listener, TOURNAMENT_TABLE)
-            database.removeListener(listener, TEAM_TABLE)
+            database.removeListener(listener)
         }
+        databaseListeners.clear()
     }
 
     //***ILiveDatabase.Listener***//
@@ -73,6 +72,10 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
 
     override fun teamsUpdate(teams: List<Team>, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
-        //view.addTeams(team) TODO
+        view.addTeams(teams)
+    }
+
+    override fun dataError(messageID: Int) {
+        view.ctx.toast(messageID)
     }
 }

@@ -16,8 +16,6 @@ class FirebaseDao: ILiveDatabase {
         const val TOURNAMENT_TABLE = "tournaments"
         const val TEAM_TABLE = "teams"
     }
-    //members
-    private var deleting = false
 
     //functions
 
@@ -51,7 +49,6 @@ class FirebaseDao: ILiveDatabase {
                 listener.dataError(R.string.database_error)
             }
             override fun onDataChange(data: DataSnapshot) {
-                if(deleting) return
                 var success = false
                 data.children.forEach {
                     val tournament = it.getValue(Tournament::class.java)
@@ -66,7 +63,6 @@ class FirebaseDao: ILiveDatabase {
     }
 
     override fun deleteTournament(tournamentID: String) {
-        deleting = true
         val table = database.getReference(TOURNAMENT_TABLE)
         table.child(tournamentID).removeValue()
     }
@@ -80,7 +76,6 @@ class FirebaseDao: ILiveDatabase {
             }
             override fun onDataChange(data: DataSnapshot) {
                 val teams = LinkedList<Team>()
-                if(deleting) return
                 var teamMissing = false
                 for(teamID in teamIDs) {
                     var success = false
@@ -103,8 +98,8 @@ class FirebaseDao: ILiveDatabase {
         })
     }
 
-    override fun removeListener(listener: ValueEventListener, tableName: String) {
-        val table = database.getReference(tableName)
-        table.removeEventListener(listener)
+    override fun removeListener(listener: ValueEventListener) {
+        database.getReference(TOURNAMENT_TABLE).removeEventListener(listener)
+        database.getReference(TEAM_TABLE).removeEventListener(listener)
     }
 }

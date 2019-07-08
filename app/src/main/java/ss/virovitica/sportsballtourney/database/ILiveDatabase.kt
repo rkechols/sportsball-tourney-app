@@ -12,7 +12,7 @@ interface ILiveDatabase {
     fun getTournament(listener: Listener, tournamentID: String)
     fun deleteTournament(tournamentID: String)
     fun getTeams(listener: Listener, teamIDs: List<String>)
-    fun removeListener(listener: ValueEventListener, tableName: String)
+    fun removeListener(listener: ValueEventListener)
 
     interface Listener {
         fun tournamentsAllUpdate(tournaments: List<Tournament>, listener: ValueEventListener) {
@@ -24,8 +24,6 @@ interface ILiveDatabase {
         fun teamsUpdate(teams: List<Team>, listener: ValueEventListener) {
             Log.e("ILiveDatabase.Listener", "teamUpdate() not implemented, but called")
         }
-        fun dataError(@StringRes messageID: Int) {
-            Log.e("ILiveDatabase.Listener", "dataError() not implemented, but called")
-        }
+        fun dataError(@StringRes messageID: Int)
     }
 }

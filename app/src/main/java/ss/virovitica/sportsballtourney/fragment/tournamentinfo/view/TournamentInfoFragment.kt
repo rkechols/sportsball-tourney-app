@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.fragment.tournamentinfo.view
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -29,6 +30,8 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     //members
+    override val ctx: Context
+        get() = context!!
     private val presenter: ITournamentInfoPresenter by inject { parametersOf(this) }
     private var isGuest = true
     private var isOwner = false
@@ -119,8 +122,9 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     override fun addTeams(teams: List<Team>) {
+        managingUsersLayout.removeAllViews()
         for(team in teams) {
-            val newView = layoutInflater.inflate(R.layout.view_manager, managingUsersLayout, true)
+            val newView = layoutInflater.inflate(R.layout.view_team, managingUsersLayout, true)
             newView.teamNameText.text = team.name
             newView.teamDetailText.text = team.playerIDs.size.toString()
         }

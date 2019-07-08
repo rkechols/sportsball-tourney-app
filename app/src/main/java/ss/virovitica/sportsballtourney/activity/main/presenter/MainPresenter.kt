@@ -6,20 +6,19 @@ import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.main.view.IMainView
-import ss.virovitica.sportsballtourney.database.FirebaseDao.Companion.TOURNAMENT_TABLE
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.model.User
 import ss.virovitica.sportsballtourney.utility.detail
 import ss.virovitica.sportsballtourney.utility.safeDisplayName
+import java.util.*
 
 class MainPresenter(private val view: IMainView, private val database: ILiveDatabase, private val auth: FirebaseAuth):
     IMainPresenter, ILiveDatabase.Listener {
 
     //members
     private var tournament: Tournament? = null
-    private lateinit var databaseListener: ValueEventListener
-    private var listening = false
+    private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
 
     //functions
 
@@ -39,16 +38,17 @@ class MainPresenter(private val view: IMainView, private val database: ILiveData
     override fun getTournament() = tournament
 
     override fun unsubscribe() {
-        if(listening) database.removeListener(databaseListener, TOURNAMENT_TABLE)
-        listening = false
+        for(listener in databaseListeners) {
+            database.removeListener(listener)
+        }
+        databaseListeners.clear()
     }
 
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
         this.tournament = tournament
-        databaseListener = listener
-        listening = true
+        if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         view.setToolbarTitle(tournament.name)
     }
 
