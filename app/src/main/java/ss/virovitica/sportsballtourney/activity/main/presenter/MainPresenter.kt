@@ -30,6 +30,8 @@ class MainPresenter(private val view: IMainView, private val database: ILiveData
         else view.setUserDetails(User(user.uid, user.safeDisplayName, user.detail))
     }
 
+    override fun getTournament() = tournament
+
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament) {

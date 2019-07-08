@@ -1,6 +1,5 @@
 package ss.virovitica.sportsballtourney.model
 
-import ss.virovitica.sportsballtourney.model.User.Companion.ANONYMOUS
 import java.util.*
 
 class Tournament(val name: String) {

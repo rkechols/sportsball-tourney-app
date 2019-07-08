@@ -40,7 +40,7 @@ val activityModule = module {
 }
 
 val fragmentModule = module {
-    factory<ITournamentInfoPresenter> { (view: ITournamentInfoView) -> TournamentInfoPresenter(view, get()) }
+    factory<ITournamentInfoPresenter> { (view: ITournamentInfoView) -> TournamentInfoPresenter(view, get(), get()) }
     //TODO: add other fragments' things
 }
 

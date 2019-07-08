@@ -14,6 +14,10 @@ import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
 
 class TournamentInfoFragment: Fragment(), ITournamentInfoView {
+    companion object {
+        const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment.KEY_TOURNAMENT_ID"
+    }
+
     //members
     private val presenter: ITournamentInfoPresenter by inject { parametersOf(this) }
 
@@ -21,17 +25,14 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView {
 
     //***Fragment***//
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_tournament_info, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        presenter.getVisibility()
+        val tournamentID = arguments?.getString(KEY_TOURNAMENT_ID) ?: ""
+        if(tournamentID != "") presenter.fetchTournament(tournamentID)
     }
 
     //***ITournamentInfoView***//

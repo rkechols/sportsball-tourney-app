@@ -120,9 +120,15 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         when (item.itemId) {
             R.id.nav_matches -> { switchToFragment(supportFragmentManager, MatchesFragment()) }
             R.id.nav_teams -> { switchToFragment(supportFragmentManager, TeamsFragment()) }
-            R.id.nav_tourney_details -> { switchToFragment(supportFragmentManager,
-                TournamentInfoFragment()
-            ) }
+            R.id.nav_tourney_details -> {
+                val newFragment = TournamentInfoFragment()
+                val tournamentID = presenter.getTournament()?.id ?: ""
+                if(tournamentID != "") {
+                    val args = Bundle()
+                    args.putString(TournamentInfoFragment.KEY_TOURNAMENT_ID, tournamentID)
+                    newFragment.arguments = args
+                }
+                switchToFragment(supportFragmentManager, newFragment) }
             R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
         val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
