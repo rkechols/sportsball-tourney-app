@@ -14,18 +14,23 @@ import kotlinx.android.synthetic.main.view_manager.view.*
 import kotlinx.android.synthetic.main.view_team.view.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
+import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.editteams.view.EditTeamsActivity
 import ss.virovitica.sportsballtourney.activity.main.view.IMainView
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog.Companion.DELETE_TOURNAMENT_DIALOG
+import ss.virovitica.sportsballtourney.dialog.StartTournamentDialog
+import ss.virovitica.sportsballtourney.dialog.StartTournamentDialog.Companion.START_TOURNAMENT_DIALOG
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 
-class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener {
+class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener, StartTournamentDialog.Listener {
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment.KEY_TOURNAMENT_ID"
     }
@@ -44,6 +49,15 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val v = inflater.inflate(R.layout.fragment_tournament_info, container, false)
         //set up buttons
+        v.editTeamsButton.setOnClickListener {
+            ctx.startActivity<EditTeamsActivity>(EditTeamsActivity.KEY_TOURNAMENT_ID to presenter.tournament.id)
+        }
+        v.startTournamentButton.setOnClickListener {
+            if(presenter.tournament.ready) {
+                StartTournamentDialog(this).show(activity!!.supportFragmentManager, START_TOURNAMENT_DIALOG)
+            }
+            else ctx.toast(R.string.insufficient_teams)
+        }
         v.deleteTournamentButton.setOnClickListener {
             DeleteTournamentDialog(this).show(activity!!.supportFragmentManager, DELETE_TOURNAMENT_DIALOG)
         }
@@ -140,5 +154,11 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         }
         presenter.deleteTournament()
         startActivity(activity!!.intentFor<TournamentsActivity>().clearTop())
+    }
+
+    //***StartTournamentDialog.Listener***//
+
+    override fun onConfirmStart() {
+        presenter.startTournament()
     }
 }

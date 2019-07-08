@@ -5,7 +5,7 @@ import kotlin.collections.ArrayList
 
 class Team(val name: String) {
     companion object {
-        private const val MAX_TEAM_SIZE = 10
+        const val MAX_TEAM_SIZE = 10
     }
     val teamID: String = UUID.randomUUID().toString()
     val playerIDs: MutableList<String> = ArrayList(MAX_TEAM_SIZE)

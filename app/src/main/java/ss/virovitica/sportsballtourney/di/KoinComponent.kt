@@ -5,6 +5,9 @@ import com.google.firebase.auth.FirebaseAuth
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.koin.experimental.builder.singleBy
+import ss.virovitica.sportsballtourney.activity.editteams.presenter.EditTeamsPresenter
+import ss.virovitica.sportsballtourney.activity.editteams.presenter.IEditTeamsPresenter
+import ss.virovitica.sportsballtourney.activity.editteams.view.IEditTeamsView
 import ss.virovitica.sportsballtourney.activity.login.presenter.ILoginPresenter
 import ss.virovitica.sportsballtourney.activity.login.presenter.LoginPresenter
 import ss.virovitica.sportsballtourney.activity.login.view.ILoginView
@@ -36,6 +39,7 @@ val activityModule = module {
     factory<ILoginPresenter> { (view: ILoginView) -> LoginPresenter(view, get(), get()) }
     factory<ITournamentsPresenter> { (view: ITournamentsView) -> TournamentsPresenter(view, get(), get()) }
     factory<IMainPresenter> { (view: IMainView) -> MainPresenter(view, get(), get()) }
+    factory<IEditTeamsPresenter> { (view: IEditTeamsView) -> EditTeamsPresenter(view, get()) }
     //TODO: add other activities' things
 }
 

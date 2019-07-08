@@ -4,6 +4,7 @@ import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
+import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
 import ss.virovitica.sportsballtourney.model.Team
@@ -14,7 +15,7 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     ITournamentInfoPresenter, ILiveDatabase.Listener {
 
     //members
-    private var tournament: Tournament? = null
+    override lateinit var tournament: Tournament
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
     private var isDeleting = false
 
@@ -24,15 +25,14 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
 
     override fun fetchTournament(tournamentID: String) { database.getTournament(this, tournamentID) }
 
-    override fun getVisibility() {
+    override fun setVisibility() {
         val user = auth.currentUser
         if(user == null) { //guest
             view.setGuestVisibility()
         }
         else { //logged in
             var isManager = false
-            val tournamentSnapshot = tournament ?: Tournament()
-            for (manager in tournamentSnapshot.managers) {
+            for (manager in tournament.managers) {
                 //scan the tournament's list of managing users for the current user
                 if(manager.userID == user.uid) {
                     isManager = true
@@ -50,7 +50,7 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
 
     override fun deleteTournament() {
         isDeleting = true
-        database.deleteTournament(tournament?.id ?: "")
+        database.deleteTournament(tournament.id)
     }
 
     override fun fetchTeams(teamIDs: List<String>) {
@@ -64,12 +64,19 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
         databaseListeners.clear()
     }
 
+    override fun startTournament() {
+        if(tournament.startTournament()) {
+            database.updateTournament(tournament)
+        }
+        else view.ctx.toast(R.string.start_failed)
+    }
+
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
         this.tournament = tournament
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
-        getVisibility()
+        setVisibility()
         view.fillViews(tournament)
     }
 

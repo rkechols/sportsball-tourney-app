@@ -48,10 +48,16 @@
     <string name="delete_tournament_confirm_message">Are you sure you want to delete the tournament?</string>
     <string name="delete">Delete</string>
     <string name="start_tournament">Start Tournament</string>
+    <string name="start_tournament_confirm_message">Are you sure you want to start the tournament?</string>
+    <string name="start">Start</string>
+    <string name="start_failed">Failed to start tournament</string>
     <string name="managing_users">Managing users</string>
     <string name="no_managers">No managing users</string>
     <string name="edit_users">Edit Users</string>
     <string name="request_to_be_a_manager">Request to be a manager</string>
     <string name="no_teams">No teams</string>
     <string name="edit_teams">Edit Teams</string>
+    <string name="insufficient_teams">Not enough teams to start tournament</string>
+
+    <string name="new_team">New Team</string>
 </resources>

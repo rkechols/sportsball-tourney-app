@@ -26,18 +26,6 @@ interface ToolbarManager {
         toolbar.setNavigationOnClickListener { up() }
     }
 
-    /*fun initToolbarMain(){
-        toolbar.inflateMenu(R.menu.menu_main)
-        toolbar.setOnMenuItemClickListener{
-            when(it.itemId){
-                R.id.action_help -> openHelp()
-                R.id.action_daily_radars -> toolbar.ctx.startActivity<RadarActivity>()
-                else -> toolbar.ctx.toast(R.string.unknown_option)
-            }
-            true
-        }
-    }*/
-
     fun initToolbarTournaments(loggedIn: Boolean){
         if(loggedIn) { toolbar.inflateMenu(R.menu.tournaments_toolbar) }
         else { toolbar.inflateMenu(R.menu.tournaments_toolbar_guest) }
@@ -51,12 +39,28 @@ interface ToolbarManager {
         }
     }
 
+    fun initToolbarEditTeams(){
+        toolbar.inflateMenu(R.menu.edit_teams_toolbar)
+        toolbar.setOnMenuItemClickListener {
+            when (it.itemId) {
+                R.id.action_new_team -> newTeam()
+                else -> toolbar.ctx.toast(R.string.unknown_option)
+            }
+            true
+        }
+    }
+
     fun logout() {
         toolbar.ctx.toast(R.string.unknown_option)
         Log.e("ToolbarManager", "logout() function not implemented, but called")
     }
 
     fun newTournament() {
+        toolbar.ctx.toast(R.string.unknown_option)
+        Log.e("ToolbarManager", "newTournament() function not implemented, but called")
+    }
+
+    fun newTeam() {
         toolbar.ctx.toast(R.string.unknown_option)
         Log.e("ToolbarManager", "newTournament() function not implemented, but called")
     }

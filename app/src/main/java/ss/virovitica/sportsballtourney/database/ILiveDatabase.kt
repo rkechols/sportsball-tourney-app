@@ -11,6 +11,7 @@ interface ILiveDatabase {
     fun getAllTournaments(listener: Listener)
     fun getTournament(listener: Listener, tournamentID: String)
     fun deleteTournament(tournamentID: String)
+    fun updateTournament(tournament: Tournament)
     fun getTeams(listener: Listener, teamIDs: List<String>)
     fun removeListener(listener: ValueEventListener)
 

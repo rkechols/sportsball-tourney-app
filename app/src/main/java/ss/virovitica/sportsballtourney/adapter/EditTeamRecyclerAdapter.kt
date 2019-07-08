@@ -1,0 +1,53 @@
+package ss.virovitica.sportsballtourney.adapter
+
+import android.content.Context
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import kotlinx.android.synthetic.main.view_team.view.*
+import kotlinx.android.synthetic.main.view_team.view.teamDetailText
+import org.jetbrains.anko.toast
+import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.model.Team
+
+class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.TeamHolder>() {
+    //members
+    private var teams: List<Team> = ArrayList()
+
+    //functions
+
+    fun setTeams(teams: List<Team>) {
+        this.teams = teams
+        notifyDataSetChanged()
+    }
+
+    //***RecyclerView.Adapter***//
+
+    override fun getItemCount() = teams.size
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TeamHolder =
+        TeamHolder(LayoutInflater.from(parent.context).inflate(R.layout.view_team, parent, false))
+    override fun onBindViewHolder(holder: TeamHolder, position: Int) = holder.bind(teams[position])
+
+    //child class of ViewHolder
+    class TeamHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener {
+        init { parent.setOnClickListener(this) }
+
+        //members
+        private lateinit var context: Context
+        private lateinit var team: Team
+
+        //functions
+        internal fun bind(team: Team) {
+            this.team = team
+            context = itemView.context
+            //set fields
+            itemView.teamNameText.text = team.name
+            itemView.teamDetailText.text = team.playerIDs.size.toString()
+        }
+        override fun onClick(view: View) {
+            //TODO
+            context.toast(team.name)
+        }
+    }
+}

@@ -17,11 +17,13 @@ class Tournament(val name: String) {
         private set
     var finished = false
         private set
+    val ready: Boolean
+        get() = (teamIDs.size == TOURNAMENT_SIZE)
 
     //functions
 
     fun startTournament(): Boolean {
-        if(teamIDs.size != TOURNAMENT_SIZE) return false
+        if(!ready) return false
         started = true
         return true
     }

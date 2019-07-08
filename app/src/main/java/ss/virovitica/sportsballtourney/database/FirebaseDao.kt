@@ -67,6 +67,11 @@ class FirebaseDao: ILiveDatabase {
         table.child(tournamentID).removeValue()
     }
 
+    override fun updateTournament(tournament: Tournament) {
+        val table = database.getReference(TOURNAMENT_TABLE)
+        table.child(tournament.id).setValue(tournament)
+    }
+
     override fun getTeams(listener: ILiveDatabase.Listener, teamIDs: List<String>) {
         val table = database.getReference(TEAM_TABLE)
         table.addValueEventListener(object: ValueEventListener {
