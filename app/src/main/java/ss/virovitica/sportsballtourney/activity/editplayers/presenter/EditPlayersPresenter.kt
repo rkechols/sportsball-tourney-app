@@ -77,7 +77,7 @@ class EditPlayersPresenter(private val view: IEditPlayersView, private val datab
     }
 
     override fun dataError(messageID: Int) {
-        if (deleting) deleting = false
+        if(deleting) deleting = false
         else view.ctx.toast(messageID)
     }
 }

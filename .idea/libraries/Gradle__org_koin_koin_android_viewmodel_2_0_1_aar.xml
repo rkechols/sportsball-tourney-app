@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: org.koin:koin-android-viewmodel:2.0.1@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/23d222b2267cd25024a663446856bc64/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/23d222b2267cd25024a663446856bc64/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d253bc3021fb1a44c916b2dcaad858c8/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/d253bc3021fb1a44c916b2dcaad858c8/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

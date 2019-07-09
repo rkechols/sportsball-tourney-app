@@ -6,7 +6,6 @@ import android.os.Bundle
 import androidx.fragment.app.DialogFragment
 import kotlinx.android.synthetic.main.dialog_player.*
 import kotlinx.android.synthetic.main.dialog_player.view.*
-import kotlinx.android.synthetic.main.view_player.view.*
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Player

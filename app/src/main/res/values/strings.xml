@@ -13,24 +13,12 @@
     <string name="team_not_found">Error: team not found</string>
     <string name="player_not_found">Error: player not found</string>
     <string name="no_tournament">Error: no tournament selected</string>
+    <string name="empty_field">Please fill all required fields</string>
 
-    <string name="menu_home">Home</string>
-    <string name="menu_gallery">Gallery</string>
-    <string name="menu_slideshow">Slideshow</string>
-    <string name="menu_tools">Tools</string>
-    <string name="menu_share">Share</string>
-    <string name="menu_send">Send</string>
     <string name="login">Login</string>
-    <string name="new_user">New User</string>
     <string name="continue_as_guest">Continue as guest</string>
-
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
-    <string name="email">Email address</string>
-    <string name="password">Password</string>
-    <string name="password_confirmation">Password confirmation</string>
-    <string name="empty_field">Please fill all required fields</string>
-    <string name="password_mismatch">Password doesn\'t match</string>
     <string name="logout">Log out</string>
     <string name="logout_confirm_message">Are you sure you want to log out?</string>
     <string name="logged_out">Logged out</string>

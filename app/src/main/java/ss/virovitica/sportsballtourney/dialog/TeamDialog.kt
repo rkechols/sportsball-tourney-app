@@ -28,8 +28,6 @@ class TeamDialog(private val listener: Listener, private val team: Team?): Dialo
             // Get the layout inflater
             val inflater = requireActivity().layoutInflater
             val dialogView = inflater.inflate(R.layout.dialog_new_team, null)
-
-
             //pieces common to both edit player and new player
             builder.setView(dialogView)
                 .setPositiveButton(R.string.ok) { _, _ -> } //see onStart for positive action
