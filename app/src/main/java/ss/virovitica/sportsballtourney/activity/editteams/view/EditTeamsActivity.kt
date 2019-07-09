@@ -14,12 +14,12 @@ import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.editteams.presenter.IEditTeamsPresenter
 import ss.virovitica.sportsballtourney.adapter.EditTeamRecyclerAdapter
-import ss.virovitica.sportsballtourney.dialog.NewTeamDialog
-import ss.virovitica.sportsballtourney.dialog.NewTeamDialog.Companion.NEW_TEAM_DIALOG
+import ss.virovitica.sportsballtourney.dialog.TeamDialog
+import ss.virovitica.sportsballtourney.dialog.TeamDialog.Companion.TEAM_DIALOG
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
-class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, NewTeamDialog.Listener {
+class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, TeamDialog.Listener {
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.activity.editteams.view.EditTeamsActivity.KEY_TOURNAMENT_ID"
     }
@@ -29,7 +29,7 @@ class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, Ne
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: IEditTeamsPresenter by inject { parametersOf(this) }
-    private val adapter = EditTeamRecyclerAdapter()
+    private val adapter = EditTeamRecyclerAdapter(this)
 
     //functions
 
@@ -65,17 +65,25 @@ class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, Ne
         adapter.setTeams(teams)
     }
 
+    override fun editDialog(team: Team) {
+        TeamDialog(this, team).show(supportFragmentManager, TEAM_DIALOG)
+    }
+
     //***ToolbarManager***//
 
     override fun newTeam() {
-        if(!presenter.tournamentFull) NewTeamDialog(this).show(supportFragmentManager, NEW_TEAM_DIALOG)
+        if(!presenter.tournamentFull) TeamDialog(this, null).show(supportFragmentManager, TEAM_DIALOG)
         else toast(R.string.tournament_full)
     }
 
-    //***NewTeamDialog.Listener***//
+    //***TeamDialog.Listener***//
 
-    override fun onSubmit(teamName: String) {
-        val newTeam = Team(teamName)
-        presenter.addTeam(newTeam)
+    override fun onSubmit(team: Team, isEdit: Boolean) {
+        if(isEdit) presenter.updateTeam(team)
+        else presenter.addTeam(team)
+    }
+
+    override fun onDelete(teamID: String) {
+        presenter.deleteTeam(teamID)
     }
 }

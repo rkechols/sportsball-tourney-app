@@ -8,14 +8,14 @@ import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.view_team.view.*
 import kotlinx.android.synthetic.main.view_team.view.teamDetailText
 import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity
 import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_IS_OWNER
 import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_TEAM_ID
+import ss.virovitica.sportsballtourney.activity.editteams.view.IEditTeamsView
 import ss.virovitica.sportsballtourney.model.Team
 
-class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.TeamHolder>() {
+class EditTeamRecyclerAdapter(private val view: IEditTeamsView): RecyclerView.Adapter<EditTeamRecyclerAdapter.TeamHolder>() {
     //members
     private var teams: List<Team> = ArrayList()
 
@@ -57,8 +57,7 @@ class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.Team
         }
 
         override fun onLongClick(v: View?): Boolean {
-            //TODO
-            context.toast("long click!")
+            view.editDialog(team)
             return true
         }
     }

@@ -18,6 +18,7 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
     override val tournamentFull: Boolean
         get() = (tournamentReceived && tournament.ready)
     private var tournamentReceived = false
+    private var deleting = false
 
     //functions
 
@@ -38,6 +39,17 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
         }
         database.addTeam(newTeam)
         database.updateTournament(tournament)
+    }
+
+    override fun updateTeam(team: Team) {
+        database.updateTeam(team)
+    }
+
+    override fun deleteTeam(teamID: String) {
+        deleting = true
+        tournament.teamIDs.remove(teamID)
+        database.updateTournament(tournament)
+        database.deletePlayer(teamID)
     }
 
     override fun unsubscribe() {
@@ -65,6 +77,7 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
     }
 
     override fun dataError(messageID: Int) {
-        view.ctx.toast(messageID)
+        if (deleting) deleting = false
+        else view.ctx.toast(messageID)
     }
 }
