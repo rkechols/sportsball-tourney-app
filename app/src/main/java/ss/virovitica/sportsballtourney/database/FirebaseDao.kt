@@ -9,17 +9,62 @@ import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.model.User
 import java.util.*
 
 class FirebaseDao: ILiveDatabase {
     companion object {
         private val database = FirebaseDatabase.getInstance()
+        const val USER_TABLE = "users"
         const val TOURNAMENT_TABLE = "tournaments"
         const val TEAM_TABLE = "teams"
         const val PLAYER_TABLE = "players"
     }
 
     //functions
+
+    override fun saveUser(user: User) {
+        val table = database.getReference(USER_TABLE)
+        table.child(user.id).setValue(user)
+    }
+
+    override fun getAllUsers(listener: ILiveDatabase.Listener) {
+        val table = database.getReference(USER_TABLE)
+        table.addValueEventListener(object: ValueEventListener {
+            override fun onCancelled(e: DatabaseError) {
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
+            }
+            override fun onDataChange(data: DataSnapshot) {
+                val newUsers = LinkedList<User>()
+                data.children.forEach {
+                    val user = it.getValue(User::class.java)
+                    if(user != null) newUsers.add(user)
+                }
+                listener.usersAllUpdate(newUsers, this)
+            }
+        })
+    }
+
+    override fun getUser(userID: String, listener: ILiveDatabase.Listener) {
+        val table = database.getReference(USER_TABLE)
+        table.addValueEventListener(object: ValueEventListener {
+            override fun onCancelled(e: DatabaseError) {
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                listener.dataError(R.string.database_error)
+            }
+            override fun onDataChange(data: DataSnapshot) {
+                var success = false
+                data.children.forEach {
+                    val user = it.getValue(User::class.java)
+                    if(user != null && user.id == userID) {
+                        listener.userUpdate(user, this)
+                        success = true
+                    }
+                }
+                if(!success) listener.dataError(R.string.user_not_found)
+            }
+        })
+    }
 
     override fun addTournament(tournament: Tournament) {
         val table = database.getReference(TOURNAMENT_TABLE)

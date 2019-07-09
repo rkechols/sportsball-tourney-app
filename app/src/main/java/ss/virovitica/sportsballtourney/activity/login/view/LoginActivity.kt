@@ -51,6 +51,7 @@ class LoginActivity: AppCompatActivity(), ILoginView, ToolbarManager {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == RC_SIGN_IN) { //firebase login/register ended
             if (resultCode == Activity.RESULT_OK) { //successfully signed in
+                presenter.saveUser()
                 startActivity<TournamentsActivity>()
             }
             /* else: Sign in failed.

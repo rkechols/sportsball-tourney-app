@@ -9,6 +9,7 @@
     <string name="unknown_option">Error: unknown option</string>
     <string name="please_login">Error: please login</string>
     <string name="database_error">Error: could not reach server</string>
+    <string name="user_not_found">Error: user not found</string>
     <string name="tournament_not_found">Error: tournament not found</string>
     <string name="team_not_found">Error: team not found</string>
     <string name="player_not_found">Error: player not found</string>
