@@ -68,6 +68,7 @@
     <string name="team_full">The team is full</string>
     <string name="generic_jersey_number">#%1$s</string>
     <string name="new_player">New Player</string>
+    <string name="edit_player">Edit Player</string>
     <string name="player_name">Player Name</string>
     <string name="player_number_optional">Player Number (optional)</string>
 </resources>

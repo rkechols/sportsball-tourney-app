@@ -7,5 +7,7 @@ interface IEditPlayersPresenter {
     fun fetchTeam(teamID: String)
     fun fetchPlayers(playerIDs: List<String>)
     fun addPlayer(newPlayer: Player)
+    fun updatePlayer(player: Player)
+    fun deletePlayer(playerID: String)
     fun unsubscribe()
 }

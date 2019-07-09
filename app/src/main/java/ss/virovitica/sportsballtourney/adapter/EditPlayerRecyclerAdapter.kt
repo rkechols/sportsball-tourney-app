@@ -6,11 +6,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.view_player.view.*
-import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.editplayers.view.IEditPlayersView
 import ss.virovitica.sportsballtourney.model.Player
 
-class EditPlayerRecyclerAdapter: RecyclerView.Adapter<EditPlayerRecyclerAdapter.PlayerHolder>() {
+class EditPlayerRecyclerAdapter(private val parentView: IEditPlayersView): RecyclerView.Adapter<EditPlayerRecyclerAdapter.PlayerHolder>() {
     //members
     private var players: List<Player> = ArrayList()
 
@@ -29,11 +29,8 @@ class EditPlayerRecyclerAdapter: RecyclerView.Adapter<EditPlayerRecyclerAdapter.
     override fun onBindViewHolder(holder: PlayerHolder, position: Int) = holder.bind(players[position])
 
     //child class of ViewHolder
-    class PlayerHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener, View.OnLongClickListener {
-        init {
-            parent.setOnClickListener(this)
-            parent.setOnLongClickListener(this)
-        }
+    inner class PlayerHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener {
+        init { parent.setOnClickListener(this) }
 
         //members
         private lateinit var context: Context
@@ -50,14 +47,7 @@ class EditPlayerRecyclerAdapter: RecyclerView.Adapter<EditPlayerRecyclerAdapter.
             }
         }
         override fun onClick(view: View) {
-            //TODO
-            context.toast(player.name)
-        }
-
-        override fun onLongClick(v: View?): Boolean {
-            //TODO
-            context.toast("long click!")
-            return true
+            parentView.editDialog(player)
         }
     }
 }

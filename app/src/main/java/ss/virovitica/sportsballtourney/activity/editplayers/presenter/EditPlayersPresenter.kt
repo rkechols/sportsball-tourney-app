@@ -18,6 +18,7 @@ class EditPlayersPresenter(private val view: IEditPlayersView, private val datab
     override val teamFull: Boolean
         get() = (teamReceived && team.full)
     private var teamReceived = false
+    private var deleting = false
 
     //functions
 
@@ -38,6 +39,17 @@ class EditPlayersPresenter(private val view: IEditPlayersView, private val datab
         }
         database.addPlayer(newPlayer)
         database.updateTeam(team)
+    }
+
+    override fun updatePlayer(player: Player) {
+        database.updatePlayer(player)
+    }
+
+    override fun deletePlayer(playerID: String) {
+        deleting = true
+        team.playerIDs.remove(playerID)
+        database.updateTeam(team)
+        database.deletePlayer(playerID)
     }
 
     override fun unsubscribe() {
@@ -65,6 +77,7 @@ class EditPlayersPresenter(private val view: IEditPlayersView, private val datab
     }
 
     override fun dataError(messageID: Int) {
-        view.ctx.toast(messageID)
+        if (deleting) deleting = false
+        else view.ctx.toast(messageID)
     }
 }

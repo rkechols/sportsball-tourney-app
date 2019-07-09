@@ -21,6 +21,8 @@ interface ILiveDatabase {
 
     fun addPlayer(player: Player)
     fun getPlayers(listener: Listener, playerIDs: List<String>)
+    fun deletePlayer(playerID: String)
+    fun updatePlayer(player: Player)
 
     fun removeListener(listener: ValueEventListener)
 

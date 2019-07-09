@@ -2,7 +2,7 @@ package ss.virovitica.sportsballtourney.model
 
 import java.util.*
 
-class Player(val name: String) {
+data class Player(var name: String) {
     constructor(name: String, number: Int?): this(name) {
         this.number = number
     }
@@ -11,5 +11,8 @@ class Player(val name: String) {
     //members
     val id: String = UUID.randomUUID().toString()
     var number: Int? = null
-        private set
+    val numberText: String
+        get() =
+            if(number == null) ""
+            else number.toString()
 }

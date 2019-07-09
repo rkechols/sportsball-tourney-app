@@ -101,11 +101,10 @@ class FirebaseDao: ILiveDatabase {
                     }
                     if(!success) {
                         teamMissing = true
-                        break
                     }
                 }
                 if(teamMissing) listener.dataError(R.string.team_not_found)
-                else listener.teamsUpdate(teams, this)
+                listener.teamsUpdate(teams, this)
             }
         })
     }
@@ -163,13 +162,22 @@ class FirebaseDao: ILiveDatabase {
                     }
                     if(!success) {
                         playerMissing = true
-                        break
                     }
                 }
                 if(playerMissing) listener.dataError(R.string.player_not_found)
-                else listener.playersUpdate(players, this)
+                listener.playersUpdate(players, this)
             }
         })
+    }
+
+    override fun deletePlayer(playerID: String) {
+        val table = database.getReference(PLAYER_TABLE)
+        table.child(playerID).removeValue()
+    }
+
+    override fun updatePlayer(player: Player) {
+        val table = database.getReference(PLAYER_TABLE)
+        table.child(player.id).setValue(player)
     }
 
     override fun removeListener(listener: ValueEventListener) {

@@ -14,11 +14,12 @@ import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.editplayers.presenter.IEditPlayersPresenter
 import ss.virovitica.sportsballtourney.adapter.EditPlayerRecyclerAdapter
-import ss.virovitica.sportsballtourney.dialog.NewPlayerDialog
+import ss.virovitica.sportsballtourney.dialog.PlayerDialog
+import ss.virovitica.sportsballtourney.dialog.PlayerDialog.Companion.PLAYER_DIALOG
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
-class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager, NewPlayerDialog.Listener {
+class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager, PlayerDialog.Listener {
     companion object {
         const val KEY_TEAM_ID = "ss.virovitica.sportsballtourney.activity.editteams.view.EditTeamsActivity.KEY_TOURNAMENT_ID"
     }
@@ -28,7 +29,7 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: IEditPlayersPresenter by inject { parametersOf(this) }
-    private val adapter = EditPlayerRecyclerAdapter()
+    private val adapter = EditPlayerRecyclerAdapter(this)
 
     //functions
 
@@ -64,17 +65,25 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
         adapter.setPlayers(players)
     }
 
+    override fun editDialog(player: Player) {
+        PlayerDialog(this, player).show(supportFragmentManager, PLAYER_DIALOG)
+    }
+
     //***ToolbarManager***//
 
     override fun newPlayer() {
-        if(!presenter.teamFull) NewPlayerDialog(this).show(supportFragmentManager, NewPlayerDialog.NEW_PLAYER_DIALOG)
+        if(!presenter.teamFull) PlayerDialog(this, null).show(supportFragmentManager, PLAYER_DIALOG)
         else toast(R.string.team_full)
     }
 
-    //***NewPlayerDialog.Listener***//
+    //***PlayerDialog.Listener***//
 
-    override fun onSubmit(playerName: String, playerNumber: Int?) {
-        val newPlayer = Player(playerName, playerNumber)
-        presenter.addPlayer(newPlayer)
+    override fun onSubmit(player: Player, isEdit: Boolean) {
+        if(isEdit) presenter.updatePlayer(player)
+        else presenter.addPlayer(player)
+    }
+
+    override fun onDelete(playerID: String) {
+        presenter.deletePlayer(playerID)
     }
 }
