@@ -22,6 +22,7 @@ import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager, PlayerDialog.Listener {
     companion object {
         const val KEY_TEAM_ID = "ss.virovitica.sportsballtourney.activity.editteams.view.EditTeamsActivity.KEY_TOURNAMENT_ID"
+        const val KEY_IS_OWNER = "ss.virovitica.sportsballtourney.activity.editteams.view.EditTeamsActivity.KEY_IS_OWNER"
     }
 
     //members
@@ -29,7 +30,8 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: IEditPlayersPresenter by inject { parametersOf(this) }
-    private val adapter = EditPlayerRecyclerAdapter(this)
+    private lateinit var adapter: EditPlayerRecyclerAdapter
+    private var isOwner = false
 
     //functions
 
@@ -38,13 +40,15 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_simple_recycler)
-        //set up the toolbar
-        initToolbarEditPlayers()
-        enableHomeAsUp { onBackPressed() }
         //get info from the intent
         val teamID = intent.getStringExtra(KEY_TEAM_ID)
         presenter.fetchTeam(teamID)
+        isOwner = intent.getBooleanExtra(KEY_IS_OWNER, false)
+        //set up the toolbar
+        if(isOwner) initToolbarEditPlayers()
+        enableHomeAsUp { onBackPressed() }
         //set up the recycler
+        adapter = EditPlayerRecyclerAdapter(this, isOwner)
         simpleRecycler.layoutManager = LinearLayoutManager(this)
         simpleRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         simpleRecycler.adapter = adapter

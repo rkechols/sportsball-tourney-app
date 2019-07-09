@@ -19,7 +19,7 @@ class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.
     //functions
 
     fun setTournaments(tournaments: List<Tournament>) {
-        this.tournaments = tournaments
+        this.tournaments = tournaments.sortedWith(compareBy { it.name })
         notifyDataSetChanged()
     }
 

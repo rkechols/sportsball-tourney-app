@@ -11,6 +11,7 @@ import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity
+import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_IS_OWNER
 import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_TEAM_ID
 import ss.virovitica.sportsballtourney.model.Team
 
@@ -33,7 +34,7 @@ class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.Team
     override fun onBindViewHolder(holder: TeamHolder, position: Int) = holder.bind(teams[position])
 
     //child class of ViewHolder
-    class TeamHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener, View.OnLongClickListener {
+    inner class TeamHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener, View.OnLongClickListener {
         init {
             parent.setOnClickListener(this)
             parent.setOnLongClickListener(this)
@@ -52,7 +53,7 @@ class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.Team
             itemView.teamDetailText.text = team.playerIDs.size.toString()
         }
         override fun onClick(view: View) {
-            context.startActivity<EditPlayersActivity>(KEY_TEAM_ID to team.id)
+            context.startActivity<EditPlayersActivity>(KEY_TEAM_ID to team.id, KEY_IS_OWNER to true)
         }
 
         override fun onLongClick(v: View?): Boolean {

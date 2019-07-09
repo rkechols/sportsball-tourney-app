@@ -10,7 +10,7 @@ import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.editplayers.view.IEditPlayersView
 import ss.virovitica.sportsballtourney.model.Player
 
-class EditPlayerRecyclerAdapter(private val parentView: IEditPlayersView): RecyclerView.Adapter<EditPlayerRecyclerAdapter.PlayerHolder>() {
+class EditPlayerRecyclerAdapter(private val parentView: IEditPlayersView, private val isOwner: Boolean): RecyclerView.Adapter<EditPlayerRecyclerAdapter.PlayerHolder>() {
     //members
     private var players: List<Player> = ArrayList()
 
@@ -47,7 +47,7 @@ class EditPlayerRecyclerAdapter(private val parentView: IEditPlayersView): Recyc
             }
         }
         override fun onClick(view: View) {
-            parentView.editDialog(player)
+            if(isOwner) parentView.editDialog(player)
         }
     }
 }

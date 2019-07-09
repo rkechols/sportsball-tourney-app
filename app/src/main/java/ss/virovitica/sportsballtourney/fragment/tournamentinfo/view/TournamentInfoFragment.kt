@@ -19,6 +19,9 @@ import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity
+import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_IS_OWNER
+import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_TEAM_ID
 import ss.virovitica.sportsballtourney.activity.editteams.view.EditTeamsActivity
 import ss.virovitica.sportsballtourney.activity.main.view.IMainView
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
@@ -148,6 +151,9 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
             val newView = layoutInflater.inflate(R.layout.view_team, null, false)
             newView.teamNameText.text = team.name
             newView.teamDetailText.text = team.playerIDs.size.toString()
+            newView.setOnClickListener {
+                activity!!.startActivity<EditPlayersActivity>(KEY_TEAM_ID to team.id, KEY_IS_OWNER to isOwner)
+            }
             teamsLayout.addView(newView)
         }
         teamsLayout.requestLayout()
