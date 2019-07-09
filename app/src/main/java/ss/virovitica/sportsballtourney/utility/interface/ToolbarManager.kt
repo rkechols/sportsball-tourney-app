@@ -50,6 +50,17 @@ interface ToolbarManager {
         }
     }
 
+    fun initToolbarEditPlayers(){
+        toolbar.inflateMenu(R.menu.edit_players_toolbar)
+        toolbar.setOnMenuItemClickListener {
+            when (it.itemId) {
+                R.id.action_new_player -> newPlayer()
+                else -> toolbar.ctx.toast(R.string.unknown_option)
+            }
+            true
+        }
+    }
+
     fun logout() {
         toolbar.ctx.toast(R.string.unknown_option)
         Log.e("ToolbarManager", "logout() function not implemented, but called")
@@ -62,6 +73,11 @@ interface ToolbarManager {
 
     fun newTeam() {
         toolbar.ctx.toast(R.string.unknown_option)
-        Log.e("ToolbarManager", "newTournament() function not implemented, but called")
+        Log.e("ToolbarManager", "newTeam() function not implemented, but called")
+    }
+
+    fun newPlayer() {
+        toolbar.ctx.toast(R.string.unknown_option)
+        Log.e("ToolbarManager", "newPlayer() function not implemented, but called")
     }
 }

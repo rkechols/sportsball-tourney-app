@@ -6,8 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import kotlinx.android.synthetic.main.activity_edit_teams.*
-import kotlinx.android.synthetic.main.activity_tournaments.*
+import kotlinx.android.synthetic.main.activity_simple_recycler.*
 import org.jetbrains.anko.find
 import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
@@ -38,7 +37,7 @@ class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, Ne
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_edit_teams)
+        setContentView(R.layout.activity_simple_recycler)
         //set up the toolbar
         initToolbarEditTeams()
         enableHomeAsUp { onBackPressed() }
@@ -46,9 +45,9 @@ class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, Ne
         val tournamentID = intent.getStringExtra(KEY_TOURNAMENT_ID)
         presenter.fetchTournament(tournamentID)
         //set up the recycler
-        teamRecycler.layoutManager = LinearLayoutManager(this)
-        teamRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
-        teamRecycler.adapter = adapter
+        simpleRecycler.layoutManager = LinearLayoutManager(this)
+        simpleRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
+        simpleRecycler.adapter = adapter
     }
 
     override fun onDestroy() {

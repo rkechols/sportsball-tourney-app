@@ -6,6 +6,7 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 import java.util.*
@@ -15,6 +16,7 @@ class FirebaseDao: ILiveDatabase {
         private val database = FirebaseDatabase.getInstance()
         const val TOURNAMENT_TABLE = "tournaments"
         const val TEAM_TABLE = "teams"
+        const val PLAYER_TABLE = "players"
     }
 
     //functions
@@ -74,7 +76,7 @@ class FirebaseDao: ILiveDatabase {
 
     override fun addTeam(team: Team) {
         val table = database.getReference(TEAM_TABLE)
-        table.child(team.teamID).setValue(team)
+        table.child(team.id).setValue(team)
     }
 
     override fun getTeams(listener: ILiveDatabase.Listener, teamIDs: List<String>) {
@@ -91,7 +93,7 @@ class FirebaseDao: ILiveDatabase {
                     var success = false
                     for(it in data.children) {
                         val team = it.getValue(Team::class.java)
-                        if (team != null && team.teamID == teamID) {
+                        if (team != null && team.id == teamID) {
                             teams.add(team)
                             success = true
                             break
@@ -108,8 +110,71 @@ class FirebaseDao: ILiveDatabase {
         })
     }
 
+    override fun getTeam(listener: ILiveDatabase.Listener, teamID: String) {
+        val table = database.getReference(TEAM_TABLE)
+        table.addValueEventListener(object: ValueEventListener {
+            override fun onCancelled(e: DatabaseError) {
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                listener.dataError(R.string.database_error)
+            }
+            override fun onDataChange(data: DataSnapshot) {
+                var success = false
+                data.children.forEach {
+                    val team = it.getValue(Team::class.java)
+                    if(team != null && team.id == teamID) {
+                        listener.teamUpdate(team, this)
+                        success = true
+                    }
+                }
+                if(!success) listener.dataError(R.string.team_not_found)
+            }
+        })
+    }
+
+    override fun updateTeam(team: Team) {
+        val table = database.getReference(TEAM_TABLE)
+        table.child(team.id).setValue(team)
+    }
+
+    override fun addPlayer(player: Player) {
+        val table = database.getReference(PLAYER_TABLE)
+        table.child(player.id).setValue(player)
+    }
+
+    override fun getPlayers(listener: ILiveDatabase.Listener, playerIDs: List<String>) {
+        val table = database.getReference(PLAYER_TABLE)
+        table.addValueEventListener(object: ValueEventListener {
+            override fun onCancelled(e: DatabaseError) {
+                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                listener.dataError(R.string.database_error)
+            }
+            override fun onDataChange(data: DataSnapshot) {
+                val players = LinkedList<Player>()
+                var playerMissing = false
+                for(playerID in playerIDs) {
+                    var success = false
+                    for(it in data.children) {
+                        val player = it.getValue(Player::class.java)
+                        if (player != null && player.id == playerID) {
+                            players.add(player)
+                            success = true
+                            break
+                        }
+                    }
+                    if(!success) {
+                        playerMissing = true
+                        break
+                    }
+                }
+                if(playerMissing) listener.dataError(R.string.player_not_found)
+                else listener.playersUpdate(players, this)
+            }
+        })
+    }
+
     override fun removeListener(listener: ValueEventListener) {
         database.getReference(TOURNAMENT_TABLE).removeEventListener(listener)
         database.getReference(TEAM_TABLE).removeEventListener(listener)
+        database.getReference(PLAYER_TABLE).removeEventListener(listener)
     }
 }

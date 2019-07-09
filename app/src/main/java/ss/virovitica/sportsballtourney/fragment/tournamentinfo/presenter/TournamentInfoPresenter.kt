@@ -34,7 +34,7 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
             var isManager = false
             for (manager in tournament.managers) {
                 //scan the tournament's list of managing users for the current user
-                if(manager.userID == user.uid) {
+                if(manager.id == user.uid) {
                     isManager = true
                     break
                 }

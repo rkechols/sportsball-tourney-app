@@ -31,24 +31,24 @@ class Tournament(val name: String) {
     fun addTeam(team: Team): Boolean {
         if(started || teamIDs.size >= TOURNAMENT_SIZE) return false
         for(teamID in teamIDs) {
-            if(teamID == team.teamID) return false
+            if(teamID == team.id) return false
         }
-        teamIDs.add(team.teamID)
+        teamIDs.add(team.id)
         return true
     }
 
     fun addMatch(match: Match): Boolean {
         for(matchID in matchIDs) {
             //TODO: do we want more criteria for checking if we're allowed to add a match?
-            if(matchID == match.matchID) return false
+            if(matchID == match.id) return false
         }
-        matchIDs.add(match.matchID)
+        matchIDs.add(match.id)
         return true
     }
 
     fun addManager(managerID: String, managerName: String, detail: String): Boolean {
         for (user in managers) {
-            if (user.userID == managerID) return false
+            if (user.id == managerID) return false
         }
         managers.add(User(managerID, managerName, detail))
         return true

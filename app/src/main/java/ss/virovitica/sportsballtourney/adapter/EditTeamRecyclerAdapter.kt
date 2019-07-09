@@ -7,8 +7,11 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.view_team.view.*
 import kotlinx.android.synthetic.main.view_team.view.teamDetailText
+import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity
+import ss.virovitica.sportsballtourney.activity.editplayers.view.EditPlayersActivity.Companion.KEY_TEAM_ID
 import ss.virovitica.sportsballtourney.model.Team
 
 class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.TeamHolder>() {
@@ -30,8 +33,11 @@ class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.Team
     override fun onBindViewHolder(holder: TeamHolder, position: Int) = holder.bind(teams[position])
 
     //child class of ViewHolder
-    class TeamHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener {
-        init { parent.setOnClickListener(this) }
+    class TeamHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener, View.OnLongClickListener {
+        init {
+            parent.setOnClickListener(this)
+            parent.setOnLongClickListener(this)
+        }
 
         //members
         private lateinit var context: Context
@@ -46,8 +52,13 @@ class EditTeamRecyclerAdapter: RecyclerView.Adapter<EditTeamRecyclerAdapter.Team
             itemView.teamDetailText.text = team.playerIDs.size.toString()
         }
         override fun onClick(view: View) {
+            context.startActivity<EditPlayersActivity>(KEY_TEAM_ID to team.id)
+        }
+
+        override fun onLongClick(v: View?): Boolean {
             //TODO
-            context.toast(team.name)
+            context.toast("long click!")
+            return true
         }
     }
 }

@@ -11,6 +11,7 @@
     <string name="database_error">Error: could not reach server</string>
     <string name="tournament_not_found">Error: tournament not found</string>
     <string name="team_not_found">Error: team not found</string>
+    <string name="player_not_found">Error: player not found</string>
     <string name="no_tournament">Error: no tournament selected</string>
 
     <string name="menu_home">Home</string>
@@ -63,4 +64,10 @@
     <string name="team_name">Team Name</string>
     <string name="tournament_full">The tournament is full</string>
     <string name="team_add_failed">Team could not be added</string>
+    <string name="player_add_failed">Player could not be added</string>
+    <string name="team_full">The team is full</string>
+    <string name="generic_jersey_number">#%1$s</string>
+    <string name="new_player">New Player</string>
+    <string name="player_name">Player Name</string>
+    <string name="player_number_optional">Player Number (optional)</string>
 </resources>
