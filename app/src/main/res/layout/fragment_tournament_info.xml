@@ -1,75 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<RelativeLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-    <LinearLayout
+    <!--- manual top margin to account for the actionBar -->
+    <View android:layout_width="match_parent"
+          android:layout_height="?android:attr/actionBarSize"
+          android:layout_alignParentTop="true"
+          android:id="@+id/action_bar_placeholder"/>
+
+    <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="?android:attr/actionBarSize"
-            android:padding="@dimen/gap_normal"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
-
-        <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="@dimen/text_large"
-                android:text="@string/managing_users"/>
+            android:layout_height="match_parent"
+            android:layout_below="@id/action_bar_placeholder">
 
         <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/rectangle"
-                android:id="@+id/managingUsersLayout"/>
-
-        <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_users"
-                android:id="@+id/editUsersButton"/>
-
-        <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/request_to_be_a_manager"
-                android:id="@+id/requestAccessButton"/>
-
-        <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="@dimen/text_large"
-                android:text="@string/teams"/>
-
-        <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/rectangle"
-                android:id="@+id/teamsLayout"/>
-
-        <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_teams"
-                android:id="@+id/editTeamsButton"/>
-
-        <Button
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:padding="@dimen/gap_normal"
-                android:text="@string/start_tournament"
-                android:id="@+id/startTournamentButton"/>
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-        <Button
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/gap_normal"
-                android:text="@string/delete_tournament"
-                android:id="@+id/deleteTournamentButton"/>
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_large"
+                    android:text="@string/managing_users"/>
 
-    </LinearLayout>
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/rectangle"
+                    android:id="@+id/managingUsersLayout"/>
 
-</ScrollView>
+            <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit_users"
+                    android:id="@+id/editUsersButton"/>
+
+            <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/request_to_be_a_manager"
+                    android:id="@+id/requestAccessButton"/>
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_large"
+                    android:text="@string/teams"/>
+
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/rectangle"
+                    android:id="@+id/teamsLayout"/>
+
+            <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/edit_teams"
+                    android:id="@+id/editTeamsButton"/>
+
+            <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/gap_normal"
+                    android:text="@string/start_tournament"
+                    android:id="@+id/startTournamentButton"/>
+
+            <Button
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/gap_normal"
+                    android:text="@string/delete_tournament"
+                    android:id="@+id/deleteTournamentButton"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

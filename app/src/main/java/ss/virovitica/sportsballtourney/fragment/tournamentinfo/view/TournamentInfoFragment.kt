@@ -85,6 +85,7 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         editTeamsButton.visibility = GONE
         startTournamentButton.visibility = GONE
         deleteTournamentButton.visibility = GONE
+        deleteTournamentButton.requestLayout()
     }
 
     override fun setOwnerVisibility() {
@@ -95,6 +96,7 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         editTeamsButton.visibility = VISIBLE
         startTournamentButton.visibility = VISIBLE
         deleteTournamentButton.visibility = VISIBLE
+        deleteTournamentButton.requestLayout()
     }
 
     override fun setGeneralVisibility() {
@@ -105,6 +107,7 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         editTeamsButton.visibility = GONE
         startTournamentButton.visibility = GONE
         deleteTournamentButton.visibility = GONE
+        deleteTournamentButton.requestLayout()
     }
 
     override fun fillViews(tournament: Tournament) {
@@ -134,15 +137,20 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
             if (tournament.teamIDs.size == Tournament.TOURNAMENT_SIZE) startTournamentButton.visibility = VISIBLE
             else startTournamentButton.visibility = GONE
         }
+        if(tournament.started) {
+            startTournamentButton.visibility = GONE
+        }
     }
 
     override fun addTeams(teams: List<Team>) {
-        managingUsersLayout.removeAllViews()
+        teamsLayout.removeAllViews()
         for(team in teams) {
-            val newView = layoutInflater.inflate(R.layout.view_team, managingUsersLayout, true)
+            val newView = layoutInflater.inflate(R.layout.view_team, null, false)
             newView.teamNameText.text = team.name
             newView.teamDetailText.text = team.playerIDs.size.toString()
+            teamsLayout.addView(newView)
         }
+        teamsLayout.requestLayout()
     }
 
     //***DeleteTournamentDialog.Listener***//

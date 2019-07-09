@@ -60,4 +60,7 @@
     <string name="insufficient_teams">Not enough teams to start tournament</string>
 
     <string name="new_team">New Team</string>
+    <string name="team_name">Team Name</string>
+    <string name="tournament_full">The tournament is full</string>
+    <string name="team_add_failed">Team could not be added</string>
 </resources>

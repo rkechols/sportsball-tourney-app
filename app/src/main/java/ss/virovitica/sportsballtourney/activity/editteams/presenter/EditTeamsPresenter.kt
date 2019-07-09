@@ -2,6 +2,7 @@ package ss.virovitica.sportsballtourney.activity.editteams.presenter
 
 import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
+import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.editteams.view.IEditTeamsView
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.model.Team
@@ -14,6 +15,9 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
     private lateinit var tournament: Tournament
     private val teams: MutableList<Team> = ArrayList(Team.MAX_TEAM_SIZE)
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
+    override val tournamentFull: Boolean
+        get() = (tournamentReceived && tournament.ready)
+    private var tournamentReceived = false
 
     //functions
 
@@ -27,6 +31,15 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
         database.getTeams(this, teamIDs)
     }
 
+    override fun addTeam(newTeam: Team) {
+        if(!tournament.addTeam(newTeam)) {
+            view.ctx.toast(R.string.team_add_failed)
+            return
+        }
+        database.addTeam(newTeam)
+        database.updateTournament(tournament)
+    }
+
     override fun unsubscribe() {
         for(listener in databaseListeners) {
             database.removeListener(listener)
@@ -37,7 +50,9 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
+        tournamentReceived = true
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        this.tournament = tournament
         fetchTeams(tournament.teamIDs)
         view.setTitle(tournament.name)
     }

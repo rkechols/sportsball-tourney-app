@@ -1,7 +1,11 @@
 package ss.virovitica.sportsballtourney.activity.editteams.presenter
 
+import ss.virovitica.sportsballtourney.model.Team
+
 interface IEditTeamsPresenter {
+    val tournamentFull: Boolean
     fun fetchTournament(tournamentID: String)
     fun fetchTeams(teamIDs: List<String>)
+    fun addTeam(newTeam: Team)
     fun unsubscribe()
 }

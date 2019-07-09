@@ -3,7 +3,7 @@ package ss.virovitica.sportsballtourney.model
 import java.util.*
 
 class Tournament(val name: String) {
-    constructor(): this("NAME_ERROR")
+    constructor(): this("TOURNAMENT NAME ERROR")
 
     companion object {
         const val TOURNAMENT_SIZE = 16
@@ -29,7 +29,7 @@ class Tournament(val name: String) {
     }
 
     fun addTeam(team: Team): Boolean {
-        if(started) return false
+        if(started || teamIDs.size >= TOURNAMENT_SIZE) return false
         for(teamID in teamIDs) {
             if(teamID == team.teamID) return false
         }
