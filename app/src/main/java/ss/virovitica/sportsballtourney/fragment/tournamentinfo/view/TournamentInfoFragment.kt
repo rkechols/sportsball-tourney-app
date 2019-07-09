@@ -52,6 +52,10 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val v = inflater.inflate(R.layout.fragment_tournament_info, container, false)
         //set up buttons
+        v.editUsersButton.setOnClickListener {
+            //TODO: create a Dialog that shows possible users to invite
+            ctx.toast("CHOOSE A USER DIALOG")
+        }
         v.editTeamsButton.setOnClickListener {
             ctx.startActivity<EditTeamsActivity>(EditTeamsActivity.KEY_TOURNAMENT_ID to presenter.tournament.id)
         }
