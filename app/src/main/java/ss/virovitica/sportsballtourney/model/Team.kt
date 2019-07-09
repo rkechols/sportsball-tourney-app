@@ -3,7 +3,7 @@ package ss.virovitica.sportsballtourney.model
 import java.util.*
 import kotlin.collections.ArrayList
 
-class Team(val name: String) {
+data class Team(val name: String) {
     constructor(): this("TEAM NAME ERROR")
 
     companion object {

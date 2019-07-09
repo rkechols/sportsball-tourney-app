@@ -28,7 +28,7 @@ class NewTeamDialog(private val listener: Listener): DialogFragment() {
             builder.setView(dialogView)
                 .setTitle(R.string.new_team)
                 .setPositiveButton(R.string.ok) { _, _ -> } //see onStart for positive action
-                .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.cancel() }
+                .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.cancel() }
                 .create()
         } ?: throw IllegalStateException("Activity cannot be null")
     }

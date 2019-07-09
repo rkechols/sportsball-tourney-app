@@ -27,7 +27,7 @@ class DeleteTournamentDialog(private val listener: Listener): DialogFragment() {
                     listener.onConfirm()
                     dialog.dismiss()
                 }
-                .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.cancel() }
+                .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.cancel() }
                 .create()
         } ?: throw IllegalStateException("Activity cannot be null")
     }

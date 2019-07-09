@@ -2,7 +2,7 @@ package ss.virovitica.sportsballtourney.model
 
 import java.util.*
 
-class Tournament(val name: String) {
+data class Tournament(val name: String) {
     constructor(): this("TOURNAMENT NAME ERROR")
 
     companion object {
