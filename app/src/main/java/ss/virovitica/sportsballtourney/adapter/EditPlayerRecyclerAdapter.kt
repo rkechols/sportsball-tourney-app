@@ -45,7 +45,9 @@ class EditPlayerRecyclerAdapter: RecyclerView.Adapter<EditPlayerRecyclerAdapter.
             context = itemView.context
             //set fields
             itemView.playerNameText.text = player.name
-            itemView.playerDetailText.text = context.getString(R.string.generic_jersey_number, player.number?.toString() ?: "")
+            if(player.number != null) {
+                itemView.playerDetailText.text = context.getString(R.string.generic_jersey_number, player.number.toString())
+            }
         }
         override fun onClick(view: View) {
             //TODO

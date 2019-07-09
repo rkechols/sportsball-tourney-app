@@ -38,7 +38,7 @@ class NewPlayerDialog(private val listener: Listener): DialogFragment() {
         (dialog as AlertDialog).getButton(Dialog.BUTTON_POSITIVE).setOnClickListener {
             //setting the button action like this removes the automatic call to dismiss()
             val playerName = dialog.playerNameInput.editableText.toString()
-            val playerNumberString = dialog.playerNameInput.editableText.toString()
+            val playerNumberString = dialog.playerNumberInput.editableText.toString()
             var playerNumber: Int?
             try {
                 playerNumber = playerNumberString.toInt()
