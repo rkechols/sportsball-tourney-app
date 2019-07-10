@@ -12,7 +12,7 @@ import ss.virovitica.sportsballtourney.activity.main.view.MainActivity
 import ss.virovitica.sportsballtourney.activity.main.view.MainActivity.Companion.KEY_TOURNAMENT_ID
 import ss.virovitica.sportsballtourney.model.Tournament
 
-class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.TournamentHolder>() {
+class TournamentRecyclerAdapter(private val currentUserID: String): RecyclerView.Adapter<TournamentRecyclerAdapter.TournamentHolder>() {
     //members
     private var tournaments: List<Tournament> = ArrayList()
 
@@ -41,7 +41,15 @@ class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.
             this.tournament = tournament
             context = itemView.context
             //set fields
-            itemView.tournamentNameText.text = tournament.name
+            var isOwner = false
+            for(user in tournament.managers) {
+                if(user.id == currentUserID) {
+                    isOwner = true
+                    break
+                }
+            }
+            if(isOwner) itemView.tournamentNameText.text = context.getString(R.string.generic_starred, tournament.name)
+            else itemView.tournamentNameText.text = tournament.name
             itemView.inProgressText.text =
                 if(!tournament.started) context.getString(R.string.not_started)
                 else {

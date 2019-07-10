@@ -29,13 +29,13 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: ITournamentsPresenter by inject { parametersOf(this) }
-    private val adapter = TournamentRecyclerAdapter()
     override val context: Context
         get() = this
     override val fragmentManager: FragmentManager
         get() = supportFragmentManager
     override val authUI: AuthUI by inject()
     override val auth: FirebaseAuth by inject()
+    private val adapter = TournamentRecyclerAdapter(auth.currentUser?.uid ?: "")
 
     //functions
 
