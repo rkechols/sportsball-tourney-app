@@ -47,6 +47,9 @@
     <string name="no_managers">No managing users</string>
     <string name="edit_users">Edit Users</string>
     <string name="select_managing_users">Select managing users</string>
+    <string name="relinquish_privileges">Relinquish Privileges</string>
+    <string name="relinquish_privileges_confirmation">Are you sure you want to remove yourself from the list of managing users and relinquish privileges to manage this tournament?</string>
+    <string name="remove_me">Remove Me</string>
     <string name="request_to_be_a_manager">Request to be a manager</string>
     <string name="no_teams">No teams</string>
     <string name="edit_teams">Edit Teams</string>

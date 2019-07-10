@@ -226,6 +226,7 @@ class FirebaseDao: ILiveDatabase {
     }
 
     override fun removeListener(listener: ValueEventListener) {
+        database.getReference(USER_TABLE).removeEventListener(listener)
         database.getReference(TOURNAMENT_TABLE).removeEventListener(listener)
         database.getReference(TEAM_TABLE).removeEventListener(listener)
         database.getReference(PLAYER_TABLE).removeEventListener(listener)

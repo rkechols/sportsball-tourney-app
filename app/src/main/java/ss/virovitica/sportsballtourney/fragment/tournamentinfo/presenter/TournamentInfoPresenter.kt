@@ -9,6 +9,7 @@ import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.model.User
 import java.util.*
 
 class TournamentInfoPresenter(private val view: ITournamentInfoView, private val auth: FirebaseAuth, private val database: ILiveDatabase):
@@ -55,6 +56,12 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
 
     override fun fetchTeams(teamIDs: List<String>) {
         database.getTeams(this, teamIDs)
+    }
+
+    override fun updateManagingUsers(managingUsers: List<User>) {
+        tournament.managers.clear()
+        tournament.managers.addAll(managingUsers)
+        database.updateTournament(tournament)
     }
 
     override fun unsubscribe() {

@@ -15,12 +15,16 @@
             android:id="@+id/usernameText"/>
 
     <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_small"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentRight="true"
             android:layout_toEndOf="@id/usernameText"
             android:layout_toRightOf="@id/usernameText"
             android:textSize="@dimen/text_normal"
+            android:textAlignment="viewEnd"
+            android:gravity="end"
             android:id="@+id/userDetailText"/>
 
 </RelativeLayout>

@@ -27,6 +27,8 @@ import ss.virovitica.sportsballtourney.activity.main.view.IMainView
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog.Companion.DELETE_TOURNAMENT_DIALOG
+import ss.virovitica.sportsballtourney.dialog.RemoveSelfDialog
+import ss.virovitica.sportsballtourney.dialog.RemoveSelfDialog.Companion.REMOVE_SELF_DIALOG
 import ss.virovitica.sportsballtourney.dialog.SelectUsersDialog
 import ss.virovitica.sportsballtourney.dialog.SelectUsersDialog.Companion.SELECT_USERS_DIALOG
 import ss.virovitica.sportsballtourney.dialog.StartTournamentDialog
@@ -36,7 +38,9 @@ import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.model.User
 
-class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener, StartTournamentDialog.Listener, SelectUsersDialog.Listener {
+class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener, StartTournamentDialog.Listener,
+    SelectUsersDialog.Listener, RemoveSelfDialog.Listener {
+
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment.KEY_TOURNAMENT_ID"
     }
@@ -133,9 +137,10 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         }
         else {
             for(manager in tournament.managers) {
-                val newView = layoutInflater.inflate(R.layout.view_manager, managingUsersLayout, true)
+                val newView = layoutInflater.inflate(R.layout.view_manager, null, false)
                 newView.usernameText.text = manager.name
                 newView.userDetailText.text = manager.detail
+                managingUsersLayout.addView(newView)
             }
         }
         //fill info about teams
@@ -188,8 +193,13 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     //***SelectUsersDialog.Listener***//
 
     override fun onSaveManagers(managingUsers: List<User>, removedSelf: Boolean) {
-        if(removedSelf) ctx.toast("Removing yourself!")
-        else ctx.toast("Not removing self")
-        //TODO
+        if(removedSelf) RemoveSelfDialog(this, managingUsers).show(activity!!.supportFragmentManager, REMOVE_SELF_DIALOG)
+        else onConfirmChange(managingUsers)
+    }
+
+    //***RemoveSelfDialog.Listener***//
+
+    override fun onConfirmChange(newManagingUsers: List<User>) {
+        presenter.updateManagingUsers(newManagingUsers)
     }
 }

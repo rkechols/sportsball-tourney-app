@@ -11,7 +11,6 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
-import kotlinx.android.synthetic.main.dialog_select_users.*
 import kotlinx.android.synthetic.main.dialog_select_users.view.usersRecycler
 import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
@@ -24,7 +23,6 @@ import java.util.*
 class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: Listener): DialogFragment(), ILiveDatabase.Listener {
     companion object {
         const val SELECT_USERS_DIALOG = "ss.virovitica.sportsballtourney.dialog.SelectUsersDialog"
-        private const val USER_LIST_MAX_HEIGHT = 200
     }
 
     interface Listener {
@@ -95,11 +93,6 @@ class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: 
     override fun onDismiss(dialog: DialogInterface?) {
         unsubscribe()
         super.onDismiss(dialog)
-    }
-
-    override fun onDestroy() {
-        unsubscribe()
-        super.onDestroy()
     }
 
     //***ILiveDatabase.Listener***//
