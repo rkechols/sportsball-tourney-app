@@ -221,7 +221,7 @@ class FirebaseDao: ILiveDatabase {
                     var error = false
                     if(!data.hasChild(playerID)) error = true
                     else {
-                        val player = data.getValue(Player::class.java)
+                        val player = data.child(playerID).getValue(Player::class.java)
                         if (player != null && player.id == playerID) {
                             players.add(player)
                         } else error = true
