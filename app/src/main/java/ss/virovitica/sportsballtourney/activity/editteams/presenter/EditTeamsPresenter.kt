@@ -17,6 +17,8 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
     override val tournamentFull: Boolean
         get() = (tournamentReceived && tournament.ready)
+    override val tournamentStarted: Boolean
+        get() = (tournamentReceived && tournament.started)
     private var tournamentReceived = false
     private var deleting = false
 

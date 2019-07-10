@@ -66,13 +66,13 @@ class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, Te
     }
 
     override fun editDialog(team: Team) {
-        TeamDialog(this, team).show(supportFragmentManager, TEAM_DIALOG)
+        TeamDialog(this, team, !presenter.tournamentStarted).show(supportFragmentManager, TEAM_DIALOG)
     }
 
     //***ToolbarManager***//
 
     override fun newTeam() {
-        if(!presenter.tournamentFull) TeamDialog(this, null).show(supportFragmentManager, TEAM_DIALOG)
+        if(!presenter.tournamentFull) TeamDialog(this, null, !presenter.tournamentStarted).show(supportFragmentManager, TEAM_DIALOG)
         else toast(R.string.tournament_full)
     }
 

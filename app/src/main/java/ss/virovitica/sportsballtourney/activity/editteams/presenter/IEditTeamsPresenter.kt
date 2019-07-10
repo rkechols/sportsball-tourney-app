@@ -4,6 +4,7 @@ import ss.virovitica.sportsballtourney.model.Team
 
 interface IEditTeamsPresenter {
     val tournamentFull: Boolean
+    val tournamentStarted: Boolean
     fun fetchTournament(tournamentID: String)
     fun fetchTeams(teamIDs: List<String>)
     fun addTeam(newTeam: Team)

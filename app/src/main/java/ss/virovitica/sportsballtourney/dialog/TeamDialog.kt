@@ -10,7 +10,7 @@ import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Team
 
-class TeamDialog(private val listener: Listener, private val team: Team?): DialogFragment() {
+class TeamDialog(private val listener: Listener, private val team: Team?, private val deletable: Boolean): DialogFragment() {
     companion object {
         const val TEAM_DIALOG = "ss.virovitica.sportsballtourney.dialog.TeamDialog"
     }
@@ -35,7 +35,7 @@ class TeamDialog(private val listener: Listener, private val team: Team?): Dialo
             //edit team
             if(team != null) {
                 builder.setTitle(R.string.edit_team)
-                    .setNegativeButton(R.string.delete) { _, _ -> listener.onDelete(team.id) }
+                if(deletable) builder.setNegativeButton(R.string.delete) { _, _ -> listener.onDelete(team.id) }
                 dialogView.teamNameInput.setText(team.name)
             }
             //new team
