@@ -49,7 +49,7 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
         deleting = true
         tournament.teamIDs.remove(teamID)
         database.updateTournament(tournament)
-        database.deletePlayer(teamID)
+        database.deleteTeam(teamID)
     }
 
     override fun unsubscribe() {

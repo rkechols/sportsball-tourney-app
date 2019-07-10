@@ -22,6 +22,7 @@ interface ILiveDatabase {
     fun addTeam(team: Team)
     fun getTeams(listener: Listener, teamIDs: List<String>)
     fun getTeam(listener: Listener, teamID: String)
+    fun deleteTeam(teamID: String)
     fun updateTeam(team: Team)
 
     fun addPlayer(player: Player)

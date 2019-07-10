@@ -23,6 +23,8 @@ class FirebaseDao: ILiveDatabase {
 
     //functions
 
+    private fun logError(e: DatabaseError) = Log.e("FirebaseDao", "Database read failed: " + e.message)
+
     override fun saveUser(user: User) {
         val table = database.getReference(USER_TABLE)
         table.child(user.id).setValue(user)
@@ -31,9 +33,7 @@ class FirebaseDao: ILiveDatabase {
     override fun getAllUsers(listener: ILiveDatabase.Listener) {
         val table = database.getReference(USER_TABLE)
         table.addValueEventListener(object: ValueEventListener {
-            override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
-            }
+            override fun onCancelled(e: DatabaseError) { logError(e) }
             override fun onDataChange(data: DataSnapshot) {
                 val newUsers = LinkedList<User>()
                 data.children.forEach {
@@ -49,19 +49,19 @@ class FirebaseDao: ILiveDatabase {
         val table = database.getReference(USER_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                logError(e)
                 listener.dataError(R.string.database_error)
             }
             override fun onDataChange(data: DataSnapshot) {
-                var success = false
-                data.children.forEach {
-                    val user = it.getValue(User::class.java)
-                    if(user != null && user.id == userID) {
+                var error = false
+                if(!data.hasChild(userID)) error = true
+                else {
+                    val user = data.child(userID).getValue(User::class.java)
+                    if (user != null && user.id == userID) {
                         listener.userUpdate(user, this)
-                        success = true
-                    }
+                    } else error = true
                 }
-                if(!success) listener.dataError(R.string.user_not_found)
+                if(error) listener.dataError(R.string.user_not_found)
             }
         })
     }
@@ -74,9 +74,7 @@ class FirebaseDao: ILiveDatabase {
     override fun getAllTournaments(listener: ILiveDatabase.Listener) {
         val table = database.getReference(TOURNAMENT_TABLE)
         table.addValueEventListener(object: ValueEventListener {
-            override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
-            }
+            override fun onCancelled(e: DatabaseError) { logError(e) }
             override fun onDataChange(data: DataSnapshot) {
                 val newTournaments = LinkedList<Tournament>()
                 data.children.forEach {
@@ -92,25 +90,36 @@ class FirebaseDao: ILiveDatabase {
         val table = database.getReference(TOURNAMENT_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                logError(e)
                 listener.dataError(R.string.database_error)
             }
             override fun onDataChange(data: DataSnapshot) {
-                var success = false
-                data.children.forEach {
-                    val tournament = it.getValue(Tournament::class.java)
-                    if(tournament != null && tournament.id == tournamentID) {
+                var error = false
+                if(!data.hasChild(tournamentID)) error = true
+                else {
+                    val tournament = data.child(tournamentID).getValue(Tournament::class.java)
+                    if (tournament != null && tournament.id == tournamentID) {
                         listener.tournamentUpdate(tournament, this)
-                        success = true
-                    }
+                    } else error = true
                 }
-                if(!success) listener.dataError(R.string.tournament_not_found)
+                if(error) listener.dataError(R.string.tournament_not_found)
             }
         })
     }
 
     override fun deleteTournament(tournamentID: String) {
         val table = database.getReference(TOURNAMENT_TABLE)
+        table.child(tournamentID).addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(data: DataSnapshot) {
+                val tournament = data.getValue(Tournament::class.java)
+                if(tournament != null && tournament.id == tournamentID) {
+                    for(teamID in tournament.teamIDs) {
+                        deleteTeam(teamID)
+                    }
+                }
+            }
+            override fun onCancelled(e: DatabaseError) { logError(e) }
+        })
         table.child(tournamentID).removeValue()
     }
 
@@ -128,25 +137,22 @@ class FirebaseDao: ILiveDatabase {
         val table = database.getReference(TEAM_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                logError(e)
                 listener.dataError(R.string.database_error)
             }
             override fun onDataChange(data: DataSnapshot) {
                 val teams = LinkedList<Team>()
                 var teamMissing = false
                 for(teamID in teamIDs) {
-                    var success = false
-                    for(it in data.children) {
-                        val team = it.getValue(Team::class.java)
+                    var error = false
+                    if(!data.hasChild(teamID)) error = true
+                    else {
+                        val team = data.child(teamID).getValue(Team::class.java)
                         if (team != null && team.id == teamID) {
                             teams.add(team)
-                            success = true
-                            break
-                        }
+                        } else error = true
                     }
-                    if(!success) {
-                        teamMissing = true
-                    }
+                    if(error) teamMissing = true
                 }
                 if(teamMissing) listener.dataError(R.string.team_not_found)
                 listener.teamsUpdate(teams, this)
@@ -158,21 +164,37 @@ class FirebaseDao: ILiveDatabase {
         val table = database.getReference(TEAM_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                logError(e)
                 listener.dataError(R.string.database_error)
             }
             override fun onDataChange(data: DataSnapshot) {
-                var success = false
-                data.children.forEach {
-                    val team = it.getValue(Team::class.java)
-                    if(team != null && team.id == teamID) {
+                var error = false
+                if(!data.hasChild(teamID)) error = true
+                else {
+                    val team = data.child(teamID).getValue(Team::class.java)
+                    if (team != null && team.id == teamID) {
                         listener.teamUpdate(team, this)
-                        success = true
-                    }
+                    } else error = true
                 }
-                if(!success) listener.dataError(R.string.team_not_found)
+                if(error) listener.dataError(R.string.team_not_found)
             }
         })
+    }
+
+    override fun deleteTeam(teamID: String) {
+        val table = database.getReference(TEAM_TABLE)
+        table.child(teamID).addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(data: DataSnapshot) {
+                val team = data.getValue(Team::class.java)
+                if(team != null && team.id == teamID) {
+                    for(playerID in team.playerIDs) {
+                        deletePlayer(playerID)
+                    }
+                }
+            }
+            override fun onCancelled(e: DatabaseError) { logError(e) }
+        })
+        table.child(teamID).removeValue()
     }
 
     override fun updateTeam(team: Team) {
@@ -189,25 +211,22 @@ class FirebaseDao: ILiveDatabase {
         val table = database.getReference(PLAYER_TABLE)
         table.addValueEventListener(object: ValueEventListener {
             override fun onCancelled(e: DatabaseError) {
-                Log.e("FirebaseDao", "Database read failed: " + e.message)
+                logError(e)
                 listener.dataError(R.string.database_error)
             }
             override fun onDataChange(data: DataSnapshot) {
                 val players = LinkedList<Player>()
                 var playerMissing = false
                 for(playerID in playerIDs) {
-                    var success = false
-                    for(it in data.children) {
-                        val player = it.getValue(Player::class.java)
+                    var error = false
+                    if(!data.hasChild(playerID)) error = true
+                    else {
+                        val player = data.getValue(Player::class.java)
                         if (player != null && player.id == playerID) {
                             players.add(player)
-                            success = true
-                            break
-                        }
+                        } else error = true
                     }
-                    if(!success) {
-                        playerMissing = true
-                    }
+                    if(error) playerMissing = true
                 }
                 if(playerMissing) listener.dataError(R.string.player_not_found)
                 listener.playersUpdate(players, this)
