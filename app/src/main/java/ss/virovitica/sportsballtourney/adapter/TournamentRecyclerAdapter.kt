@@ -29,7 +29,7 @@ class TournamentRecyclerAdapter: RecyclerView.Adapter<TournamentRecyclerAdapter.
     override fun onBindViewHolder(holder: TournamentHolder, position: Int) { holder.bind(tournaments[position]) }
 
     //child class of ViewHolder
-    class TournamentHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener {
+    inner class TournamentHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener {
         init { parent.setOnClickListener(this) }
 
         //members

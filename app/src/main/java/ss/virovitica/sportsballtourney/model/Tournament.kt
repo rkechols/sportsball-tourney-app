@@ -53,4 +53,30 @@ data class Tournament(val name: String) {
         managers.add(User(managerID, managerName, detail))
         return true
     }
+
+
+    //generated functions
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+        other as Tournament
+        if (name != other.name) return false
+        if (id != other.id) return false
+        if (teamIDs != other.teamIDs) return false
+        if (matchIDs != other.matchIDs) return false
+        if (managers != other.managers) return false
+        if (started != other.started) return false
+        if (finished != other.finished) return false
+        return true
+    }
+    override fun hashCode(): Int {
+        var result = name.hashCode()
+        result = 31 * result + id.hashCode()
+        result = 31 * result + teamIDs.hashCode()
+        result = 31 * result + matchIDs.hashCode()
+        result = 31 * result + managers.hashCode()
+        result = 31 * result + started.hashCode()
+        result = 31 * result + finished.hashCode()
+        return result
+    }
 }

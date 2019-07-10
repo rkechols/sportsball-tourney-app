@@ -14,11 +14,13 @@
     <string name="team_not_found">Error: team not found</string>
     <string name="player_not_found">Error: player not found</string>
     <string name="no_tournament">Error: no tournament selected</string>
+    <string name="unauthorized_action">Error: unauthorized action</string>
     <string name="empty_field">Please fill all required fields</string>
 
     <string name="login">Login</string>
     <string name="continue_as_guest">Continue as guest</string>
     <string name="ok">OK</string>
+    <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="logout">Log out</string>
     <string name="logout_confirm_message">Are you sure you want to log out?</string>
@@ -44,6 +46,7 @@
     <string name="managing_users">Managing users</string>
     <string name="no_managers">No managing users</string>
     <string name="edit_users">Edit Users</string>
+    <string name="select_managing_users">Select managing users</string>
     <string name="request_to_be_a_manager">Request to be a manager</string>
     <string name="no_teams">No teams</string>
     <string name="edit_teams">Edit Teams</string>

@@ -27,13 +27,16 @@ import ss.virovitica.sportsballtourney.activity.main.view.IMainView
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog.Companion.DELETE_TOURNAMENT_DIALOG
+import ss.virovitica.sportsballtourney.dialog.SelectUsersDialog
+import ss.virovitica.sportsballtourney.dialog.SelectUsersDialog.Companion.SELECT_USERS_DIALOG
 import ss.virovitica.sportsballtourney.dialog.StartTournamentDialog
 import ss.virovitica.sportsballtourney.dialog.StartTournamentDialog.Companion.START_TOURNAMENT_DIALOG
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.model.User
 
-class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener, StartTournamentDialog.Listener {
+class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentDialog.Listener, StartTournamentDialog.Listener, SelectUsersDialog.Listener {
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment.KEY_TOURNAMENT_ID"
     }
@@ -44,6 +47,7 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     private val presenter: ITournamentInfoPresenter by inject { parametersOf(this) }
     private var isGuest = true
     private var isOwner = false
+    private lateinit var v: View
 
     //functions
 
@@ -53,8 +57,8 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         val v = inflater.inflate(R.layout.fragment_tournament_info, container, false)
         //set up buttons
         v.editUsersButton.setOnClickListener {
-            //TODO: create a Dialog that shows possible users to invite
-            ctx.toast("CHOOSE A USER DIALOG")
+            val currentManagingUsers: List<User> = presenter.tournament.managers
+            SelectUsersDialog(currentManagingUsers, this).show(activity!!.supportFragmentManager, SELECT_USERS_DIALOG)
         }
         v.editTeamsButton.setOnClickListener {
             ctx.startActivity<EditTeamsActivity>(EditTeamsActivity.KEY_TOURNAMENT_ID to presenter.tournament.id)
@@ -68,6 +72,7 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         v.deleteTournamentButton.setOnClickListener {
             DeleteTournamentDialog(this).show(activity!!.supportFragmentManager, DELETE_TOURNAMENT_DIALOG)
         }
+        this.v = v
         return v
     }
 
@@ -178,5 +183,13 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
 
     override fun onConfirmStart() {
         presenter.startTournament()
+    }
+
+    //***SelectUsersDialog.Listener***//
+
+    override fun onSaveManagers(managingUsers: List<User>, removedSelf: Boolean) {
+        if(removedSelf) ctx.toast("Removing yourself!")
+        else ctx.toast("Not removing self")
+        //TODO
     }
 }
