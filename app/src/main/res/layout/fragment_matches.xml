@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+    <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/bottomNavigation"
+            android:id="@+id/innerFragmentHolder"/>
+
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:background="@color/colorPrimary"
+            android:id="@+id/bottomNavigation">
+
+        <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_toStartOf="@id/center_marker"
+                android:layout_toLeftOf="@id/center_marker"
+                android:padding="@dimen/gap_small"
+                android:background="?android:attr/selectableItemBackground"
+                android:text="@string/groups"
+                android:textColor="@color/colorWhite"
+                android:drawableTop="@android:drawable/ic_menu_sort_by_size"
+                android:drawableTint="@color/colorWhite"
+                android:id="@+id/groupsNavigation"/>
+
+        <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_centerInParent="true"
+                android:id="@+id/center_marker"/>
+
+        <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:layout_toEndOf="@id/center_marker"
+                android:layout_toRightOf="@id/center_marker"
+                android:padding="@dimen/gap_small"
+                android:background="?android:attr/selectableItemBackground"
+                android:text="@string/bracket"
+                android:textColor="@color/colorWhite"
+                android:drawableTop="@android:drawable/ic_menu_sort_by_size"
+                android:drawableTint="@color/colorWhite"
+                android:id="@+id/bracketNavigation"/>
+
+    </RelativeLayout>
+
+</RelativeLayout>

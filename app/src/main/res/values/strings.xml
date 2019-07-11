@@ -68,4 +68,6 @@
     <string name="edit_player">Edit Player</string>
     <string name="player_name">Player Name</string>
     <string name="player_number_optional">Player Number (optional)</string>
+    <string name="groups">Groups</string>
+    <string name="bracket">Bracket</string>
 </resources>
