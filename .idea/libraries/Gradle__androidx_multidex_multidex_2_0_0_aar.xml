@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.multidex:multidex:2.0.0@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/8f1b43234b3b3212c85abafb0d94c45b/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/8f1b43234b3b3212c85abafb0d94c45b/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/48ede38a2a59d9c3e7ce0f60ffc18e9b/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/48ede38a2a59d9c3e7ce0f60ffc18e9b/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

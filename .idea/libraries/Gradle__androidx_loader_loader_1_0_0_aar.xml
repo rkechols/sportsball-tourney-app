@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.loader:loader:1.0.0@aar">
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/c7a47ecba8b5c748125e5ffc5e34fd6c/res" />
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/c7a47ecba8b5c748125e5ffc5e34fd6c/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/22721f3fbb5656853f5a9b821a8a1608/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/22721f3fbb5656853f5a9b821a8a1608/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: com.google.android.gms:play-services-auth:16.0.1@aar">
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/088bb9f4f81fbb3caf11b1524e8dda1b/res" />
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/088bb9f4f81fbb3caf11b1524e8dda1b/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/43c0e0617ab5b9e90dd4021f72e566e7/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/43c0e0617ab5b9e90dd4021f72e566e7/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

@@ -39,7 +39,6 @@ dependencies {
     implementation "org.jetbrains.anko:anko-common:$anko_version"
     implementation "org.jetbrains.anko:anko-design:$anko_version"
     implementation "com.android.support:design:$support_version"
-
     //Firebase
     implementation 'com.google.firebase:firebase-firestore:20.1.0'
     implementation 'com.firebaseui:firebase-ui-auth:4.3.1'
@@ -51,6 +50,8 @@ dependencies {
     implementation "org.koin:koin-core-ext:$koin_version"
     implementation "org.koin:koin-android:$koin_version"
     implementation "org.koin:koin-android-viewmodel:$koin_version"
+    //Time units
+    implementation 'com.github.kizitonwose.time:time-android:1.0.3'
 }
 
 apply plugin: 'com.google.gms.google-services'
