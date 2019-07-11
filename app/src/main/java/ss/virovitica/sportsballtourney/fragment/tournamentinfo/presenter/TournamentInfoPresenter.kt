@@ -24,13 +24,13 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     //functions
 
     private fun generateGroupMatches() {
-        for(group in tournament.groups) {
-            for(i in 0 until group.teamIDs.size) { //team A
-                val teamIdA = group.teamIDs[i]
-                for(j in i+1 until group.teamIDs.size) { //team B
-                    val teamIdB = group.teamIDs[j]
+        for(group in tournament.getGroups()) {
+            for(i in 0 until group.getTeamIDs().size) { //team A
+                val teamIdA = group.getTeamIDs()[i]
+                for(j in i+1 until group.getTeamIDs().size) { //team B
+                    val teamIdB = group.getTeamIDs()[j]
                     val match = Match(teamIdA, teamIdB)
-                    group.matchIDs.add(match.id)
+                    group.addMatch(match.id)
                     database.addMatch(match)
                 }
             }

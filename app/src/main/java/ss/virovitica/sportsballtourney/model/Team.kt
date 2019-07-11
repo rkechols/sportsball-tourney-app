@@ -16,6 +16,8 @@ data class Team(var name: String) {
     val full: Boolean
         get() = (playerIDs.size == MAX_TEAM_SIZE)
 
+    //functions
+
     fun addPlayer(player: Player): Boolean {
         if(playerIDs.size == MAX_TEAM_SIZE) return false
         return playerIDs.add(player.id)

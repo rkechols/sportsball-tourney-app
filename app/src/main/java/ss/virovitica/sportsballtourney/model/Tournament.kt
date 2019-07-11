@@ -13,8 +13,8 @@ data class Tournament(val name: String) {
     //members
     val id = UUID.randomUUID().toString()
     val teamIDs: MutableList<String> = ArrayList(TOURNAMENT_SIZE)
-    val bracketMatchIDs: MutableList<String> = ArrayList(TOURNAMENT_SIZE - 1)
-    val groups: MutableList<Group> = ArrayList(NUMBER_OF_GROUPS)
+    private val bracketMatchIDs: MutableList<String> = ArrayList(TOURNAMENT_SIZE - 1)
+    private val groups: MutableList<Group> = ArrayList(NUMBER_OF_GROUPS)
     val managers: MutableList<User> = LinkedList()
     var started = false
         private set
@@ -24,6 +24,9 @@ data class Tournament(val name: String) {
         get() = (teamIDs.size == TOURNAMENT_SIZE)
 
     //functions
+
+    fun getBracketMatchIDs(): List<String> = bracketMatchIDs
+    fun getGroups(): List<Group> = groups
 
     fun startTournament(): Boolean {
         if(!ready) return false
