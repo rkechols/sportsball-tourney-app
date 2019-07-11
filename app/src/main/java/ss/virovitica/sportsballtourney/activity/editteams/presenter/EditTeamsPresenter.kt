@@ -35,7 +35,7 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
     }
 
     override fun addTeam(newTeam: Team) {
-        if(!tournament.addTeam(newTeam)) {
+        if(!tournament.addTeam(newTeam.id)) {
             view.ctx.toast(R.string.team_add_failed)
             return
         }

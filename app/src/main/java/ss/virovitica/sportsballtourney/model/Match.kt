@@ -2,7 +2,7 @@ package ss.virovitica.sportsballtourney.model
 
 import java.util.*
 
-data class Match(val teamA: Team, val teamB: Team) {
+data class Match(val teamIdA: String, val teamIdB: String) {
     val id: String = UUID.randomUUID().toString()
 
     //generated functions

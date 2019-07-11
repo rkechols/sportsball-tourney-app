@@ -32,21 +32,16 @@ data class Tournament(val name: String) {
         return true
     }
 
-    fun addTeam(team: Team): Boolean {
+    fun addTeam(teamID: String): Boolean {
         if(started || teamIDs.size >= TOURNAMENT_SIZE) return false
-        for(teamID in teamIDs) {
-            if(teamID == team.id) return false
-        }
-        teamIDs.add(team.id)
+        if(teamIDs.contains(teamID)) return false
+        teamIDs.add(teamID)
         return true
     }
 
-    fun addMatch(match: Match): Boolean {
-        for(matchID in bracketMatchIDs) {
-            //TODO: do we want more criteria for checking if we're allowed to add a match?
-            if(matchID == match.id) return false
-        }
-        bracketMatchIDs.add(match.id)
+    fun addMatch(matchID: String): Boolean {
+        if(bracketMatchIDs.contains(matchID)) return false
+        bracketMatchIDs.add(matchID)
         return true
     }
 

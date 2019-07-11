@@ -3,12 +3,11 @@ package ss.virovitica.sportsballtourney.database
 import android.util.Log
 import androidx.annotation.StringRes
 import com.google.firebase.database.ValueEventListener
-import ss.virovitica.sportsballtourney.model.Player
-import ss.virovitica.sportsballtourney.model.Team
-import ss.virovitica.sportsballtourney.model.Tournament
-import ss.virovitica.sportsballtourney.model.User
+import ss.virovitica.sportsballtourney.model.*
 
 interface ILiveDatabase {
+    fun removeListener(listener: ValueEventListener)
+
     fun saveUser(user: User)
     fun getAllUsers(listener: Listener)
     fun getUser(userID: String, listener: Listener)
@@ -30,7 +29,11 @@ interface ILiveDatabase {
     fun deletePlayer(playerID: String)
     fun updatePlayer(player: Player)
 
-    fun removeListener(listener: ValueEventListener)
+    fun addMatch(match: Match)
+    fun getMatches(listener: Listener, matchIDs: List<String>)
+    fun getMatch(listener: Listener, matchID: String)
+    fun deleteMatch(matchID: String)
+    fun updateMatch(match: Match)
 
     interface Listener {
         fun usersAllUpdate(users: List<User>, listener: ValueEventListener) {
@@ -53,6 +56,12 @@ interface ILiveDatabase {
         }
         fun playersUpdate(players: List<Player>, listener: ValueEventListener) {
             Log.e("ILiveDatabase.Listener", "playersUpdate() not implemented, but called")
+        }
+        fun matchesUpdate(matches: List<Match>, listener: ValueEventListener) {
+            Log.e("ILiveDatabase.Listener", "matchesUpdate() not implemented, but called")
+        }
+        fun matchUpdate(match: Match, listener: ValueEventListener) {
+            Log.e("ILiveDatabase.Listener", "matchUpdate() not implemented, but called")
         }
         fun dataError(@StringRes messageID: Int)
     }

@@ -13,6 +13,7 @@
     <string name="tournament_not_found">Error: tournament not found</string>
     <string name="team_not_found">Error: team not found</string>
     <string name="player_not_found">Error: player not found</string>
+    <string name="match_not_found">Error: match not found</string>
     <string name="no_tournament">Error: no tournament selected</string>
     <string name="unauthorized_action">Error: unauthorized action</string>
     <string name="empty_field">Please fill all required fields</string>

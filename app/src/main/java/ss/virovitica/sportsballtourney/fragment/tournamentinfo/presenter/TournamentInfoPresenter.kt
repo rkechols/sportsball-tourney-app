@@ -7,6 +7,7 @@ import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
+import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.model.User
@@ -21,6 +22,20 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     private var isDeleting = false
 
     //functions
+
+    private fun generateGroupMatches() {
+        for(group in tournament.groups) {
+            for(i in 0 until group.teamIDs.size) { //team A
+                val teamIdA = group.teamIDs[i]
+                for(j in i+1 until group.teamIDs.size) { //team B
+                    val teamIdB = group.teamIDs[j]
+                    val match = Match(teamIdA, teamIdB)
+                    group.matchIDs.add(match.id)
+                    database.addMatch(match)
+                }
+            }
+        }
+    }
 
     //***ITournamentInfoPresenter***//
 
@@ -72,7 +87,8 @@ class TournamentInfoPresenter(private val view: ITournamentInfoView, private val
     }
 
     override fun startTournament() {
-        if(tournament.startTournament()) {
+        if(tournament.startTournament()) { //creates groups
+            generateGroupMatches() //fills groups with their matches
             database.updateTournament(tournament)
         }
         else view.ctx.toast(R.string.start_failed)
