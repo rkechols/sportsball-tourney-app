@@ -4,9 +4,16 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+    <!--- manual top margin to account for the actionBar -->
+    <View android:layout_width="match_parent"
+          android:layout_height="?android:attr/actionBarSize"
+          android:layout_alignParentTop="true"
+          android:id="@+id/action_bar_placeholder"/>
+
     <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_below="@id/action_bar_placeholder"
             android:layout_above="@id/bottomNavigation"
             android:id="@+id/innerFragmentHolder"/>
 

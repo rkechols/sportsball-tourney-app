@@ -11,12 +11,15 @@ import android.graphics.PorterDuff
 import android.os.Build
 import android.widget.Button
 import androidx.annotation.ColorRes
-import org.jetbrains.anko.toast
-
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.view.BracketFragment
+import ss.virovitica.sportsballtourney.fragment.matches.groups.view.GroupsFragment
+import ss.virovitica.sportsballtourney.utility.switchToFragment
 
 class MatchesFragment: Fragment() {
     //members
     private var groupsShown = false
+    private val groupsFragment = GroupsFragment()
+    private val bracketFragment = BracketFragment()
 
     //functions
 
@@ -25,6 +28,7 @@ class MatchesFragment: Fragment() {
         groupsShown = true
         tintViewDrawable(groupsNavigation, R.color.colorPrimaryDark)
         tintViewDrawable(bracketNavigation, R.color.colorWhite)
+        switchToFragment(activity!!.supportFragmentManager, R.id.innerFragmentHolder, groupsFragment)
     }
 
     private fun selectBracketTab() {
@@ -32,6 +36,7 @@ class MatchesFragment: Fragment() {
         groupsShown = false
         tintViewDrawable(groupsNavigation, R.color.colorWhite)
         tintViewDrawable(bracketNavigation, R.color.colorPrimaryDark)
+        switchToFragment(activity!!.supportFragmentManager, R.id.innerFragmentHolder, bracketFragment)
     }
 
     private fun tintViewDrawable(view: Button, @ColorRes colorID: Int) {
@@ -51,6 +56,8 @@ class MatchesFragment: Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        //TODO
+        //get info from the intent
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {

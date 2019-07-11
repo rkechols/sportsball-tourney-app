@@ -10,7 +10,6 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
-import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
 import com.google.firebase.auth.FirebaseAuth
@@ -30,6 +29,7 @@ import ss.virovitica.sportsballtourney.fragment.teams.TeamsFragment
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment
 import ss.virovitica.sportsballtourney.model.User
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
+import ss.virovitica.sportsballtourney.utility.switchToFragment
 
 class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigationItemSelectedListener, LogoutManager {
     companion object {
@@ -128,8 +128,8 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.nav_matches -> { switchToFragment(supportFragmentManager, MatchesFragment()) }
-            R.id.nav_teams -> { switchToFragment(supportFragmentManager, TeamsFragment()) }
+            R.id.nav_matches -> { switchToFragment(supportFragmentManager, R.id.fragmentHolder, MatchesFragment()) }
+            R.id.nav_teams -> { switchToFragment(supportFragmentManager, R.id.fragmentHolder, TeamsFragment()) }
             R.id.nav_tourney_details -> {
                 val newFragment = TournamentInfoFragment()
                 val tournamentID = presenter.getTournament()?.id ?: ""
@@ -138,7 +138,7 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
                     args.putString(TournamentInfoFragment.KEY_TOURNAMENT_ID, tournamentID)
                     newFragment.arguments = args
                 }
-                switchToFragment(supportFragmentManager, newFragment) }
+                switchToFragment(supportFragmentManager, R.id.fragmentHolder, newFragment) }
             R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
         val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
@@ -148,9 +148,5 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
 
     //private
 
-    private fun switchToFragment(fm: FragmentManager, newFragment: Fragment) {
-        val currentFragment = fm.findFragmentById(R.id.fragmentHolder)
-        if(currentFragment != null) fm.beginTransaction().remove(currentFragment).commit()
-        fm.beginTransaction().add(R.id.fragmentHolder, newFragment).commit()
-    }
+
 }

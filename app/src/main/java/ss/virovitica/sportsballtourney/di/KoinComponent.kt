@@ -22,6 +22,12 @@ import ss.virovitica.sportsballtourney.activity.tournaments.presenter.Tournament
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
 import ss.virovitica.sportsballtourney.database.FirebaseDao
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.IBracketPresenter
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.view.IBracketView
+import ss.virovitica.sportsballtourney.fragment.matches.groups.presenter.GroupsPresenter
+import ss.virovitica.sportsballtourney.fragment.matches.groups.presenter.IGroupsPresenter
+import ss.virovitica.sportsballtourney.fragment.matches.groups.view.IGroupsView
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITournamentInfoPresenter
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.TournamentInfoPresenter
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
@@ -49,6 +55,8 @@ val activityModule = module {
 
 val fragmentModule = module {
     factory<ITournamentInfoPresenter> { (view: ITournamentInfoView) -> TournamentInfoPresenter(view, get(), get()) }
+    factory<IGroupsPresenter> { (view: IGroupsView) -> GroupsPresenter(view) }
+    factory<IBracketPresenter> { (view: IBracketView) -> BracketPresenter(view) }
     //TODO: add other fragments' things
 }
 
