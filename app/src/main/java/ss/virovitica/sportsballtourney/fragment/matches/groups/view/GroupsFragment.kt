@@ -7,12 +7,18 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import kotlinx.android.synthetic.main.fragment_test.*
+import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment
 import ss.virovitica.sportsballtourney.fragment.matches.groups.presenter.IGroupsPresenter
 
 class GroupsFragment: Fragment(), IGroupsView {
+    companion object {
+        const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.matches.groups.view.GroupsFragment.KEY_TOURNAMENT_ID"
+    }
+
     //members
     override val ctx: Context
         get() = context!!
@@ -24,6 +30,9 @@ class GroupsFragment: Fragment(), IGroupsView {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        //get info from the arguments
+        val tournamentID = arguments?.getString(KEY_TOURNAMENT_ID)
+        ctx.toast(tournamentID ?: "NO ID")
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {

@@ -35,6 +35,7 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.activity.main.view.MainActivity.KEY_TOURNAMENT_ID"
     }
+
     //members
     override val ctx: Context
         get() = this
@@ -66,11 +67,6 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         drawerLayout.addDrawerListener(toggle)
         toggle.syncState()
         navView.setNavigationItemSelectedListener(this)
-        //switch to the first fragment
-        if (savedInstanceState == null) {
-            navView.setCheckedItem(R.id.nav_matches)
-            navView.menu.performIdentifierAction(R.id.nav_matches, 0)
-        }
         //load user data into the drawer header
         presenter.getUserDetails()
     }
@@ -113,6 +109,11 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         mainToolbar.title = title
     }
 
+    override fun goToFirstTab() { //switch to the first fragment
+        navView.setCheckedItem(R.id.nav_matches)
+        navView.menu.performIdentifierAction(R.id.nav_matches, 0)
+    }
+
     override fun setUserDetails(user: User) {
         navView.getHeaderView(0).usernameText.text = user.name
         navView.getHeaderView(0).usernameDetailText.text = user.detail
@@ -127,26 +128,39 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     //***OnNavigationItemSelectedListener***//
 
     override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        val tournamentID = presenter.getTournament()?.id ?: ""
         when (item.itemId) {
-            R.id.nav_matches -> { switchToFragment(supportFragmentManager, R.id.fragmentHolder, MatchesFragment()) }
-            R.id.nav_teams -> { switchToFragment(supportFragmentManager, R.id.fragmentHolder, TeamsFragment()) }
+            R.id.nav_matches -> {
+                val newFragment = MatchesFragment()
+                if(tournamentID != "") {
+                    val args = Bundle()
+                    args.putString(MatchesFragment.KEY_TOURNAMENT_ID, tournamentID)
+                    newFragment.arguments = args
+                }
+                switchToFragment(supportFragmentManager, R.id.fragmentHolder, newFragment)
+            }
+            R.id.nav_teams -> {
+                val newFragment = TeamsFragment()
+                if(tournamentID != "") {
+                    val args = Bundle()
+                    args.putString(TeamsFragment.KEY_TOURNAMENT_ID, tournamentID)
+                    newFragment.arguments = args
+                }
+                switchToFragment(supportFragmentManager, R.id.fragmentHolder, newFragment)
+            }
             R.id.nav_tourney_details -> {
                 val newFragment = TournamentInfoFragment()
-                val tournamentID = presenter.getTournament()?.id ?: ""
                 if(tournamentID != "") {
                     val args = Bundle()
                     args.putString(TournamentInfoFragment.KEY_TOURNAMENT_ID, tournamentID)
                     newFragment.arguments = args
                 }
-                switchToFragment(supportFragmentManager, R.id.fragmentHolder, newFragment) }
+                switchToFragment(supportFragmentManager, R.id.fragmentHolder, newFragment)
+            }
             R.id.nav_all_tournaments -> { startActivity(intentFor<TournamentsActivity>().clearTop()) }
         }
         val drawerLayout: DrawerLayout = findViewById(R.id.drawerLayout)
         drawerLayout.closeDrawer(GravityCompat.START)
         return true
     }
-
-    //private
-
-
 }

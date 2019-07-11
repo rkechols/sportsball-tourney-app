@@ -16,6 +16,10 @@ import ss.virovitica.sportsballtourney.fragment.matches.groups.view.GroupsFragme
 import ss.virovitica.sportsballtourney.utility.switchToFragment
 
 class MatchesFragment: Fragment() {
+    companion object {
+        const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment.KEY_TOURNAMENT_ID"
+    }
+
     //members
     private var groupsShown = false
     private val groupsFragment = GroupsFragment()
@@ -56,8 +60,18 @@ class MatchesFragment: Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //TODO
-        //get info from the intent
+        //get info from the arguments, forward it to child fragments
+        val tournamentID = arguments?.getString(KEY_TOURNAMENT_ID)
+        if(tournamentID != null) {
+            //Groups tab
+            val groupsArgs = Bundle()
+            groupsArgs.putString(GroupsFragment.KEY_TOURNAMENT_ID, tournamentID)
+            groupsFragment.arguments = groupsArgs
+            //Bracket tab
+            val bracketArgs = Bundle()
+            bracketArgs.putString(BracketFragment.KEY_TOURNAMENT_ID, tournamentID)
+            bracketFragment.arguments = bracketArgs
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {

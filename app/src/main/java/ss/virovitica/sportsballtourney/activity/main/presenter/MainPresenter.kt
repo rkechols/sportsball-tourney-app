@@ -53,9 +53,11 @@ class MainPresenter(private val view: IMainView, private val database: ILiveData
     //***ILiveDatabase.Listener***//
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
+        val firstTime = (this.tournament == null)
         this.tournament = tournament
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         view.setToolbarTitle(tournament.name)
+        if(firstTime) view.goToFirstTab()
     }
 
     override fun dataError(@StringRes messageID: Int) {

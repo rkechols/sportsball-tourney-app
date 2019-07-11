@@ -9,6 +9,10 @@ import kotlinx.android.synthetic.main.fragment_test.*
 import ss.virovitica.sportsballtourney.R
 
 class TeamsFragment: Fragment() {
+    companion object {
+        const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.teams.TeamsFragment.KEY_TOURNAMENT_ID"
+    }
+
     //functions
 
     //***Fragment***//
