@@ -11,14 +11,9 @@ data class User(val id: String = ANONYMOUS, val name: String = ANONYMOUS, val de
         if (javaClass != other?.javaClass) return false
         other as User
         if (id != other.id) return false
-        if (name != other.name) return false
-        if (detail != other.detail) return false
         return true
     }
     override fun hashCode(): Int {
-        var result = id.hashCode()
-        result = 31 * result + name.hashCode()
-        result = 31 * result + detail.hashCode()
-        return result
+        return id.hashCode()
     }
 }

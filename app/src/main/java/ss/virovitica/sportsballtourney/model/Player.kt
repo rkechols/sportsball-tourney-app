@@ -21,15 +21,10 @@ data class Player(var name: String) {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as Player
-        if (name != other.name) return false
         if (id != other.id) return false
-        if (number != other.number) return false
         return true
     }
     override fun hashCode(): Int {
-        var result = name.hashCode()
-        result = 31 * result + id.hashCode()
-        result = 31 * result + (number ?: 0)
-        return result
+        return id.hashCode()
     }
 }

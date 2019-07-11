@@ -1,17 +1,20 @@
 package ss.virovitica.sportsballtourney.model
 
 import java.util.*
+import kotlin.collections.ArrayList
 
 data class Tournament(val name: String) {
     constructor(): this("TOURNAMENT NAME ERROR")
-
     companion object {
         const val TOURNAMENT_SIZE = 16
+        const val NUMBER_OF_GROUPS = 4
     }
+
     //members
     val id = UUID.randomUUID().toString()
-    val teamIDs: MutableList<String> = LinkedList()
-    val matchIDs: MutableList<String> = LinkedList()
+    val teamIDs: MutableList<String> = ArrayList(TOURNAMENT_SIZE)
+    val bracketMatchIDs: MutableList<String> = ArrayList(TOURNAMENT_SIZE - 1)
+    val groups: MutableList<Group> = ArrayList(NUMBER_OF_GROUPS)
     val managers: MutableList<User> = LinkedList()
     var started = false
         private set
@@ -25,6 +28,7 @@ data class Tournament(val name: String) {
     fun startTournament(): Boolean {
         if(!ready) return false
         started = true
+        generateGroups()
         return true
     }
 
@@ -38,11 +42,11 @@ data class Tournament(val name: String) {
     }
 
     fun addMatch(match: Match): Boolean {
-        for(matchID in matchIDs) {
+        for(matchID in bracketMatchIDs) {
             //TODO: do we want more criteria for checking if we're allowed to add a match?
             if(matchID == match.id) return false
         }
-        matchIDs.add(match.id)
+        bracketMatchIDs.add(match.id)
         return true
     }
 
@@ -54,29 +58,26 @@ data class Tournament(val name: String) {
         return true
     }
 
+    private fun generateGroups() {
+        for(groupNumber in 1..NUMBER_OF_GROUPS) {
+            val newGroup = Group(groupNumber)
+            for(i in 0 until Group.GROUP_SIZE) {
+                val indexInList = ((groupNumber - 1) * Group.GROUP_SIZE) + i
+                newGroup.addTeam(teamIDs[indexInList])
+            }
+            groups.add(newGroup)
+        }
+    }
 
     //generated functions
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
         other as Tournament
-        if (name != other.name) return false
         if (id != other.id) return false
-        if (teamIDs != other.teamIDs) return false
-        if (matchIDs != other.matchIDs) return false
-        if (managers != other.managers) return false
-        if (started != other.started) return false
-        if (finished != other.finished) return false
         return true
     }
     override fun hashCode(): Int {
-        var result = name.hashCode()
-        result = 31 * result + id.hashCode()
-        result = 31 * result + teamIDs.hashCode()
-        result = 31 * result + matchIDs.hashCode()
-        result = 31 * result + managers.hashCode()
-        result = 31 * result + started.hashCode()
-        result = 31 * result + finished.hashCode()
-        return result
+        return id.hashCode()
     }
 }
