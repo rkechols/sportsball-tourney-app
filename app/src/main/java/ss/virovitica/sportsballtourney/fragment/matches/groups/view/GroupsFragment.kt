@@ -6,14 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.android.synthetic.main.fragment_groups.*
-import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.adapter.GroupMatchesExpandableAdapter
-import ss.virovitica.sportsballtourney.dialog.MatchBottomSheetDialog
+import ss.virovitica.sportsballtourney.dialog.MatchBottomSheet
+import ss.virovitica.sportsballtourney.dialog.MatchBottomSheet.Companion.MATCH_BOTTOM_SHEET
 import ss.virovitica.sportsballtourney.fragment.matches.groups.presenter.IGroupsPresenter
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
@@ -53,7 +52,8 @@ class GroupsFragment: Fragment(), IGroupsView {
         groupMatchesExpandableList.setAdapter(adapter)
         groupMatchesExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
             //open bottom sheet for the selected match
-            MatchBottomSheetDialog(ctx, adapter.getChild(groupPosition, childPosition), teams).show()
+            val bottomSheet = MatchBottomSheet(adapter.getChild(groupPosition, childPosition), teams)
+            bottomSheet.show(activity!!.supportFragmentManager, MATCH_BOTTOM_SHEET)
             true
         }
         //grab tournament from database
