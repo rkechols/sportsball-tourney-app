@@ -58,6 +58,11 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
         presenter.fetchMatch(matchID)
     }
 
+    override fun onDestroy() {
+        presenter.unsubscribe()
+        super.onDestroy()
+    }
+
     //***IMatchSheetView***//
 
     override fun setMatch(match: Match) {

@@ -42,6 +42,7 @@ class MatchSheetPresenter(private val view: IMatchSheetView, private val databas
     }
 
     override fun teamsUpdate(teams: List<Team>, listener: ValueEventListener) {
+        if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         for(team in teams) {
             if(team.id == myMatch.teamIdA) teamA = team
             if(team.id == myMatch.teamIdB) teamB = team
