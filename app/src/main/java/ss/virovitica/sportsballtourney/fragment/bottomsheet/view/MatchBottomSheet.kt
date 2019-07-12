@@ -18,6 +18,9 @@ import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
+import ss.virovitica.sportsballtourney.dialog.FinalizeResultsDialog
+import ss.virovitica.sportsballtourney.dialog.FinalizeResultsDialog.Companion.FINALIZE_RESULTS_DIALOG
 import ss.virovitica.sportsballtourney.fragment.bottomsheet.presenter.IMatchSheetPresenter
 import ss.virovitica.sportsballtourney.model.Goal
 import ss.virovitica.sportsballtourney.model.Match
@@ -25,7 +28,7 @@ import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.utility.secondsToMinuteSecondsString
 
-class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView {
+class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView, FinalizeResultsDialog.Listener {
     companion object {
         const val MATCH_BOTTOM_SHEET = "ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet"
     }
@@ -63,8 +66,8 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
             //TODO
             ctx.toast("ADD RESULTS")
         }
-        finalizeResultsButton.setOnClickListener {
-            presenter.finishMatch()
+        finalizeResultsButton.setOnClickListener { //show dialog to ask for confirmation
+            FinalizeResultsDialog(this).show(activity!!.supportFragmentManager, FINALIZE_RESULTS_DIALOG)
         }
     }
 
@@ -103,4 +106,8 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
             pointsTeamB.addView(makeGoalView(goal, players))
         }
     }
+
+    //***FinalizeResultsDialog.Listener***//
+
+    override fun onFinalize() { presenter.finishMatch() }
 }

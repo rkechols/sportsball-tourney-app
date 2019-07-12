@@ -77,4 +77,6 @@
 
     <string name="add_results">Add Results</string>
     <string name="finalize_results">Finalize Results</string>
+    <string name="finalize_results_confirmation">Are you sure you want to finalize this match\'s results? This cannot be undone.</string>
+    <string name="finalize">Finalize</string>
 </resources>

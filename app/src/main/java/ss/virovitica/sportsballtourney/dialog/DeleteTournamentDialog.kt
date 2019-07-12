@@ -20,7 +20,6 @@ class DeleteTournamentDialog(private val listener: Listener): DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return activity?.let {
             val builder = AlertDialog.Builder(it)
-            // Get the layout inflater
             builder.setTitle(R.string.delete_tournament)
                 .setMessage(R.string.delete_tournament_confirm_message)
                 .setPositiveButton(R.string.delete) { _, _ ->
