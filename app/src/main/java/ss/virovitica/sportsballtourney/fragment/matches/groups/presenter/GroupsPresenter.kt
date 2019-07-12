@@ -12,6 +12,8 @@ import java.util.*
 class GroupsPresenter(private val view: IGroupsView, private val database: ILiveDatabase): IGroupsPresenter, ILiveDatabase.Listener {
     //members
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
+    override var teams: List<Team> = LinkedList()
+        private set
 
     //functions
 
@@ -43,6 +45,12 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
 
     override fun teamsUpdate(teams: List<Team>, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        val allPlayerIDs: MutableList<String> = LinkedList()
+        for(team in teams) {
+            allPlayerIDs.addAll(team.playerIDs)
+        }
+        database.getPlayers(this, allPlayerIDs)
+        this.teams = teams
         view.setTeams(teams)
     }
 

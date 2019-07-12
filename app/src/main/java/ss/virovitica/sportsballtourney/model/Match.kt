@@ -15,6 +15,8 @@ data class Match(val teamIdA: String, val teamIdB: String) {
         get() = goalsTeamA.size
     val scoreTeamB: Int
         get() = goalsTeamB.size
+    var finished = false
+        private set
 
     //functions
 

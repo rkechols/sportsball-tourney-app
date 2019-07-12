@@ -1,0 +1,85 @@
+package ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view
+
+import android.content.Context
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import kotlinx.android.synthetic.main.view_goal.view.*
+import kotlinx.android.synthetic.main.view_match_detail.*
+import kotlinx.android.synthetic.main.view_match_preview.nameTeamA
+import kotlinx.android.synthetic.main.view_match_preview.nameTeamB
+import kotlinx.android.synthetic.main.view_match_preview.scoreTeamA
+import kotlinx.android.synthetic.main.view_match_preview.scoreTeamB
+import org.koin.android.ext.android.inject
+import org.koin.core.parameter.parametersOf
+import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.presenter.IMatchSheetPresenter
+import ss.virovitica.sportsballtourney.model.Goal
+import ss.virovitica.sportsballtourney.model.Match
+import ss.virovitica.sportsballtourney.model.Player
+import ss.virovitica.sportsballtourney.model.Team
+import ss.virovitica.sportsballtourney.utility.secondsToMinuteSecondsString
+
+class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView {
+    companion object {
+        const val MATCH_BOTTOM_SHEET = "ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.MatchBottomSheet"
+    }
+
+    //members
+    override val ctx: Context
+        get() = context!!
+    private val presenter: IMatchSheetPresenter by inject{ parametersOf(this) }
+    private lateinit var match: Match
+
+    //functions
+
+    private fun makeGoalView(goal: Goal, players: Map<String, Player>): View {
+        val goalView = layoutInflater.inflate(R.layout.view_goal, null, false)
+        val scoringPlayer = players[goal.scoringPlayerID]
+        if(scoringPlayer != null) {
+            goalView.goalPlayerText.text =
+                if(scoringPlayer.number != null) getString(R.string.generic_player, scoringPlayer.number, scoringPlayer.name)
+                else scoringPlayer.name
+        }
+        goalView.goalTimeText.text = secondsToMinuteSecondsString(goal.time)
+        return goalView
+    }
+
+    //***BottomSheetDialogFragment***//
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        return inflater.inflate(R.layout.view_match_detail, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        presenter.fetchMatch(matchID)
+    }
+
+    //***IMatchSheetView***//
+
+    override fun setMatch(match: Match) {
+        //fill in total points
+        this.match = match
+        scoreTeamA.text = match.scoreTeamA.toString()
+        scoreTeamB.text = match.scoreTeamB.toString()
+    }
+
+    override fun setTeams(teamA: Team?, teamB: Team?) {
+        //fill in team names
+        nameTeamA.text = teamA?.name
+        nameTeamB.text = teamB?.name
+    }
+
+    override fun setPlayers(players: Map<String, Player>) {
+        //fill in individual points
+        for(goal in match.getGoalsTeamA()) {
+            pointsTeamA.addView(makeGoalView(goal, players))
+        }
+        for(goal in match.getGoalsTeamB()) {
+            pointsTeamB.addView(makeGoalView(goal, players))
+        }
+    }
+}

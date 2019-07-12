@@ -11,13 +11,12 @@ import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.adapter.GroupMatchesExpandableAdapter
-import ss.virovitica.sportsballtourney.dialog.MatchBottomSheet
-import ss.virovitica.sportsballtourney.dialog.MatchBottomSheet.Companion.MATCH_BOTTOM_SHEET
+import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.MatchBottomSheet
+import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.MatchBottomSheet.Companion.MATCH_BOTTOM_SHEET
 import ss.virovitica.sportsballtourney.fragment.matches.groups.presenter.IGroupsPresenter
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
-import java.util.*
 
 class GroupsFragment: Fragment(), IGroupsView {
     companion object {
@@ -30,7 +29,7 @@ class GroupsFragment: Fragment(), IGroupsView {
     private val presenter: IGroupsPresenter by inject{ parametersOf(this) }
     private val adapter = GroupMatchesExpandableAdapter()
     private var tournamentID: String = ""
-    private var teams: List<Team> = LinkedList()
+
 
     //functions
 
@@ -52,7 +51,7 @@ class GroupsFragment: Fragment(), IGroupsView {
         groupMatchesExpandableList.setAdapter(adapter)
         groupMatchesExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
             //open bottom sheet for the selected match
-            val bottomSheet = MatchBottomSheet(adapter.getChild(groupPosition, childPosition), teams)
+            val bottomSheet = MatchBottomSheet(adapter.getChild(groupPosition, childPosition))
             bottomSheet.show(activity!!.supportFragmentManager, MATCH_BOTTOM_SHEET)
             true
         }
@@ -69,10 +68,7 @@ class GroupsFragment: Fragment(), IGroupsView {
 
     override fun setTournament(tournament: Tournament) { adapter.setGroups(tournament.getGroups()) }
 
-    override fun setTeams(teams: List<Team>) {
-        this.teams = teams
-        adapter.setTeams(teams)
-    }
+    override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
 
     override fun setMatches(matches: List<Match>) { adapter.setMatches(matches) }
 }
