@@ -5,31 +5,30 @@
         android:layout_height="wrap_content">
 
     <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:padding="@dimen/gap_small"
             android:orientation="vertical"
             android:gravity="end"
             android:layout_alignParentStart="true"
             android:layout_alignParentLeft="true"
-            android:layout_toStartOf="@id/center_marker"
-            android:layout_toLeftOf="@id/center_marker">
+            android:layout_toStartOf="@id/colonView"
+            android:layout_toLeftOf="@id/colonView">
 
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/gap_small"
-                android:text="0"
                 android:textSize="@dimen/text_normal"
                 android:textStyle="bold"
+                android:text="0"
                 android:id="@+id/scoreTeamA"/>
 
         <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/gap_small"
-                android:text="Team A"
                 android:gravity="center_horizontal"
                 android:textSize="@dimen/text_normal"
+                android:text="Team A"
                 android:id="@+id/nameTeamA"/>
 
     </LinearLayout>
@@ -41,34 +40,33 @@
             android:layout_centerHorizontal="true"
             android:text="@string/colon"
             android:textSize="@dimen/text_normal"
-            android:id="@+id/center_marker"/>
+            android:id="@+id/colonView"/>
 
     <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:padding="@dimen/gap_small"
             android:orientation="vertical"
             android:gravity="start"
             android:layout_alignParentEnd="true"
             android:layout_alignParentRight="true"
-            android:layout_toEndOf="@id/center_marker"
-            android:layout_toRightOf="@id/center_marker">
+            android:layout_toEndOf="@id/colonView"
+            android:layout_toRightOf="@id/colonView">
 
         <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/gap_small"
-                android:text="3"
                 android:textSize="@dimen/text_normal"
                 android:textStyle="bold"
+                android:text="0"
                 android:id="@+id/scoreTeamB"/>
 
         <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/gap_small"
-                android:text="Team B"
                 android:gravity="center_horizontal"
                 android:textSize="@dimen/text_normal"
+                android:text="Team B"
                 android:id="@+id/nameTeamB"/>
 
     </LinearLayout>
