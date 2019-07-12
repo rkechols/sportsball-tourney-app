@@ -14,6 +14,7 @@ import kotlinx.android.synthetic.main.view_match_preview.nameTeamA
 import kotlinx.android.synthetic.main.view_match_preview.nameTeamB
 import kotlinx.android.synthetic.main.view_match_preview.scoreTeamA
 import kotlinx.android.synthetic.main.view_match_preview.scoreTeamB
+import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
@@ -58,6 +59,13 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         presenter.fetchMatch(matchID)
+        addResultsButton.setOnClickListener {
+            //TODO
+            ctx.toast("ADD RESULTS")
+        }
+        finalizeResultsButton.setOnClickListener {
+            presenter.finishMatch()
+        }
     }
 
     override fun onDestroy() {

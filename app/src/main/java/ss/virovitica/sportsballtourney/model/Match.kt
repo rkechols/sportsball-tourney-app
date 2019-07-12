@@ -28,6 +28,10 @@ data class Match(val teamIdA: String, val teamIdB: String) {
         goalsTeamB.add(Goal(time, scoringPlayerID))
     }
 
+    fun finish() {
+        finished = true
+    }
+
     fun getGoalsTeamA(): List<Goal> = goalsTeamA
     fun getGoalsTeamB(): List<Goal> = goalsTeamB
 

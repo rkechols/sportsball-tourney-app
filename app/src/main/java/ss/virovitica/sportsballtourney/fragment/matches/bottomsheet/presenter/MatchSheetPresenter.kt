@@ -32,6 +32,11 @@ class MatchSheetPresenter(private val view: IMatchSheetView, private val databas
         databaseListeners.clear()
     }
 
+    override fun finishMatch() {
+        myMatch.finish()
+        database.updateMatch(myMatch)
+    }
+
     //***ILiveDatabase.Listener***//
 
     override fun matchUpdate(match: Match, listener: ValueEventListener) {
