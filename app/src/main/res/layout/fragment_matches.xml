@@ -29,8 +29,8 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_alignParentLeft="true"
-                android:layout_toStartOf="@id/center_marker"
-                android:layout_toLeftOf="@id/center_marker"
+                android:layout_toStartOf="@id/upper_center_marker"
+                android:layout_toLeftOf="@id/upper_center_marker"
                 android:padding="@dimen/gap_small"
                 android:background="?android:attr/selectableItemBackground"
                 android:text="@string/groups"
@@ -43,15 +43,15 @@
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:layout_centerInParent="true"
-                android:id="@+id/center_marker"/>
+                android:id="@+id/upper_center_marker"/>
 
         <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentRight="true"
-                android:layout_toEndOf="@id/center_marker"
-                android:layout_toRightOf="@id/center_marker"
+                android:layout_toEndOf="@id/upper_center_marker"
+                android:layout_toRightOf="@id/upper_center_marker"
                 android:padding="@dimen/gap_small"
                 android:background="?android:attr/selectableItemBackground"
                 android:text="@string/bracket"

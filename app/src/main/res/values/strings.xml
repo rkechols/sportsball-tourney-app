@@ -74,4 +74,7 @@
     <string name="colon">:</string>
     <string name="generic_group_name">Group #%1$d</string>
     <string name="generic_player">#%1$d %2$s</string>
+
+    <string name="add_results">Add Results</string>
+    <string name="finalize_results">Finalize Results</string>
 </resources>

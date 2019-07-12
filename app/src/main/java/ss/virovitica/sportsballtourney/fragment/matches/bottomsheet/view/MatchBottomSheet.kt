@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import android.view.ViewGroup
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.android.synthetic.main.view_goal.view.*
@@ -70,6 +72,12 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
         this.match = match
         scoreTeamA.text = match.scoreTeamA.toString()
         scoreTeamB.text = match.scoreTeamB.toString()
+        //if there are no goals, hide the view that would hold them
+        if(match.getGoalsTeamA().isEmpty() && match.getGoalsTeamB().isEmpty()) pointsDetails.visibility = GONE
+        else pointsDetails.visibility = VISIBLE
+        //if the match is finished, hide the buttons to add or finish results
+        if(match.finished) resultButtonBar.visibility = GONE
+        else resultButtonBar.visibility = VISIBLE
     }
 
     override fun setTeams(teamA: Team?, teamB: Team?) {
@@ -79,11 +87,11 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
     }
 
     override fun setPlayers(players: Map<String, Player>) {
-        //fill in individual points
-        for(goal in match.getGoalsTeamA()) {
+        //fill in individual points (since we now have data on which players scored them)
+        for (goal in match.getGoalsTeamA()) {
             pointsTeamA.addView(makeGoalView(goal, players))
         }
-        for(goal in match.getGoalsTeamB()) {
+        for (goal in match.getGoalsTeamB()) {
             pointsTeamB.addView(makeGoalView(goal, players))
         }
     }
