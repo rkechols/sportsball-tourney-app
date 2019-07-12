@@ -79,4 +79,7 @@
     <string name="finalize_results">Finalize Results</string>
     <string name="finalize_results_confirmation">Are you sure you want to finalize this match\'s results? This cannot be undone.</string>
     <string name="finalize">Finalize</string>
+    <string name="scoring_team">Scoring Team:</string>
+    <string name="scoring_player">Scoring Player:</string>
+    <string name="game_time_when_scored">Game time when scored:</string>
 </resources>
