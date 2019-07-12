@@ -1,4 +1,4 @@
-package ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view
+package ss.virovitica.sportsballtourney.fragment.bottomsheet.view
 
 import android.content.Context
 import android.os.Bundle
@@ -18,7 +18,7 @@ import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.presenter.IMatchSheetPresenter
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.presenter.IMatchSheetPresenter
 import ss.virovitica.sportsballtourney.model.Goal
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
@@ -27,7 +27,7 @@ import ss.virovitica.sportsballtourney.utility.secondsToMinuteSecondsString
 
 class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView {
     companion object {
-        const val MATCH_BOTTOM_SHEET = "ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.MatchBottomSheet"
+        const val MATCH_BOTTOM_SHEET = "ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet"
     }
 
     //members

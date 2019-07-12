@@ -1,9 +1,9 @@
-package ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.presenter
+package ss.virovitica.sportsballtourney.fragment.bottomsheet.presenter
 
 import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.IMatchSheetView
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.IMatchSheetView
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team

@@ -22,9 +22,9 @@ import ss.virovitica.sportsballtourney.activity.tournaments.presenter.Tournament
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
 import ss.virovitica.sportsballtourney.database.FirebaseDao
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.presenter.IMatchSheetPresenter
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.presenter.MatchSheetPresenter
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.IMatchSheetView
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.presenter.IMatchSheetPresenter
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.presenter.MatchSheetPresenter
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.IMatchSheetView
 import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter
 import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.IBracketPresenter
 import ss.virovitica.sportsballtourney.fragment.matches.bracket.view.IBracketView

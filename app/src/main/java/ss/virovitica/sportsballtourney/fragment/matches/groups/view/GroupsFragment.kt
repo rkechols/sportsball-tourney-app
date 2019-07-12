@@ -11,8 +11,8 @@ import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.adapter.GroupMatchesExpandableAdapter
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.MatchBottomSheet
-import ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view.MatchBottomSheet.Companion.MATCH_BOTTOM_SHEET
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet.Companion.MATCH_BOTTOM_SHEET
 import ss.virovitica.sportsballtourney.fragment.matches.groups.presenter.IGroupsPresenter
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team

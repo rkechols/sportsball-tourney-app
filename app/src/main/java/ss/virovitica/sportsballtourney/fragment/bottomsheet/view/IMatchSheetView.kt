@@ -1,4 +1,4 @@
-package ss.virovitica.sportsballtourney.fragment.matches.bottomsheet.view
+package ss.virovitica.sportsballtourney.fragment.bottomsheet.view
 
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
