@@ -1,7 +1,5 @@
 package ss.virovitica.sportsballtourney.model
 
-import com.kizitonwose.time.Interval
-import com.kizitonwose.time.Second
 import java.util.*
 
 data class Match(val teamIdA: String, val teamIdB: String) {
@@ -20,12 +18,15 @@ data class Match(val teamIdA: String, val teamIdB: String) {
 
     //functions
 
-    fun pointTeamA(time: Interval<Second>, scoringPlayerID: String = "") {
-        goalsTeamA.add(Goal(time, scoringPlayerID))
+    fun pointTeamA(goal: Goal) {
+        var insertionIndex = 0
+        while(insertionIndex < goalsTeamA.size && goalsTeamA[insertionIndex].time < goal.time) insertionIndex++
+        goalsTeamA.add(insertionIndex, goal)
     }
-
-    fun pointTeamB(time: Interval<Second>, scoringPlayerID: String = "") {
-        goalsTeamB.add(Goal(time, scoringPlayerID))
+    fun pointTeamB(goal: Goal) {
+        var insertionIndex = 0
+        while(insertionIndex < goalsTeamB.size && goalsTeamB[insertionIndex].time < goal.time) insertionIndex++
+        goalsTeamB.add(insertionIndex, goal)
     }
 
     fun finish() {

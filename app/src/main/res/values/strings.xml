@@ -82,4 +82,6 @@
     <string name="scoring_team">Scoring Team:</string>
     <string name="scoring_player">Scoring Player:</string>
     <string name="game_time_when_scored">Game time when scored:</string>
+    <string name="goal_time_hint">Number of minutes</string>
+    <string name="invalid_time">Invalid time entered</string>
 </resources>

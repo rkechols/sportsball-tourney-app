@@ -9,22 +9,22 @@ class FunctionsTest {
     @Test
     fun secondsToMinuteSecondsStringTest() {
         var interval = 29.seconds + 3.minutes
-        var output = secondsToMinuteSecondsString(interval)
+        var output = printMinuteInterval(interval)
         println(output)
         Assert.assertEquals("3:29", output)
 
         interval = 9.seconds + 31.minutes
-        output = secondsToMinuteSecondsString(interval)
+        output = printMinuteInterval(interval)
         println(output)
         Assert.assertEquals("31:09", output)
 
         interval = 66.seconds + 20.minutes
-        output = secondsToMinuteSecondsString(interval)
+        output = printMinuteInterval(interval)
         println(output)
         Assert.assertEquals("21:06", output)
 
         interval = 76.seconds + 120.minutes
-        output = secondsToMinuteSecondsString(interval)
+        output = printMinuteInterval(interval)
         println(output)
         Assert.assertEquals("121:16", output)
     }

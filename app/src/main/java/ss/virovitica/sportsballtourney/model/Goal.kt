@@ -1,6 +1,5 @@
 package ss.virovitica.sportsballtourney.model
 
-import com.kizitonwose.time.Interval
-import com.kizitonwose.time.Second
-
-data class Goal(val time: Interval<Second>, val scoringPlayerID: String)
+data class Goal(val time: Int, val scoringPlayerID: String) {
+    constructor(): this(0, "PLAYER ID ERROR")
+}

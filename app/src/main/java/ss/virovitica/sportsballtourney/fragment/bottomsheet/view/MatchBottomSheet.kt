@@ -14,11 +14,11 @@ import kotlinx.android.synthetic.main.view_match_preview.nameTeamA
 import kotlinx.android.synthetic.main.view_match_preview.nameTeamB
 import kotlinx.android.synthetic.main.view_match_preview.scoreTeamA
 import kotlinx.android.synthetic.main.view_match_preview.scoreTeamB
-import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
-import ss.virovitica.sportsballtourney.dialog.DeleteTournamentDialog
+import ss.virovitica.sportsballtourney.dialog.AddGoalDialog
+import ss.virovitica.sportsballtourney.dialog.AddGoalDialog.Companion.ADD_GOAL_DIALOG
 import ss.virovitica.sportsballtourney.dialog.FinalizeResultsDialog
 import ss.virovitica.sportsballtourney.dialog.FinalizeResultsDialog.Companion.FINALIZE_RESULTS_DIALOG
 import ss.virovitica.sportsballtourney.fragment.bottomsheet.presenter.IMatchSheetPresenter
@@ -26,9 +26,8 @@ import ss.virovitica.sportsballtourney.model.Goal
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
-import ss.virovitica.sportsballtourney.utility.secondsToMinuteSecondsString
 
-class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView, FinalizeResultsDialog.Listener {
+class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {
     companion object {
         const val MATCH_BOTTOM_SHEET = "ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet"
     }
@@ -49,7 +48,7 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
                 if(scoringPlayer.number != null) getString(R.string.generic_player, scoringPlayer.number, scoringPlayer.name)
                 else scoringPlayer.name
         }
-        goalView.goalTimeText.text = secondsToMinuteSecondsString(goal.time)
+        goalView.goalTimeText.text = goal.time.toString() //TODO
         return goalView
     }
 
@@ -62,9 +61,12 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         presenter.fetchMatch(matchID)
-        addResultsButton.setOnClickListener {
-            //TODO
-            ctx.toast("ADD RESULTS")
+        addResultsButton.setOnClickListener { //show a dialog to add a point
+            val teamA = presenter.teamA
+            val teamB = presenter.teamB
+            if(teamA != null && teamB != null) {
+                AddGoalDialog(this, teamA, teamB, presenter.playersMap).show(activity!!.supportFragmentManager, ADD_GOAL_DIALOG)
+            }
         }
         finalizeResultsButton.setOnClickListener { //show dialog to ask for confirmation
             FinalizeResultsDialog(this).show(activity!!.supportFragmentManager, FINALIZE_RESULTS_DIALOG)
@@ -99,6 +101,8 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
 
     override fun setPlayers(players: Map<String, Player>) {
         //fill in individual points (since we now have data on which players scored them)
+        pointsTeamA.removeAllViews()
+        pointsTeamB.removeAllViews()
         for (goal in match.getGoalsTeamA()) {
             pointsTeamA.addView(makeGoalView(goal, players))
         }
@@ -106,6 +110,10 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
             pointsTeamB.addView(makeGoalView(goal, players))
         }
     }
+
+    //***AddGoalDialog.Listener***//
+
+    override fun onSaveGoal(goal: Goal, byTeamA: Boolean) { presenter.addGoal(goal, byTeamA)}
 
     //***FinalizeResultsDialog.Listener***//
 

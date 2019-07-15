@@ -38,10 +38,12 @@
             android:text="@string/game_time_when_scored"
             android:textSize="@dimen/text_normal"/>
 
-    <TimePicker
-            android:layout_width="wrap_content"
+    <EditText
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_small"
-            android:timePickerMode="spinner"/>
+            android:hint="@string/goal_time_hint"
+            android:inputType="number"
+            android:id="@+id/goalTimeInput"/>
 
 </LinearLayout>

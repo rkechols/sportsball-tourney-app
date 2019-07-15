@@ -4,6 +4,7 @@ import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
 import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.IMatchSheetView
+import ss.virovitica.sportsballtourney.model.Goal
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
@@ -13,8 +14,12 @@ import kotlin.collections.HashMap
 class MatchSheetPresenter(private val view: IMatchSheetView, private val database: ILiveDatabase): IMatchSheetPresenter, ILiveDatabase.Listener {
     //members
     private lateinit var myMatch: Match
-    private var teamA: Team? = null
-    private var teamB: Team? = null
+    override var teamA: Team? = null
+        private set
+    override var teamB: Team? = null
+        private set
+    override var playersMap: Map<String, Player> = HashMap()
+        private set
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
 
     //functions
@@ -25,16 +30,22 @@ class MatchSheetPresenter(private val view: IMatchSheetView, private val databas
         database.getMatch(this, matchID)
     }
 
-    override fun unsubscribe() {
-        for(listener in databaseListeners) {
-            database.removeListener(listener)
-        }
-        databaseListeners.clear()
+    override fun addGoal(goal: Goal, byTeamA: Boolean) {
+        if(byTeamA) myMatch.pointTeamA(goal)
+        else myMatch.pointTeamB(goal)
+        database.updateMatch(myMatch)
     }
 
     override fun finishMatch() {
         myMatch.finish()
         database.updateMatch(myMatch)
+    }
+
+    override fun unsubscribe() {
+        for(listener in databaseListeners) {
+            database.removeListener(listener)
+        }
+        databaseListeners.clear()
     }
 
     //***ILiveDatabase.Listener***//
@@ -67,6 +78,7 @@ class MatchSheetPresenter(private val view: IMatchSheetView, private val databas
         for(player in players) {
             playersMap[player.id] = player
         }
+        this.playersMap = playersMap
         view.setPlayers(playersMap)
     }
 
