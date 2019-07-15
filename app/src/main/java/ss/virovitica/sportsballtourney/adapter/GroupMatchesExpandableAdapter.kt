@@ -40,6 +40,13 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
         matches = newMatchesMap
         notifyDataSetChanged()
     }
+    private fun matchesComplete(groupPosition: Int): Boolean {
+        for(i in 0 until getChildrenCount(groupPosition)) {
+            val match = getChild(groupPosition, i)
+            if(!match.finished) return false
+        }
+        return true
+    }
 
     override fun isChildSelectable(groupPosition: Int, childPosition: Int) = true
     override fun hasStableIds() = false
@@ -52,6 +59,13 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
     override fun getGroupView(groupPosition: Int, isExpanded: Boolean, convertView: View?, parent: ViewGroup): View {
         val inflater = LayoutInflater.from(parent.context)
         val groupView = inflater.inflate(R.layout.view_group_preview, parent, false)
+        /*//set background color to indicate if the group of matches is finished or not
+        val colorID =
+            if(matchesComplete(groupPosition)) R.color.colorLightGreen
+            else R.color.colorLightRed
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) groupView.setBackgroundColor(parent.resources.getColor(colorID, null))
+        else groupView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen))*/
+        //set remaining views
         val group = getGroup(groupPosition)
         groupView.matchTitleText.text = parent.context.getString(R.string.generic_group_name, group.groupNumber)
         return groupView
@@ -61,14 +75,12 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
         val childView = inflater.inflate(R.layout.view_match_preview, parent, false)
         val match = getChild(groupPosition, childPosition)
         //set background color to indicate if the match is finished or not
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            if(match.finished) childView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen, null))
-            else childView.setBackgroundColor(parent.resources.getColor(R.color.colorLightRed, null))
-        }
-        else {
-            if(match.finished) childView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen))
-            else childView.setBackgroundColor(parent.resources.getColor(R.color.colorLightRed))
-        }
+        val colorID =
+            if(match.finished) R.color.colorLightGreen
+            else R.color.colorLightRed
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) childView.setBackgroundColor(parent.resources.getColor(colorID, null))
+        else childView.setBackgroundColor(parent.resources.getColor(colorID))
+        //set remaining views
         childView.scoreTeamA.text = match.scoreTeamA.toString()
         childView.scoreTeamB.text = match.scoreTeamB.toString()
         childView.nameTeamA.text = teams[match.teamIdA]?.name
