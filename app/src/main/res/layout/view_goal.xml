@@ -6,16 +6,76 @@
         android:padding="@dimen/gap_small"
         android:orientation="vertical">
 
-    <TextView
+    <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="@dimen/text_normal"
-            android:id="@+id/goalPlayerText"/>
+            android:layout_height="wrap_content">
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:textSize="@dimen/text_normal"
+                android:text="@string/points"
+                android:id="@+id/value"/>
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gap_extra_small"
+                android:paddingLeft="@dimen/gap_extra_small"
+                android:layout_toEndOf="@id/value"
+                android:layout_toRightOf="@id/value"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:textSize="@dimen/text_normal"
+                android:id="@+id/goalValueText"/>
+    </RelativeLayout>
 
-    <TextView
+    <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="@dimen/text_normal"
-            android:id="@+id/goalTimeText"/>
+            android:layout_height="wrap_content">
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:textSize="@dimen/text_normal"
+                android:text="@string/player"
+                android:id="@+id/player"/>
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gap_extra_small"
+                android:paddingLeft="@dimen/gap_extra_small"
+                android:layout_toEndOf="@id/player"
+                android:layout_toRightOf="@id/player"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:textSize="@dimen/text_normal"
+                android:id="@+id/goalPlayerText"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+        <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:textSize="@dimen/text_normal"
+                android:text="@string/time"
+                android:id="@+id/time"/>
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/gap_extra_small"
+                android:paddingLeft="@dimen/gap_extra_small"
+                android:layout_toEndOf="@id/time"
+                android:layout_toRightOf="@id/time"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:textSize="@dimen/text_normal"
+                android:id="@+id/goalTimeText"/>
+    </RelativeLayout>
 
 </LinearLayout>

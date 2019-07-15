@@ -30,6 +30,7 @@ class AddGoalDialog(private val listener: Listener, private val teamA: Team, pri
     private var isTeamA: Boolean = true
     private var scoringPlayerID = ""
     private var scoreMinute = -1
+    private var goalValue = 0
 
     interface Listener {
         fun onSaveGoal(goal: Goal, byTeamA: Boolean)
@@ -58,9 +59,15 @@ class AddGoalDialog(private val listener: Listener, private val teamA: Team, pri
                     setPlayersSpinner(it, isTeamA)
                 }
             }
-            //set up the editText for the time of the point
+            //set up the editText for the time of the goal
             dialogView.goalTimeInput.addTextChangedListener(object: TextWatcher {
                 override fun afterTextChanged(s: Editable?) { scoreMinute = s.toString().toIntOrNull() ?: -1 }
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            })
+            //set up the editText for the value of the goal
+            dialogView.goalValueInput.addTextChangedListener(object: TextWatcher {
+                override fun afterTextChanged(s: Editable?) { goalValue = s.toString().toIntOrNull() ?: 0 }
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             })
@@ -78,9 +85,12 @@ class AddGoalDialog(private val listener: Listener, private val teamA: Team, pri
         (dialog as AlertDialog).getButton(Dialog.BUTTON_POSITIVE).setOnClickListener {
             //setting the button action like this removes the automatic call to dismiss()
             val thisContext = context
-            if(scoreMinute < 0) thisContext?.toast(thisContext.getString(R.string.invalid_time))
+            if(dialogView.goalTimeInput.text.isNullOrEmpty() || dialogView.goalValueInput.text.isNullOrEmpty()) {
+                thisContext?.toast(thisContext.getString(R.string.empty_field))
+            }
+            else if(scoreMinute < 0) thisContext?.toast(thisContext.getString(R.string.invalid_time))
             else {
-                listener.onSaveGoal(Goal(scoreMinute, scoringPlayerID), isTeamA)
+                listener.onSaveGoal(Goal(scoreMinute, scoringPlayerID, goalValue), isTeamA)
                 dialog.dismiss()
             }
         }

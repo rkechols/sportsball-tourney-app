@@ -42,13 +42,14 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
 
     private fun makeGoalView(goal: Goal, players: Map<String, Player>): View {
         val goalView = layoutInflater.inflate(R.layout.view_goal, null, false)
+        goalView.goalValueText.text = goal.value.toString()
         val scoringPlayer = players[goal.scoringPlayerID]
         if(scoringPlayer != null) {
             goalView.goalPlayerText.text =
                 if(scoringPlayer.number != null) getString(R.string.generic_player, scoringPlayer.number, scoringPlayer.name)
                 else scoringPlayer.name
         }
-        goalView.goalTimeText.text = goal.time.toString() //TODO
+        goalView.goalTimeText.text = ctx.getString(R.string.generic_minutes_number, goal.time)
         return goalView
     }
 

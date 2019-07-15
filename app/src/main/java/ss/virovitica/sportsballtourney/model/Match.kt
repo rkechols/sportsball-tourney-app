@@ -10,9 +10,17 @@ data class Match(val teamIdA: String, val teamIdB: String) {
     private val goalsTeamA: MutableList<Goal> = LinkedList()
     private val goalsTeamB: MutableList<Goal> = LinkedList()
     val scoreTeamA: Int
-        get() = goalsTeamA.size
+        get() {
+            var pointsSum = 0
+            for(goal in goalsTeamA) pointsSum += goal.value
+            return pointsSum
+        }
     val scoreTeamB: Int
-        get() = goalsTeamB.size
+        get() {
+            var pointsSum = 0
+            for(goal in goalsTeamB) pointsSum += goal.value
+            return pointsSum
+        }
     var finished = false
         private set
 
