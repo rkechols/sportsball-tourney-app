@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.adapter
 
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -42,6 +43,13 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
         val inflater = LayoutInflater.from(parent.context)
         val groupView = inflater.inflate(R.layout.view_group_preview, parent, false)
         val group = getGroup(groupPosition)
+        //set background color to indicate if the group of matches is finished or not
+        val colorID =
+            if(group.finished) R.color.colorLightGreen
+            else R.color.colorLightRed
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) groupView.setBackgroundColor(parent.resources.getColor(colorID, null))
+        else groupView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen))
+        //set remaining views
         groupView.matchTitleText.text = parent.context.getString(R.string.generic_group_name, group.groupNumber)
         return groupView
     }

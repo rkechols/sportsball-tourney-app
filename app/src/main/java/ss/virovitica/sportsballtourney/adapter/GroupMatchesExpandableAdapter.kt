@@ -40,13 +40,6 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
         matches = newMatchesMap
         notifyDataSetChanged()
     }
-    /*private fun matchesComplete(groupPosition: Int): Boolean {
-        for(i in 0 until getChildrenCount(groupPosition)) {
-            val match = getChild(groupPosition, i)
-            if(!match.finished) return false
-        }
-        return true
-    }*/
 
     override fun isChildSelectable(groupPosition: Int, childPosition: Int) = true
     override fun hasStableIds() = false
@@ -59,12 +52,12 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
     override fun getGroupView(groupPosition: Int, isExpanded: Boolean, convertView: View?, parent: ViewGroup): View {
         val inflater = LayoutInflater.from(parent.context)
         val groupView = inflater.inflate(R.layout.view_group_preview, parent, false)
-        /*//set background color to indicate if the group of matches is finished or not
+        //set background color to indicate if the group of matches is finished or not
         val colorID =
-            if(matchesComplete(groupPosition)) R.color.colorLightGreen
+            if(getGroup(groupPosition).finished) R.color.colorLightGreen
             else R.color.colorLightRed
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) groupView.setBackgroundColor(parent.resources.getColor(colorID, null))
-        else groupView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen))*/
+        else groupView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen))
         //set remaining views
         val group = getGroup(groupPosition)
         groupView.matchTitleText.text = parent.context.getString(R.string.generic_group_name, group.groupNumber)
