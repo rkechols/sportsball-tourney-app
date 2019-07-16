@@ -5,7 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseExpandableListAdapter
 import kotlinx.android.synthetic.main.view_group_preview.view.*
-import kotlinx.android.synthetic.main.view_team.view.*
+import kotlinx.android.synthetic.main.view_team_standing.view.*
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Group
 import ss.virovitica.sportsballtourney.model.Team
@@ -55,8 +55,9 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
     override fun getGroupId(groupPosition: Int) = groupPosition.toLong()
     override fun getChildView(groupPosition: Int, childPosition: Int, isLastChild: Boolean, convertView: View?, parent: ViewGroup): View {
         val inflater = LayoutInflater.from(parent.context)
-        val childView = inflater.inflate(R.layout.view_team, parent, false)
+        val childView = inflater.inflate(R.layout.view_team_standing, parent, false)
         val team = getChild(groupPosition, childPosition)
+        childView.teamRankingText.text = parent.context.getString(R.string.generic_number, childPosition + 1)
         childView.teamNameText.text = team.name
         childView.teamDetailText.text = team.playerIDs.size.toString()
         return childView

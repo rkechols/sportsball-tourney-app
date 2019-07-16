@@ -15,6 +15,8 @@ import ss.virovitica.sportsballtourney.fragment.teams.presenter.ITeamsPresenter
 import ss.virovitica.sportsballtourney.model.Group
 import ss.virovitica.sportsballtourney.model.Team
 
+
+
 class TeamsFragment: Fragment(), ITeamsView {
     companion object {
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.teams.view.TeamsFragment.KEY_TOURNAMENT_ID"
@@ -26,6 +28,7 @@ class TeamsFragment: Fragment(), ITeamsView {
     private val presenter: ITeamsPresenter by inject{ parametersOf(this)}
     private val adapter = TeamExpandableAdapter()
     private var tournamentID = ""
+    private var firstOpen = true
 
     //functions
 
@@ -45,7 +48,7 @@ class TeamsFragment: Fragment(), ITeamsView {
         //set up the expandable list
         teamsExpandableList.setAdapter(adapter)
         teamsExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
-            false
+            false //TODO
         }
         //grab tournament from database
         if(tournamentID != "") presenter.fetchTournament(tournamentID)
@@ -60,5 +63,11 @@ class TeamsFragment: Fragment(), ITeamsView {
 
     override fun setGroups(groups: List<Group>) { adapter.setGroups(groups) }
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
-    override fun setStandings(groupStandings: Map<Int, List<String>>) { adapter.setStandings(groupStandings) }
+    override fun setStandings(groupStandings: Map<Int, List<String>>) {
+        adapter.setStandings(groupStandings)
+        if(firstOpen) {
+            firstOpen = false
+            for (i in 0 until adapter.groupCount) teamsExpandableList.expandGroup(i)
+        }
+    }
 }

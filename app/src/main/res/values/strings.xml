@@ -64,7 +64,7 @@
     <string name="team_add_failed">Team could not be added</string>
     <string name="player_add_failed">Player could not be added</string>
     <string name="team_full">The team is full</string>
-    <string name="generic_jersey_number">#%1$s</string>
+    <string name="generic_number">#%1$d</string>
     <string name="new_player">New Player</string>
     <string name="edit_player">Edit Player</string>
     <string name="player_name">Player Name</string>

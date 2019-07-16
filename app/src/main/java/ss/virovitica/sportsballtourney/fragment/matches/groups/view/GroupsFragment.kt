@@ -29,7 +29,7 @@ class GroupsFragment: Fragment(), IGroupsView {
     private val presenter: IGroupsPresenter by inject{ parametersOf(this) }
     private val adapter = GroupMatchesExpandableAdapter()
     private var tournamentID: String = ""
-
+    private var firstOpen = true
 
     //functions
 
@@ -67,8 +67,12 @@ class GroupsFragment: Fragment(), IGroupsView {
     //***IGroupsView***//
 
     override fun setTournament(tournament: Tournament) { adapter.setGroups(tournament.getGroups()) }
-
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
-
-    override fun setMatches(matches: List<Match>) { adapter.setMatches(matches) }
+    override fun setMatches(matches: List<Match>) {
+        adapter.setMatches(matches)
+        if(firstOpen) {
+            firstOpen = false
+            for (i in 0 until adapter.groupCount) groupMatchesExpandableList.expandGroup(i)
+        }
+    }
 }

@@ -43,7 +43,7 @@ class EditPlayerRecyclerAdapter(private val parentView: IEditPlayersView, privat
             //set fields
             itemView.playerNameText.text = player.name
             if(player.number != null) {
-                itemView.playerDetailText.text = context.getString(R.string.generic_jersey_number, player.number.toString())
+                itemView.playerDetailText.text = context.getString(R.string.generic_number, player.number)
             }
         }
         override fun onClick(view: View) {
