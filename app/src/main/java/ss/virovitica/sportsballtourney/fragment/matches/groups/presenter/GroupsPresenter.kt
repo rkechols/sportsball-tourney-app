@@ -8,14 +8,40 @@ import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
 import java.util.*
+import kotlin.collections.HashMap
 
 class GroupsPresenter(private val view: IGroupsView, private val database: ILiveDatabase): IGroupsPresenter, ILiveDatabase.Listener {
     //members
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
+    private lateinit var tournament: Tournament
     override var teams: List<Team> = LinkedList()
         private set
+    private val matches: MutableMap<String, Match> = HashMap()
 
     //functions
+
+    //private
+
+    private fun checkGroupCompletion() {
+        var update = false
+        for(group in tournament.getGroups()) {
+            //figure out if its finished
+            var finished = true
+            for(matchID in group.getMatchIDs()) {
+                val match = matches[matchID]
+                if(match == null || !match.finished) {
+                    finished = false
+                    break
+                }
+            }
+            //if it is, mark it so
+            if(finished) {
+                group.finish()
+                update = true
+            }
+        }
+        if(update) database.updateTournament(tournament)
+    }
 
     //***IGroupsPresenter***//
 
@@ -34,6 +60,7 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        this.tournament = tournament
         view.setTournament(tournament)
         database.getTeams(this, tournament.teamIDs)
         val allMatchIDs = LinkedList<String>()
@@ -56,7 +83,9 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
 
     override fun matchesUpdate(matches: List<Match>, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        for(match in matches) this.matches[match.id] = match
         view.setMatches(matches)
+        checkGroupCompletion()
     }
 
     override fun dataError(messageID: Int) {

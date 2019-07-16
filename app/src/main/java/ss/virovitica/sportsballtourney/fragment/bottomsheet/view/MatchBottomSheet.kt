@@ -27,7 +27,9 @@ import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 
-class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {
+class MatchBottomSheet(private val matchID: String):
+    BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {
+
     companion object {
         const val MATCH_BOTTOM_SHEET = "ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet"
     }
@@ -118,5 +120,7 @@ class MatchBottomSheet(private val matchID: String): BottomSheetDialogFragment()
 
     //***FinalizeResultsDialog.Listener***//
 
-    override fun onFinalize() { presenter.finishMatch() }
+    override fun onFinalize() {
+        presenter.finishMatch()
+    }
 }

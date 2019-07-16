@@ -59,7 +59,7 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
         val team = getChild(groupPosition, childPosition)
         childView.teamRankingText.text = parent.context.getString(R.string.generic_number, childPosition + 1)
         childView.teamNameText.text = team.name
-        childView.teamDetailText.text = team.playerIDs.size.toString()
+        //childView.teamDetailText.text = team.playerIDs.size.toString()
         return childView
     }
     override fun getChildId(groupPosition: Int, childPosition: Int): Long = (groupPosition*childPosition).toLong()

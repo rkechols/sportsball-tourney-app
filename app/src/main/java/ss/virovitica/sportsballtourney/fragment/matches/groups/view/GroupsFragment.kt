@@ -51,7 +51,8 @@ class GroupsFragment: Fragment(), IGroupsView {
         groupMatchesExpandableList.setAdapter(adapter)
         groupMatchesExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
             //open bottom sheet for the selected match
-            val bottomSheet = MatchBottomSheet(adapter.getChild(groupPosition, childPosition).id)
+            val matchID = adapter.getChild(groupPosition, childPosition).id
+            val bottomSheet = MatchBottomSheet(matchID)
             bottomSheet.show(activity!!.supportFragmentManager, MATCH_BOTTOM_SHEET)
             true
         }

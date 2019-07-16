@@ -17,6 +17,8 @@ data class Group(val groupNumber: Int) {
     val id = UUID.randomUUID().toString()
     private val teamIDs: MutableList<String> = ArrayList(GROUP_SIZE)
     private val matchIDs: MutableList<String> = ArrayList(NUMBER_OF_MATCHES)
+    var finished = false
+        private set
 
     //functions
 
@@ -34,6 +36,8 @@ data class Group(val groupNumber: Int) {
 
     fun getTeamIDs(): List<String> = teamIDs
     fun getMatchIDs(): List<String> = matchIDs
+
+    fun finish() { finished = true }
 
     //generated functions
     override fun equals(other: Any?): Boolean {
