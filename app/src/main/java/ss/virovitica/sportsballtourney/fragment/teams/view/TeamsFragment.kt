@@ -7,9 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import kotlinx.android.synthetic.main.fragment_teams.*
+import org.jetbrains.anko.startActivity
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.activity.team.view.TeamActivity
+import ss.virovitica.sportsballtourney.activity.team.view.TeamActivity.Companion.KEY_TEAM_ID
 import ss.virovitica.sportsballtourney.adapter.TeamExpandableAdapter
 import ss.virovitica.sportsballtourney.fragment.teams.presenter.ITeamsPresenter
 import ss.virovitica.sportsballtourney.model.Group
@@ -48,7 +51,9 @@ class TeamsFragment: Fragment(), ITeamsView {
         //set up the expandable list
         teamsExpandableList.setAdapter(adapter)
         teamsExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
-            false //TODO
+            val teamID = adapter.getChild(groupPosition, childPosition).id
+            ctx.startActivity<TeamActivity>(KEY_TEAM_ID to teamID)
+            true
         }
         //grab tournament from database
         if(tournamentID != "") presenter.fetchTournament(tournamentID)

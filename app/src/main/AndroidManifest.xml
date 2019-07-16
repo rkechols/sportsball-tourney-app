@@ -39,6 +39,10 @@
                 android:name=".activity.editplayers.view.EditPlayersActivity"
                 android:theme="@style/AppTheme"/>
 
+        <activity
+                android:name=".activity.team.view.TeamActivity"
+                android:theme="@style/AppTheme"/>
+
     </application>
 
 </manifest>

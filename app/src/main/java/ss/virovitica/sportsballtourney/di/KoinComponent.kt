@@ -17,6 +17,9 @@ import ss.virovitica.sportsballtourney.activity.login.view.ILoginView
 import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 import ss.virovitica.sportsballtourney.activity.main.presenter.MainPresenter
 import ss.virovitica.sportsballtourney.activity.main.view.IMainView
+import ss.virovitica.sportsballtourney.activity.team.presenter.ITeamPresenter
+import ss.virovitica.sportsballtourney.activity.team.presenter.TeamPresenter
+import ss.virovitica.sportsballtourney.activity.team.view.ITeamView
 import ss.virovitica.sportsballtourney.activity.tournaments.presenter.ITournamentsPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.presenter.TournamentsPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.ITournamentsView
@@ -56,6 +59,7 @@ val activityModule = module {
     factory<IMainPresenter> { (view: IMainView) -> MainPresenter(view, get(), get()) }
     factory<IEditTeamsPresenter> { (view: IEditTeamsView) -> EditTeamsPresenter(view, get()) }
     factory<IEditPlayersPresenter> { (view: IEditPlayersView) -> EditPlayersPresenter(view, get()) }
+    factory<ITeamPresenter> { (view: ITeamView) -> TeamPresenter(view, get()) }
     //TODO: add other activities' things
 }
 
