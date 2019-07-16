@@ -40,13 +40,13 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
         matches = newMatchesMap
         notifyDataSetChanged()
     }
-    private fun matchesComplete(groupPosition: Int): Boolean {
+    /*private fun matchesComplete(groupPosition: Int): Boolean {
         for(i in 0 until getChildrenCount(groupPosition)) {
             val match = getChild(groupPosition, i)
             if(!match.finished) return false
         }
         return true
-    }
+    }*/
 
     override fun isChildSelectable(groupPosition: Int, childPosition: Int) = true
     override fun hasStableIds() = false

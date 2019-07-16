@@ -57,11 +57,16 @@ data class Tournament(val name: String) {
     }
 
     private fun generateGroups() {
+        //create a shuffled copy of the list of teamIDs so the grouping is random
+        val shuffledList: MutableList<String> = ArrayList(teamIDs.size)
+        shuffledList.addAll(teamIDs)
+        shuffledList.shuffle()
+        //create groups from the shuffled list
         for(groupNumber in 1..NUMBER_OF_GROUPS) {
             val newGroup = Group(groupNumber)
             for(i in 0 until Group.GROUP_SIZE) {
                 val indexInList = ((groupNumber - 1) * Group.GROUP_SIZE) + i
-                newGroup.addTeam(teamIDs[indexInList])
+                newGroup.addTeam(shuffledList[indexInList])
             }
             groups.add(newGroup)
         }

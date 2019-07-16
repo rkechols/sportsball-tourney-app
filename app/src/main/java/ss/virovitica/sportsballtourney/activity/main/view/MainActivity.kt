@@ -2,7 +2,6 @@ package ss.virovitica.sportsballtourney.activity.main.view
 
 import android.content.Context
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
 import androidx.core.view.GravityCompat
 import androidx.appcompat.app.ActionBarDrawerToggle
 import android.view.MenuItem
@@ -25,7 +24,7 @@ import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.activity.main.presenter.IMainPresenter
 import ss.virovitica.sportsballtourney.activity.tournaments.view.TournamentsActivity
 import ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment
-import ss.virovitica.sportsballtourney.fragment.teams.TeamsFragment
+import ss.virovitica.sportsballtourney.fragment.teams.view.TeamsFragment
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.TournamentInfoFragment
 import ss.virovitica.sportsballtourney.model.User
 import ss.virovitica.sportsballtourney.utility.`interface`.LogoutManager
