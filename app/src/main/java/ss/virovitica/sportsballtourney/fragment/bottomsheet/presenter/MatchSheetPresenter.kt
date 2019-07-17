@@ -31,9 +31,16 @@ class MatchSheetPresenter(private val view: IMatchSheetView, private val databas
     }
 
     override fun addGoal(goal: Goal, byTeamA: Boolean) {
+        //record the goal in the Match object
         if(byTeamA) myMatch.pointTeamA(goal)
         else myMatch.pointTeamB(goal)
         database.updateMatch(myMatch)
+        //record the goal in the Player object
+        val scoringPlayer = playersMap[goal.scoringPlayerID]
+        if(scoringPlayer != null) {
+            scoringPlayer.goalValues.add(goal.value)
+            database.updatePlayer(scoringPlayer)
+        }
     }
 
     override fun finishMatch() {
