@@ -51,6 +51,7 @@ class MatchBottomSheet(private val matchID: String):
                 if(scoringPlayer.number != null) getString(R.string.generic_player, scoringPlayer.number, scoringPlayer.name)
                 else scoringPlayer.name
         }
+        else goalView.goalPlayerText.text = goal.scoringPlayerName
         goalView.goalTimeText.text = ctx.getString(R.string.generic_minutes_number, goal.time)
         return goalView
     }
