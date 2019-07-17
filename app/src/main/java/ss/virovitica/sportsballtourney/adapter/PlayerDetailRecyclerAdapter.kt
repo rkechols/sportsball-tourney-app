@@ -8,6 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import kotlinx.android.synthetic.main.view_player_detail.view.*
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Player
+import java.text.DecimalFormat
+import java.util.*
+import kotlin.collections.ArrayList
 
 class PlayerDetailRecyclerAdapter: RecyclerView.Adapter<PlayerDetailRecyclerAdapter.PlayerHolder>() {
     //members
@@ -44,7 +47,9 @@ class PlayerDetailRecyclerAdapter: RecyclerView.Adapter<PlayerDetailRecyclerAdap
             }
             itemView.numberOfGoals.text = player.getTotalGoals().toString()
             itemView.numberOfPoints.text = player.getTotalPoints().toString()
-            itemView.pointsPerGoal.text = player.getAveragePointsPerGoal().toString()
+            val df = DecimalFormat.getInstance(Locale.getDefault()) as DecimalFormat
+            df.applyPattern("#.###")
+            itemView.pointsPerGoal.text = df.format(player.getAveragePointsPerGoal())
         }
     }
 }

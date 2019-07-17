@@ -22,6 +22,8 @@ data class Tournament(val name: String) {
         private set
     val ready: Boolean
         get() = (teamIDs.size == TOURNAMENT_SIZE)
+    var bracketStarted = false
+        private set
 
     //functions
 
@@ -35,6 +37,10 @@ data class Tournament(val name: String) {
         return true
     }
 
+    fun startBracket() {
+        bracketStarted = true
+    }
+
     fun addTeam(teamID: String): Boolean {
         if(started || teamIDs.size >= TOURNAMENT_SIZE) return false
         if(teamIDs.contains(teamID)) return false
@@ -42,10 +48,10 @@ data class Tournament(val name: String) {
         return true
     }
 
-    fun addMatch(matchID: String): Boolean {
-        if(bracketMatchIDs.contains(matchID)) return false
-        bracketMatchIDs.add(matchID)
-        return true
+    fun addMatches(matches: List<Match>) {
+        for(match in matches) {
+            bracketMatchIDs.add(match.id)
+        }
     }
 
     fun addManager(managerID: String, managerName: String, detail: String): Boolean {

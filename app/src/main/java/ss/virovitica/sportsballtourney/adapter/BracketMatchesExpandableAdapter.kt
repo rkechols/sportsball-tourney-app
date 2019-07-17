@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseExpandableListAdapter
 import kotlinx.android.synthetic.main.view_bracket_level.view.*
-import kotlinx.android.synthetic.main.view_match_preview.view.*
+import kotlinx.android.synthetic.main.view_match_bracket.view.*
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
@@ -42,9 +42,9 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
         val breakIndex1 = QUARTER_FINAL_SIZE
         val breakIndex2 = QUARTER_FINAL_SIZE + SEMI_FINAL_SIZE
         val breakIndex3 = QUARTER_FINAL_SIZE + SEMI_FINAL_SIZE + FINAL_SIZE
-        if(matchesIn.size > breakIndex1) quarterFinalMatches = matchesIn.subList(0, breakIndex1)
-        if(matchesIn.size > breakIndex2) semiFinalMatches = matchesIn.subList(breakIndex1, breakIndex2)
-        if(matchesIn.size > breakIndex3) finalMatch = matchesIn.subList(breakIndex2, breakIndex3)
+        if(matchesIn.size >= breakIndex1) quarterFinalMatches = matchesIn.subList(0, breakIndex1)
+        if(matchesIn.size >= breakIndex2) semiFinalMatches = matchesIn.subList(breakIndex1, breakIndex2)
+        if(matchesIn.size >= breakIndex3) finalMatch = matchesIn.subList(breakIndex2, breakIndex3)
         notifyDataSetChanged()
     }
 
@@ -86,7 +86,7 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
     override fun getGroupId(groupPosition: Int) = groupPosition.toLong()
     override fun getChildView(groupPosition: Int, childPosition: Int, isLastChild: Boolean, convertView: View?, parent: ViewGroup): View {
         val inflater = LayoutInflater.from(parent.context)
-        val childView = inflater.inflate(R.layout.view_match_preview, parent, false)
+        val childView = inflater.inflate(R.layout.view_match_bracket, parent, false)
         val match = getChild(groupPosition, childPosition)
         //set background color to indicate if the match is finished or not
         val colorID =
@@ -95,8 +95,8 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) childView.setBackgroundColor(parent.resources.getColor(colorID, null))
         else childView.setBackgroundColor(parent.resources.getColor(colorID))
         //set remaining views
-        childView.scoreTeamA.text = match.scoreTeamA.toString()
-        childView.scoreTeamB.text = match.scoreTeamB.toString()
+        /*childView.scoreTeamA.text = match.scoreTeamA.toString()
+        childView.scoreTeamB.text = match.scoreTeamB.toString()*/
         childView.nameTeamA.text = teams[match.teamIdA]?.name
         childView.nameTeamB.text = teams[match.teamIdB]?.name
         return childView

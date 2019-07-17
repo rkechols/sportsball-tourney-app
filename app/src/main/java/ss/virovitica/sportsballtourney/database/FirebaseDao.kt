@@ -267,6 +267,11 @@ class FirebaseDao: ILiveDatabase {
         table.child(match.id).setValue(match)
     }
 
+    override fun addMatches(matches: List<Match>) {
+        val table = database.getReference(MATCH_TABLE)
+        for(match in matches) table.child(match.id).setValue(match)
+    }
+
     override fun getMatches(listener: ILiveDatabase.Listener, matchIDs: List<String>) {
         val table = database.getReference(MATCH_TABLE)
         table.addValueEventListener(object: ValueEventListener {

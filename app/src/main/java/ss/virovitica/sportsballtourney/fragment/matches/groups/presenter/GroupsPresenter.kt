@@ -7,6 +7,7 @@ import ss.virovitica.sportsballtourney.fragment.matches.groups.view.IGroupsView
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.utility.generateFirstLevelOfBracket
 import java.util.*
 import kotlin.collections.HashMap
 
@@ -24,6 +25,7 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
 
     private fun checkGroupCompletion() {
         var update = false
+        var allFinished = true
         for(group in tournament.getGroups()) {
             //figure out if its finished
             var finished = true
@@ -35,10 +37,19 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
                 }
             }
             //if it is, mark it so
-            if(finished) {
+            if(finished && !group.finished) {
                 group.finish()
                 update = true
             }
+            if(!group.finished)  allFinished = false
+        }
+        if(allFinished && !tournament.bracketStarted) {
+            tournament.startBracket()
+            database.updateTournament(tournament)
+            val firstLevelOfBracket = generateFirstLevelOfBracket(tournament, matches)
+            tournament.addMatches(firstLevelOfBracket)
+            database.addMatches(firstLevelOfBracket)
+            update = true
         }
         if(update) database.updateTournament(tournament)
     }

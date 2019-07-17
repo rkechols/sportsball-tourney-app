@@ -30,6 +30,7 @@ interface ILiveDatabase {
     fun updatePlayer(player: Player)
 
     fun addMatch(match: Match)
+    fun addMatches(matches: List<Match>)
     fun getMatches(listener: Listener, matchIDs: List<String>)
     fun getMatch(listener: Listener, matchID: String)
     fun deleteMatch(matchID: String)
