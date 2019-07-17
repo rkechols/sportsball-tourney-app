@@ -4,6 +4,6 @@
     <color name="colorPrimaryDark">#673AB7</color>
     <color name="colorAccent">#67C400</color>
     <color name="colorWhite">#FFFFFF</color>
-    <color name="colorLightRed">#7EFFA0A0</color>
-    <color name="colorLightGreen">#80A7FC75</color>
+    <color name="colorLightRed">#40FFA0A0</color>
+    <color name="colorLightGreen">#40A7FC75</color>
 </resources>
