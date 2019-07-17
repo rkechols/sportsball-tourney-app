@@ -6,11 +6,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import kotlinx.android.synthetic.main.fragment_test.*
+import kotlinx.android.synthetic.main.fragment_bracket.*
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.adapter.BracketMatchesExpandableAdapter
+import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet
 import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.IBracketPresenter
+import ss.virovitica.sportsballtourney.model.Match
 
 class BracketFragment: Fragment(), IBracketView {
     companion object {
@@ -21,6 +24,7 @@ class BracketFragment: Fragment(), IBracketView {
     override val ctx: Context
         get() = context!!
     private val presenter: IBracketPresenter by inject{ parametersOf(this) }
+    private val adapter = BracketMatchesExpandableAdapter()
     private var tournamentID = ""
 
     //functions
@@ -34,16 +38,29 @@ class BracketFragment: Fragment(), IBracketView {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_test, container, false)
+        return inflater.inflate(R.layout.fragment_bracket, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        testText.text = "BRACKET FRAGMENT"
+        bracketMatchesExpandableList.setAdapter(adapter)
+        bracketMatchesExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
+            //open bottom sheet for the selected match
+            val matchID = adapter.getChild(groupPosition, childPosition).id
+            val bottomSheet = MatchBottomSheet(matchID)
+            bottomSheet.show(activity!!.supportFragmentManager, MatchBottomSheet.MATCH_BOTTOM_SHEET)
+            true
+        }
+        //grab tournament from database
+        if(tournamentID != "") presenter.fetchTournament(tournamentID)
     }
 
     override fun onDestroy() {
         presenter.unsubscribe()
         super.onDestroy()
     }
+
+    //***IBracketView***//
+
+    override fun setMatches(matches: List<Match>) { adapter.setMatches(matches) }
 }

@@ -76,7 +76,6 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
         for(team in teams) {
             allPlayerIDs.addAll(team.playerIDs)
         }
-        database.getPlayers(this, allPlayerIDs)
         this.teams = teams
         view.setTeams(teams)
     }
