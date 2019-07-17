@@ -5,7 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import kotlinx.android.synthetic.main.view_player.view.*
+import kotlinx.android.synthetic.main.view_player_detail.view.*
 import ss.virovitica.sportsballtourney.R
 import ss.virovitica.sportsballtourney.model.Player
 
@@ -24,7 +24,7 @@ class PlayerDetailRecyclerAdapter: RecyclerView.Adapter<PlayerDetailRecyclerAdap
 
     override fun getItemCount() = players.size
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PlayerHolder =
-        PlayerHolder(LayoutInflater.from(parent.context).inflate(R.layout.view_player, parent, false)) //TODO: make a more detailed view
+        PlayerHolder(LayoutInflater.from(parent.context).inflate(R.layout.view_player_detail, parent, false))
     override fun onBindViewHolder(holder: PlayerHolder, position: Int) = holder.bind(players[position])
 
     //child class of ViewHolder
