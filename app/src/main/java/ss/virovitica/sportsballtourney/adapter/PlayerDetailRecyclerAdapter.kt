@@ -42,6 +42,9 @@ class PlayerDetailRecyclerAdapter: RecyclerView.Adapter<PlayerDetailRecyclerAdap
             if(player.number != null) {
                 itemView.playerDetailText.text = context.getString(R.string.generic_number, player.number)
             }
+            itemView.numberOfGoals.text = player.getTotalGoals().toString()
+            itemView.numberOfPoints.text = player.getTotalPoints().toString()
+            itemView.pointsPerGoal.text = player.getAveragePointsPerGoal().toString()
         }
     }
 }

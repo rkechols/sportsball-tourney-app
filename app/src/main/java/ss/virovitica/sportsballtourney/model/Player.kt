@@ -15,6 +15,14 @@ data class Player(var name: String) {
         get() =
             if(number == null) ""
             else number.toString()
+    val goalValues: MutableList<Int> = LinkedList()
+
+    //functions
+    fun getTotalGoals() = goalValues.size
+    fun getTotalPoints() = goalValues.sum()
+    fun getAveragePointsPerGoal() =
+        if(getTotalGoals() == 0) 0.0
+        else (getTotalPoints().toDouble()) / (getTotalGoals().toDouble())
 
     //generated functions
     override fun equals(other: Any?): Boolean {
