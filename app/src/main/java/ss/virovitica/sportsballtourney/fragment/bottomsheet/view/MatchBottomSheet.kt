@@ -2,7 +2,6 @@ package ss.virovitica.sportsballtourney.fragment.bottomsheet.view
 
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.GONE
@@ -28,8 +27,6 @@ import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.utility.getScreenHeight
-import kotlin.math.truncate
-
 
 class MatchBottomSheet(private val matchID: String, private val tieAllowed: Boolean, private val authorizedManager: Boolean):
     BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {

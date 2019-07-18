@@ -6,8 +6,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-    <!-- TODO: make sure you can see the buttons at the bottom even if the list of goals is really long -->
-
     <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
