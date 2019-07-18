@@ -19,8 +19,8 @@
             android:padding="@dimen/gap_small"
             android:layout_toEndOf="@id/teamRankingText"
             android:layout_toRightOf="@id/teamRankingText"
-            android:layout_toStartOf="@id/teamDetailText"
-            android:layout_toLeftOf="@id/teamDetailText"
+            android:layout_toStartOf="@id/metaPointsText"
+            android:layout_toLeftOf="@id/metaPointsText"
             android:textSize="@dimen/text_normal"
             android:id="@+id/teamNameText"/>
 
@@ -31,6 +31,7 @@
             android:layout_alignParentEnd="true"
             android:layout_alignParentRight="true"
             android:textSize="@dimen/text_normal"
-            android:id="@+id/teamDetailText"/>
+            android:textStyle="bold"
+            android:id="@+id/metaPointsText"/>
 
 </RelativeLayout>

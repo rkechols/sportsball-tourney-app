@@ -17,8 +17,7 @@ import ss.virovitica.sportsballtourney.adapter.TeamExpandableAdapter
 import ss.virovitica.sportsballtourney.fragment.teams.presenter.ITeamsPresenter
 import ss.virovitica.sportsballtourney.model.Group
 import ss.virovitica.sportsballtourney.model.Team
-
-
+import java.util.HashMap
 
 class TeamsFragment: Fragment(), ITeamsView {
     companion object {
@@ -75,4 +74,5 @@ class TeamsFragment: Fragment(), ITeamsView {
             for (i in 0 until adapter.groupCount) teamsExpandableList.expandGroup(i)
         }
     }
+    override fun setMetaPoints(metaPoints: HashMap<String, Int>) { adapter.setMetaPoints(metaPoints) }
 }

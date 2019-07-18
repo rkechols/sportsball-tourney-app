@@ -3,6 +3,7 @@ package ss.virovitica.sportsballtourney.utility
 import androidx.annotation.IdRes
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import ss.virovitica.sportsballtourney.model.Group
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Tournament
 import java.util.*
@@ -45,46 +46,66 @@ fun generateNextBracketLevel(matches: List<Match>): List<Match> {
     return newMatches
 }
 
-fun generateGroupStandings(tournament: Tournament, matches: Map<String, Match>): Map<Int, List<String>> {
+fun countMetaPoints(group: Group, matches: Map<String, Match>): HashMap<String, Int> {
     val tiePoints = 1
     val winPoints = 3
-    val groupStandings: MutableMap<Int, List<String>> = HashMap()
-    for(group in tournament.getGroups()) {
-        //initialize places to store point totals for each team
-        val metaPointsMap = HashMap<String, Int>()
-        val totalPointsMap = HashMap<String, Int>()
-        for(teamID in group.getTeamIDs()) {
-            metaPointsMap[teamID] = 0
-            totalPointsMap[teamID] = 0
-        }
-        //count points
-        for(matchID in group.getMatchIDs()) {
-            val match = matches[matchID]
-            if(match != null && match.finished) { //ready to be counted
-                val scoreA = match.scoreTeamA
-                val scoreB = match.scoreTeamB
-                //count meta-points
-                if(scoreA == scoreB) {
-                    val oldPointsA = metaPointsMap[match.teamIdA]
-                    if(oldPointsA != null) metaPointsMap[match.teamIdA] = oldPointsA + tiePoints
-                    val oldPointsB = metaPointsMap[match.teamIdB]
-                    if(oldPointsB != null) metaPointsMap[match.teamIdB] = oldPointsB + tiePoints
-                }
-                else if(scoreA > scoreB) {
-                    val oldPointsA = metaPointsMap[match.teamIdA]
-                    if(oldPointsA != null) metaPointsMap[match.teamIdA] = oldPointsA + winPoints
-                }
-                else { //scoreA < scoreB
-                    val oldPointsB = metaPointsMap[match.teamIdB]
-                    if(oldPointsB != null) metaPointsMap[match.teamIdB] = oldPointsB + winPoints
-                }
-                //count literal points
-                val oldTotalA = totalPointsMap[match.teamIdA]
-                if(oldTotalA != null) totalPointsMap[match.teamIdA] = oldTotalA + scoreA
-                val oldTotalB = totalPointsMap[match.teamIdB]
-                if(oldTotalB != null) totalPointsMap[match.teamIdB] = oldTotalB + scoreB
+    //initialize a place to store meta-point totals for each team
+    val metaPointsMap = HashMap<String, Int>()
+    for(teamID in group.getTeamIDs()) {
+        metaPointsMap[teamID] = 0
+    }
+    //count points
+    for(matchID in group.getMatchIDs()) {
+        val match = matches[matchID]
+        if (match != null && match.finished) { //ready to be counted
+            val scoreA = match.scoreTeamA
+            val scoreB = match.scoreTeamB
+            //count meta-points
+            if (scoreA == scoreB) {
+                val oldPointsA = metaPointsMap[match.teamIdA]
+                if (oldPointsA != null) metaPointsMap[match.teamIdA] = oldPointsA + tiePoints
+                val oldPointsB = metaPointsMap[match.teamIdB]
+                if (oldPointsB != null) metaPointsMap[match.teamIdB] = oldPointsB + tiePoints
+            } else if (scoreA > scoreB) {
+                val oldPointsA = metaPointsMap[match.teamIdA]
+                if (oldPointsA != null) metaPointsMap[match.teamIdA] = oldPointsA + winPoints
+            } else { //scoreA < scoreB
+                val oldPointsB = metaPointsMap[match.teamIdB]
+                if (oldPointsB != null) metaPointsMap[match.teamIdB] = oldPointsB + winPoints
             }
         }
+    }
+    return metaPointsMap
+}
+
+fun countLiteralPoints(group: Group, matches: Map<String, Match>): HashMap<String, Int> {
+    //initialize a place to store literal-point totals for each team
+    val totalPointsMap = HashMap<String, Int>()
+    for(teamID in group.getTeamIDs()) {
+        totalPointsMap[teamID] = 0
+    }
+    //count points
+    for(matchID in group.getMatchIDs()) {
+        val match = matches[matchID]
+        if(match != null && match.finished) { //ready to be counted
+            val scoreA = match.scoreTeamA
+            val scoreB = match.scoreTeamB
+            //count literal points
+            val oldTotalA = totalPointsMap[match.teamIdA]
+            if(oldTotalA != null) totalPointsMap[match.teamIdA] = oldTotalA + scoreA
+            val oldTotalB = totalPointsMap[match.teamIdB]
+            if(oldTotalB != null) totalPointsMap[match.teamIdB] = oldTotalB + scoreB
+        }
+    }
+    return totalPointsMap
+}
+
+fun generateGroupStandings(tournament: Tournament, matches: Map<String, Match>): Map<Int, List<String>> {
+    val groupStandings: MutableMap<Int, List<String>> = HashMap()
+    for(group in tournament.getGroups()) {
+        //count points
+        val metaPointsMap = countMetaPoints(group, matches)
+        val totalPointsMap = countLiteralPoints(group, matches)
         //sort the group's teams according to standing
         val standingsList = ArrayList<String>(metaPointsMap.size)
         while(metaPointsMap.isNotEmpty()) {

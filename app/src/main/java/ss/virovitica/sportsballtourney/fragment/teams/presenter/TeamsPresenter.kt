@@ -7,6 +7,7 @@ import ss.virovitica.sportsballtourney.fragment.teams.view.ITeamsView
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.model.Tournament
+import ss.virovitica.sportsballtourney.utility.countMetaPoints
 import ss.virovitica.sportsballtourney.utility.generateGroupStandings
 import java.util.*
 import kotlin.collections.ArrayList
@@ -59,8 +60,16 @@ class TeamsPresenter(private val view: ITeamsView, private val database: ILiveDa
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         this.matches.clear()
         for(match in matches) this.matches[match.id] = match
+        //figure out standings
         groupStandings = generateGroupStandings(tournament, this.matches)
         view.setStandings(groupStandings)
+        //figure out meta-points
+        val allMetaPointsMap = HashMap<String, Int>()
+        for(group in tournament.getGroups()) {
+            val metaPoints = countMetaPoints(group, this.matches)
+            allMetaPointsMap.putAll(metaPoints)
+        }
+        view.setMetaPoints(allMetaPointsMap)
     }
 
     override fun dataError(messageID: Int) {
