@@ -14,7 +14,6 @@
             app:layout_constraintEnd_toStartOf="@id/center_line"
             app:layout_constraintTop_toTopOf="parent"
             android:textSize="@dimen/text_normal"
-            android:text="Team A"
             android:id="@+id/nameTeamA"/>
 
     <View
@@ -35,7 +34,6 @@
             app:layout_constraintEnd_toStartOf="@id/center_line"
             app:layout_constraintBottom_toTopOf="@id/team_b_underline"
             android:textSize="@dimen/text_normal"
-            android:text="Team B"
             android:id="@+id/nameTeamB"/>
 
     <View
@@ -68,7 +66,6 @@
             app:layout_constraintTop_toBottomOf="@id/team_a_underline"
             app:layout_constraintBottom_toTopOf="@id/nameTeamB"
             android:textSize="@dimen/text_normal"
-            android:text="Winner"
             android:id="@+id/victorName"/>
 
     <View

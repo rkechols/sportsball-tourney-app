@@ -14,6 +14,7 @@ import ss.virovitica.sportsballtourney.adapter.BracketMatchesExpandableAdapter
 import ss.virovitica.sportsballtourney.fragment.bottomsheet.view.MatchBottomSheet
 import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.IBracketPresenter
 import ss.virovitica.sportsballtourney.model.Match
+import ss.virovitica.sportsballtourney.model.Team
 
 class BracketFragment: Fragment(), IBracketView {
     companion object {
@@ -61,6 +62,8 @@ class BracketFragment: Fragment(), IBracketView {
     }
 
     //***IBracketView***//
+
+    override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
 
     override fun setMatches(matches: List<Match>) { adapter.setMatches(matches) }
 }
