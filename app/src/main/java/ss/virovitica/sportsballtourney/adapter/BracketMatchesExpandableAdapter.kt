@@ -95,10 +95,14 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) childView.setBackgroundColor(parent.resources.getColor(colorID, null))
         else childView.setBackgroundColor(parent.resources.getColor(colorID))
         //set remaining views
-        /*childView.scoreTeamA.text = match.scoreTeamA.toString()
-        childView.scoreTeamB.text = match.scoreTeamB.toString()*/
-        childView.nameTeamA.text = teams[match.teamIdA]?.name
-        childView.nameTeamB.text = teams[match.teamIdB]?.name
+        val teamA = teams[match.teamIdA]
+        val teamB = teams[match.teamIdB]
+        childView.nameTeamA.text = teamA?.name
+        childView.nameTeamB.text = teamB?.name
+        if(match.finished) {
+            if (match.scoreTeamA > match.scoreTeamB) childView.victorName.text = teamA?.name
+            else childView.victorName.text = teamB?.name
+        }
         return childView
     }
     override fun getChildId(groupPosition: Int, childPosition: Int) = (groupPosition*childPosition).toLong()
