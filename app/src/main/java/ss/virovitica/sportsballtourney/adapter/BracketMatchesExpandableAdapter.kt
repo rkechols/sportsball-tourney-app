@@ -96,6 +96,8 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
         val teamB = teams[match.teamIdB]
         childView.nameTeamA.text = teamA?.name
         childView.nameTeamB.text = teamB?.name
+        childView.scoreTeamA.text = match.scoreTeamA.toString()
+        childView.scoreTeamB.text = match.scoreTeamB.toString()
         if(match.finished) {
             if (match.scoreTeamA > match.scoreTeamB) childView.victorName.text = teamA?.name
             else childView.victorName.text = teamB?.name

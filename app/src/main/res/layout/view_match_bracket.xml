@@ -6,21 +6,31 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/gap_small">
 
+    <!-- TODO: fix the thing that happens when a team name is really long -->
+
     <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_extra_small"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/center_line"
+            app:layout_constraintEnd_toStartOf="@id/scoreTeamA"
             app:layout_constraintTop_toTopOf="parent"
             android:textSize="@dimen/text_normal"
             android:id="@+id/nameTeamA"/>
-
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/gap_extra_small"
+            app:layout_constraintEnd_toStartOf="@id/center_line"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textSize="@dimen/text_normal"
+            android:textStyle="bold"
+            android:id="@+id/scoreTeamA"/>
     <View
             android:layout_width="0dp"
             android:layout_height="2dp"
             android:padding="@dimen/gap_extra_small"
-            app:layout_constraintStart_toStartOf="@id/nameTeamA"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/center_line"
             app:layout_constraintTop_toBottomOf="@id/nameTeamA"
             android:background="@color/colorPrimaryDark"
@@ -31,16 +41,24 @@
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_extra_small"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/center_line"
+            app:layout_constraintEnd_toStartOf="@id/scoreTeamB"
             app:layout_constraintBottom_toTopOf="@id/team_b_underline"
             android:textSize="@dimen/text_normal"
             android:id="@+id/nameTeamB"/>
-
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/gap_extra_small"
+            app:layout_constraintEnd_toStartOf="@id/center_line"
+            app:layout_constraintBottom_toTopOf="@id/team_b_underline"
+            android:textSize="@dimen/text_normal"
+            android:textStyle="bold"
+            android:id="@+id/scoreTeamB"/>
     <View
             android:layout_width="0dp"
             android:layout_height="2dp"
             android:padding="@dimen/gap_extra_small"
-            app:layout_constraintStart_toStartOf="@id/nameTeamA"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/center_line"
             app:layout_constraintBottom_toBottomOf="parent"
             android:background="@color/colorPrimaryDark"
