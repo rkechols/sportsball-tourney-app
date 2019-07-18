@@ -25,6 +25,7 @@
             <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:paddingBottom="@dimen/gap_small"
                     android:textSize="@dimen/text_large"
                     android:text="@string/managing_users"/>
 
@@ -41,15 +42,14 @@
                     android:text="@string/edit_users"
                     android:id="@+id/editUsersButton"/>
 
-            <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/request_to_be_a_manager"
-                    android:id="@+id/requestAccessButton"/>
+            <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/gap_small"/>
 
             <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:padding="@dimen/gap_small"
                     android:textSize="@dimen/text_large"
                     android:text="@string/teams"/>
 
@@ -58,6 +58,8 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@drawable/rectangle"
+                    android:divider="@drawable/horizontal_bar"
+                    android:showDividers="middle"
                     android:id="@+id/teamsLayout"/>
 
             <Button
@@ -65,6 +67,10 @@
                     android:layout_height="wrap_content"
                     android:text="@string/edit_teams"
                     android:id="@+id/editTeamsButton"/>
+
+            <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/gap_extra_small"/>
 
             <Button
                     android:layout_width="match_parent"

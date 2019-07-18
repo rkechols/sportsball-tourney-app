@@ -85,10 +85,6 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
-            R.id.action_settings -> {
-                toast("test") //TODO: decide what's in the settings menu
-                true
-            }
             R.id.action_logout -> {
                 attemptLogout()
                 true

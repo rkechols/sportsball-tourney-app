@@ -63,10 +63,6 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
             val currentManagingUsers: List<User> = presenter.tournament.managers
             SelectUsersDialog(currentManagingUsers, this).show(activity!!.supportFragmentManager, SELECT_USERS_DIALOG)
         }
-        v.requestAccessButton.setOnClickListener {
-            //TODO: figure out how to request and grant access
-            ctx.toast("TODO: request access")
-        }
         v.editTeamsButton.setOnClickListener {
             ctx.startActivity<EditTeamsActivity>(EditTeamsActivity.KEY_TOURNAMENT_ID to presenter.tournament.id)
         }
@@ -99,7 +95,6 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         isGuest = true
         isOwner = false
         editUsersButton.visibility = GONE
-        requestAccessButton.visibility = GONE
         editTeamsButton.visibility = GONE
         startTournamentButton.visibility = GONE
         deleteTournamentButton.visibility = GONE
@@ -110,7 +105,6 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         isGuest = false
         isOwner = true
         editUsersButton.visibility = VISIBLE
-        requestAccessButton.visibility = GONE
         editTeamsButton.visibility = VISIBLE
         startTournamentButton.visibility = VISIBLE
         deleteTournamentButton.visibility = VISIBLE
@@ -121,7 +115,6 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         isGuest = false
         isOwner = false
         editUsersButton.visibility = GONE
-        requestAccessButton.visibility = VISIBLE
         editTeamsButton.visibility = GONE
         startTournamentButton.visibility = GONE
         deleteTournamentButton.visibility = GONE
