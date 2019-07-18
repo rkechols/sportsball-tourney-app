@@ -6,26 +6,26 @@
     <group>
 
         <item android:id="@+id/nav_matches"
-              android:icon="@drawable/ic_menu_gallery"
+              android:icon="@mipmap/ic_bracket"
               android:title="@string/matches"
               android:checkable="true"/>
 
         <item android:id="@+id/nav_teams"
-              android:icon="@drawable/ic_menu_camera"
-              android:title="@string/teams"
+              android:icon="@mipmap/ic_standings"
+              android:title="@string/team_standings"
               android:checkable="true"/>
 
         <item android:id="@+id/nav_tourney_details"
-              android:icon="@drawable/ic_menu_manage"
-              android:title="@string/tourney_details"
+              android:icon="@android:drawable/ic_menu_preferences"
+              android:title="@string/manage_tournament"
               android:checkable="true"/>
 
     </group>
 
-    <item android:title="Test title"> <!-- TODO -->
+    <item android:title="">
         <menu>
             <item android:id="@+id/nav_all_tournaments"
-                  android:icon="@drawable/ic_menu_share"
+                  android:icon="@android:drawable/ic_menu_sort_by_size"
                   android:title="@string/all_tournaments"/>
         </menu>
     </item>

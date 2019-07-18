@@ -59,6 +59,7 @@
                     android:orientation="vertical"
                     android:background="@drawable/rectangle"
                     android:divider="@drawable/horizontal_bar"
+                    android:dividerPadding="@dimen/gap_extra_small"
                     android:showDividers="middle"
                     android:id="@+id/teamsLayout"/>
 
