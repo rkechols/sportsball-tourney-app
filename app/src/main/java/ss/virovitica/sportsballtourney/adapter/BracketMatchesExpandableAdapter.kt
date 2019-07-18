@@ -8,20 +8,20 @@ import android.widget.BaseExpandableListAdapter
 import kotlinx.android.synthetic.main.view_bracket_level.view.*
 import kotlinx.android.synthetic.main.view_match_bracket.view.*
 import ss.virovitica.sportsballtourney.R
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.FINAL_INDEX
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.FINAL_SIZE
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.LEVELS
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.QUARTER_FINAL_INDEX
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.QUARTER_FINAL_SIZE
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.SEMI_FINAL_INDEX
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.SEMI_FINAL_SIZE
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.BREAK_INDEX_1
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.BREAK_INDEX_2
+import ss.virovitica.sportsballtourney.fragment.matches.bracket.presenter.BracketPresenter.Companion.BREAK_INDEX_3
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Team
 
 class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
-    companion object {
-        private const val LEVELS = 3
-        private const val QUARTER_FINAL_SIZE = 4
-        private const val QUARTER_FINAL_INDEX = 0
-        private const val SEMI_FINAL_SIZE = 2
-        private const val SEMI_FINAL_INDEX = 1
-        private const val FINAL_SIZE = 1
-        private const val FINAL_INDEX = 2
-    }
-
     //members
     private var teams: Map<String, Team> = HashMap()
     private var quarterFinalMatches: List<Match> = ArrayList(QUARTER_FINAL_SIZE)
@@ -39,12 +39,9 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
         notifyDataSetChanged()
     }
     fun setMatches(matchesIn: List<Match>) {
-        val breakIndex1 = QUARTER_FINAL_SIZE
-        val breakIndex2 = QUARTER_FINAL_SIZE + SEMI_FINAL_SIZE
-        val breakIndex3 = QUARTER_FINAL_SIZE + SEMI_FINAL_SIZE + FINAL_SIZE
-        if(matchesIn.size >= breakIndex1) quarterFinalMatches = matchesIn.subList(0, breakIndex1)
-        if(matchesIn.size >= breakIndex2) semiFinalMatches = matchesIn.subList(breakIndex1, breakIndex2)
-        if(matchesIn.size >= breakIndex3) finalMatch = matchesIn.subList(breakIndex2, breakIndex3)
+        if(matchesIn.size >= BREAK_INDEX_1) quarterFinalMatches = matchesIn.subList(0, BREAK_INDEX_1)
+        if(matchesIn.size >= BREAK_INDEX_2) semiFinalMatches = matchesIn.subList(BREAK_INDEX_1, BREAK_INDEX_2)
+        if(matchesIn.size >= BREAK_INDEX_3) finalMatch = matchesIn.subList(BREAK_INDEX_2, BREAK_INDEX_3)
         notifyDataSetChanged()
     }
 
