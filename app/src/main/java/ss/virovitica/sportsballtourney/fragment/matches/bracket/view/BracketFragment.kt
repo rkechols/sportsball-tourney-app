@@ -48,7 +48,7 @@ class BracketFragment: Fragment(), IBracketView {
         bracketMatchesExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
             //open bottom sheet for the selected match
             val matchID = adapter.getChild(groupPosition, childPosition).id
-            val bottomSheet = MatchBottomSheet(matchID)
+            val bottomSheet = MatchBottomSheet(matchID, false, presenter.authorizedUser)
             bottomSheet.show(activity!!.supportFragmentManager, MatchBottomSheet.MATCH_BOTTOM_SHEET)
             true
         }

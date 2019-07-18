@@ -109,8 +109,14 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     }
 
     override fun goToFirstTab() { //switch to the first fragment
-        navView.setCheckedItem(R.id.nav_matches)
-        navView.menu.performIdentifierAction(R.id.nav_matches, 0)
+        if(presenter.getTournament()?.started == true) {
+            navView.setCheckedItem(R.id.nav_matches)
+            navView.menu.performIdentifierAction(R.id.nav_matches, 0)
+        }
+        else {
+            navView.setCheckedItem(R.id.nav_tourney_details)
+            navView.menu.performIdentifierAction(R.id.nav_tourney_details, 0)
+        }
     }
 
     override fun setUserDetails(user: User) {

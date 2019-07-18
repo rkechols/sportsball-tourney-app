@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.fragment.matches.groups.presenter
 
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
 import org.jetbrains.anko.toast
 import ss.virovitica.sportsballtourney.database.ILiveDatabase
@@ -11,13 +12,14 @@ import ss.virovitica.sportsballtourney.utility.generateFirstLevelOfBracket
 import java.util.*
 import kotlin.collections.HashMap
 
-class GroupsPresenter(private val view: IGroupsView, private val database: ILiveDatabase): IGroupsPresenter, ILiveDatabase.Listener {
+class GroupsPresenter(private val view: IGroupsView, private val database: ILiveDatabase, private val auth: FirebaseAuth): IGroupsPresenter, ILiveDatabase.Listener {
     //members
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
     private lateinit var tournament: Tournament
     override var teams: List<Team> = LinkedList()
         private set
     private val matches: MutableMap<String, Match> = HashMap()
+    override var authorizedUser = false
 
     //functions
 
@@ -71,6 +73,14 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
 
     override fun tournamentUpdate(tournament: Tournament, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        val currentUserID = auth.currentUser?.uid
+        authorizedUser = false
+        for(user in tournament.managers) {
+            if(user.id == currentUserID) {
+                authorizedUser = true
+                break
+            }
+        }
         this.tournament = tournament
         view.setTournament(tournament)
         database.getTeams(this, tournament.teamIDs)

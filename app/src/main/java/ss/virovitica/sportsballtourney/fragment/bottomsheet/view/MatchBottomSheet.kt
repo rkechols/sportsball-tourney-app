@@ -27,7 +27,7 @@ import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 
-class MatchBottomSheet(private val matchID: String):
+class MatchBottomSheet(private val matchID: String, private val tieAllowed: Boolean, private val authorizedManager: Boolean):
     BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {
 
     companion object {
@@ -72,6 +72,7 @@ class MatchBottomSheet(private val matchID: String):
                 AddGoalDialog(this, teamA, teamB, presenter.playersMap).show(activity!!.supportFragmentManager, ADD_GOAL_DIALOG)
             }
         }
+        if(!tieAllowed) finalizeResultsButton.isEnabled = false //this button will be enabled if the match is not a tie
         finalizeResultsButton.setOnClickListener { //show dialog to ask for confirmation
             FinalizeResultsDialog(this).show(activity!!.supportFragmentManager, FINALIZE_RESULTS_DIALOG)
         }
@@ -89,11 +90,13 @@ class MatchBottomSheet(private val matchID: String):
         this.match = match
         scoreTeamA.text = match.scoreTeamA.toString()
         scoreTeamB.text = match.scoreTeamB.toString()
+        //enable or disable the "finalize results" button depending on scores
+        finalizeResultsButton.isEnabled = (tieAllowed || match.scoreTeamA != match.scoreTeamB)
         //if there are no goals, hide the view that would hold them
         if(match.getGoalsTeamA().isEmpty() && match.getGoalsTeamB().isEmpty()) pointsDetails.visibility = GONE
         else pointsDetails.visibility = VISIBLE
         //if the match is finished, hide the buttons to add or finish results
-        if(match.finished) resultButtonBar.visibility = GONE
+        if(!authorizedManager || match.finished) resultButtonBar.visibility = GONE
         else resultButtonBar.visibility = VISIBLE
     }
 
@@ -104,6 +107,7 @@ class MatchBottomSheet(private val matchID: String):
     }
 
     override fun setPlayers(players: Map<String, Player>) {
+        if(pointsTeamA == null || pointsTeamB == null) return
         //fill in individual points (since we now have data on which players scored them)
         pointsTeamA.removeAllViews()
         pointsTeamB.removeAllViews()
