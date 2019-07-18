@@ -20,7 +20,7 @@ class LogoutDialog(private val listener: Listener): DialogFragment() {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         return activity?.let {
             val builder = AlertDialog.Builder(it)
-            // Get the layout inflater
+            //get the layout inflater
             builder.setTitle(R.string.logout)
                 .setMessage(R.string.logout_confirm_message)
                 .setPositiveButton(R.string.logout) { _, _ ->

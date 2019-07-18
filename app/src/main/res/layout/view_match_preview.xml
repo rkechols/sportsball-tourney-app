@@ -20,7 +20,6 @@
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/text_normal"
                 android:textStyle="bold"
-                android:text="0"
                 android:id="@+id/scoreTeamA"/>
 
         <TextView
@@ -28,7 +27,6 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:textSize="@dimen/text_normal"
-                android:text="Team A"
                 android:id="@+id/nameTeamA"/>
 
     </LinearLayout>
@@ -58,7 +56,6 @@
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/text_normal"
                 android:textStyle="bold"
-                android:text="0"
                 android:id="@+id/scoreTeamB"/>
 
         <TextView
@@ -66,7 +63,6 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:textSize="@dimen/text_normal"
-                android:text="Team B"
                 android:id="@+id/nameTeamB"/>
 
     </LinearLayout>

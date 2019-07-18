@@ -41,8 +41,6 @@ import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.ITourna
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.presenter.TournamentInfoPresenter
 import ss.virovitica.sportsballtourney.fragment.tournamentinfo.view.ITournamentInfoView
 
-//activities
-
 val authModule = module {
     single { AuthUI.getInstance() }
     single { FirebaseAuth.getInstance() }
@@ -60,7 +58,6 @@ val activityModule = module {
     factory<IEditTeamsPresenter> { (view: IEditTeamsView) -> EditTeamsPresenter(view, get()) }
     factory<IEditPlayersPresenter> { (view: IEditPlayersView) -> EditPlayersPresenter(view, get()) }
     factory<ITeamPresenter> { (view: ITeamView) -> TeamPresenter(view, get()) }
-    //TODO: add other activities' things
 }
 
 val fragmentModule = module {
@@ -69,7 +66,6 @@ val fragmentModule = module {
     factory<IBracketPresenter> { (view: IBracketView) -> BracketPresenter(view, get(), get()) }
     factory<IMatchSheetPresenter> { (view: IMatchSheetView) -> MatchSheetPresenter(view, get()) }
     factory<ITeamsPresenter> { (view: ITeamsView) -> TeamsPresenter(view, get()) }
-    //TODO: add other fragments' things
 }
 
 //component

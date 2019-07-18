@@ -56,11 +56,6 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
         presenter.setTournament(tournamentID)
         //set up the toolbar
         setSupportActionBar(mainToolbar)
-        /*//set up the floating button
-        floatingButton.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null).show()
-        }*/
         //set up the drawer
         val toggle = ActionBarDrawerToggle(this, drawerLayout, mainToolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close)
         drawerLayout.addDrawerListener(toggle)
@@ -91,7 +86,7 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_settings -> {
-                toast("test")
+                toast("test") //TODO: decide what's in the settings menu
                 true
             }
             R.id.action_logout -> {
