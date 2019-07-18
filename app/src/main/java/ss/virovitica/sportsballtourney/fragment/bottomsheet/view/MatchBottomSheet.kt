@@ -26,6 +26,7 @@ import ss.virovitica.sportsballtourney.model.Goal
 import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
+import ss.virovitica.sportsballtourney.utility.getScreenHeight
 
 class MatchBottomSheet(private val matchID: String, private val tieAllowed: Boolean, private val authorizedManager: Boolean):
     BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {
@@ -117,6 +118,11 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
         for (goal in match.getGoalsTeamB()) {
             pointsTeamB.addView(makeGoalView(goal, players))
         }
+        //TODO
+        //if(users.size > 3) dialogView.usersRecycler.layoutParams.height = resources.getDimensionPixelSize(R.dimen.select_users_recycler_max_height)
+        //match_bottom_sheet_max_height
+        val maxHeight = (getScreenHeight() * 2) / 3
+        //if()
     }
 
     //***AddGoalDialog.Listener***//

@@ -101,7 +101,6 @@ class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: 
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         this.users = users.sortedWith(compareBy { it.name })
         adapter.setUsers(this.users)
-        if(users.size > 3) dialogView.usersRecycler.layoutParams.height = resources.getDimensionPixelSize(R.dimen.select_users_recycler_max_height)
     }
 
     override fun dataError(messageID: Int) {

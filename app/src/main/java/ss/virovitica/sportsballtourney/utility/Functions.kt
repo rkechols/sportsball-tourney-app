@@ -1,5 +1,6 @@
 package ss.virovitica.sportsballtourney.utility
 
+import android.content.res.Resources
 import androidx.annotation.IdRes
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -9,6 +10,8 @@ import ss.virovitica.sportsballtourney.model.Tournament
 import java.util.*
 import kotlin.collections.ArrayList
 import kotlin.collections.HashMap
+
+fun getScreenHeight() = Resources.getSystem().displayMetrics.heightPixels
 
 fun switchToFragment(fm: FragmentManager, @IdRes fragmentDestinationID: Int, newFragment: Fragment) {
     val currentFragment = fm.findFragmentById(fragmentDestinationID)

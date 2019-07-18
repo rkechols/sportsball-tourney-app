@@ -6,15 +6,14 @@
         android:layout_height="wrap_content"
         android:padding="@dimen/gap_small">
 
-    <!-- TODO: fix the thing that happens when a team name is really long -->
-
     <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_extra_small"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/scoreTeamA"
             app:layout_constraintTop_toTopOf="parent"
+            android:gravity="center_horizontal"
             android:textSize="@dimen/text_normal"
             android:id="@+id/nameTeamA"/>
     <TextView
@@ -37,12 +36,13 @@
             android:id="@+id/team_a_underline"/>
 
     <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_extra_small"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/scoreTeamB"
             app:layout_constraintBottom_toTopOf="@id/team_b_underline"
+            android:gravity="center_horizontal"
             android:textSize="@dimen/text_normal"
             android:id="@+id/nameTeamB"/>
     <TextView
@@ -76,13 +76,14 @@
             android:id="@+id/center_line"/>
 
     <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:padding="@dimen/gap_extra_small"
             app:layout_constraintStart_toEndOf="@id/center_line"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/team_a_underline"
             app:layout_constraintBottom_toTopOf="@id/nameTeamB"
+            android:gravity="center_horizontal"
             android:textSize="@dimen/text_normal"
             android:id="@+id/victorName"/>
 
