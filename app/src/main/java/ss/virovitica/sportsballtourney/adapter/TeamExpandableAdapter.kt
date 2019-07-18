@@ -57,8 +57,8 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
     override fun getChild(groupPosition: Int, childPosition: Int): Team {
         val group = getGroup(groupPosition)
         val standingsList = groupStandings[group.groupNumber]
-        if(standingsList == null) error("team not found in map")
-        else return teams[standingsList[childPosition]] ?: error("team not found in map")
+        return if(standingsList == null) Team()
+                else teams[standingsList[childPosition]] ?: Team()
     }
     override fun getGroupId(groupPosition: Int) = groupPosition.toLong()
     override fun getChildView(groupPosition: Int, childPosition: Int, isLastChild: Boolean, convertView: View?, parent: ViewGroup): View {

@@ -18,10 +18,11 @@ fun switchToFragment(fm: FragmentManager, @IdRes fragmentDestinationID: Int, new
 fun generateFirstLevelOfBracket(tournament: Tournament, matches: Map<String, Match>): List<Match> {
     val standingsMap = generateGroupStandings(tournament, matches)
     val newMatches: MutableList<Match> = ArrayList(standingsMap.size*2)
-    for(standingsList in standingsMap.values) {
-        val teamA = standingsList[0]
-        val teamB = standingsList[1]
-        newMatches.add(Match(teamA, teamB))
+    for(i in 1..standingsMap.size step 2) {
+        val standingsA = standingsMap.getValue(i)
+        val standingsB = standingsMap.getValue(i+1)
+        newMatches.add(Match(standingsA[0], standingsB[1]))
+        newMatches.add(Match(standingsA[1], standingsB[0]))
     }
     return newMatches
 }
@@ -36,12 +37,10 @@ fun generateNextBracketLevel(matches: List<Match>): List<Match> {
     }
     //pair up the winners into new matches
     val newMatches: MutableList<Match> = ArrayList(matches.size / 2)
-    var i = 0
-    while(i < winningTeams.size) {
+    for(i in 0 until winningTeams.size step 2) {
         val teamA = winningTeams[i]
         val teamB = winningTeams[i+1]
         newMatches.add(Match(teamA, teamB))
-        i += 2
     }
     return newMatches
 }

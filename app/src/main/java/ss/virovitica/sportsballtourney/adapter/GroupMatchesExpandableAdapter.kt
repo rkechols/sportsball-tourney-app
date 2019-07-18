@@ -48,7 +48,7 @@ class GroupMatchesExpandableAdapter: BaseExpandableListAdapter() {
     override fun getGroupCount() = groups.size
     override fun getChildrenCount(groupPosition: Int) = groups[groupPosition].getMatchIDs().size
     override fun getGroup(groupPosition: Int) = groups[groupPosition]
-    override fun getChild(groupPosition: Int, childPosition: Int) = matches[groups[groupPosition].getMatchIDs()[childPosition]] ?: error("Match not found")
+    override fun getChild(groupPosition: Int, childPosition: Int) = matches[groups[groupPosition].getMatchIDs()[childPosition]] ?: Match()
     override fun getGroupView(groupPosition: Int, isExpanded: Boolean, convertView: View?, parent: ViewGroup): View {
         val inflater = LayoutInflater.from(parent.context)
         val groupView = inflater.inflate(R.layout.view_group_preview, parent, false)

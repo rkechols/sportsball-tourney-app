@@ -81,7 +81,7 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
             QUARTER_FINAL_INDEX -> quarterFinalMatches[childPosition]
             SEMI_FINAL_INDEX -> semiFinalMatches[childPosition]
             FINAL_INDEX -> finalMatch[childPosition]
-            else -> error("group not found")
+            else -> Match()
         }
     override fun getGroupId(groupPosition: Int) = groupPosition.toLong()
     override fun getChildView(groupPosition: Int, childPosition: Int, isLastChild: Boolean, convertView: View?, parent: ViewGroup): View {
