@@ -51,7 +51,6 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     private val presenter: ITournamentInfoPresenter by inject { parametersOf(this) }
     private var isGuest = true
     private var isOwner = false
-    private lateinit var v: View
 
     //functions
 
@@ -63,6 +62,10 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         v.editUsersButton.setOnClickListener {
             val currentManagingUsers: List<User> = presenter.tournament.managers
             SelectUsersDialog(currentManagingUsers, this).show(activity!!.supportFragmentManager, SELECT_USERS_DIALOG)
+        }
+        v.requestAccessButton.setOnClickListener {
+            //TODO: figure out how to request and grant access
+            ctx.toast("TODO: request access")
         }
         v.editTeamsButton.setOnClickListener {
             ctx.startActivity<EditTeamsActivity>(EditTeamsActivity.KEY_TOURNAMENT_ID to presenter.tournament.id)
@@ -76,7 +79,6 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         v.deleteTournamentButton.setOnClickListener {
             DeleteTournamentDialog(this).show(activity!!.supportFragmentManager, DELETE_TOURNAMENT_DIALOG)
         }
-        this.v = v
         return v
     }
 
