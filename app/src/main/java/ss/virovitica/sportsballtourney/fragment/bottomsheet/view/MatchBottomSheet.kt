@@ -2,6 +2,7 @@ package ss.virovitica.sportsballtourney.fragment.bottomsheet.view
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.GONE
@@ -27,6 +28,8 @@ import ss.virovitica.sportsballtourney.model.Match
 import ss.virovitica.sportsballtourney.model.Player
 import ss.virovitica.sportsballtourney.model.Team
 import ss.virovitica.sportsballtourney.utility.getScreenHeight
+import kotlin.math.truncate
+
 
 class MatchBottomSheet(private val matchID: String, private val tieAllowed: Boolean, private val authorizedManager: Boolean):
     BottomSheetDialogFragment(), IMatchSheetView, AddGoalDialog.Listener, FinalizeResultsDialog.Listener {
@@ -118,11 +121,15 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
         for (goal in match.getGoalsTeamB()) {
             pointsTeamB.addView(makeGoalView(goal, players))
         }
-        //TODO
-        //if(users.size > 3) dialogView.usersRecycler.layoutParams.height = resources.getDimensionPixelSize(R.dimen.select_users_recycler_max_height)
-        //match_bottom_sheet_max_height
-        val maxHeight = (getScreenHeight() * 2) / 3
-        //if()
+        pointDetailsScroll.post {
+            val maxHeight = (getScreenHeight() * 2) / 3
+            val currentHeight = pointDetailsScroll.height
+            if(currentHeight > maxHeight) {
+                val params = pointDetailsScroll.layoutParams
+                params.height = maxHeight
+                pointDetailsScroll.layoutParams = params
+            }
+        }
     }
 
     //***AddGoalDialog.Listener***//
