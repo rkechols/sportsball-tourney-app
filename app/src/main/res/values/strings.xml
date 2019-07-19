@@ -101,4 +101,5 @@
     <string name="semi_finals">Semi-finals</string>
     <string name="final_word">Final</string>
     <string name="points_difference">Points Difference</string>
+    <string name="no_value">-</string>
 </resources>

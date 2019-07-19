@@ -51,7 +51,7 @@ class TeamsFragment: Fragment(), ITeamsView {
         teamsExpandableList.setAdapter(adapter)
         teamsExpandableList.setOnChildClickListener { _, _, groupPosition, childPosition, _ ->
             val teamID = adapter.getChild(groupPosition, childPosition).id
-            ctx.startActivity<TeamActivity>(KEY_TEAM_ID to teamID)
+            ctx.startActivity<TeamActivity>(TeamActivity.KEY_TOURNAMENT_ID to tournamentID, KEY_TEAM_ID to teamID)
             true
         }
         //grab tournament from database

@@ -18,6 +18,7 @@ import ss.virovitica.sportsballtourney.utility.`interface`.ToolbarManager
 
 class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
     companion object {
+        const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.activity.team.view.TeamActivity.KEY_TOURNAMENT_ID"
         const val KEY_TEAM_ID = "ss.virovitica.sportsballtourney.activity.team.view.TeamActivity.KEY_TEAM_ID"
     }
 
@@ -36,8 +37,10 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_team)
         //get info from the intent
+        val tournamentID = intent.getStringExtra(KEY_TOURNAMENT_ID) ?: ""
         val teamID = intent.getStringExtra(KEY_TEAM_ID) ?: ""
         //get stuff from the database
+        presenter.setTournamentID(tournamentID)
         presenter.fetchTeam(teamID)
         //set up the toolbar
         enableHomeAsUp { onBackPressed() }
@@ -57,4 +60,15 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
     override fun setTitle(title: String) { toolbarTitle = title }
 
     override fun setPlayers(players: List<Player>) { adapter.setPlayers(players) }
+
+    override fun setTeamStats(forPoints: Int, againstPoints: Int) {
+        pointsForText.text = forPoints.toString()
+        pointsAgainstText.text = againstPoints.toString()
+        val difference = forPoints - againstPoints
+        pointsDifferenceText.text =
+            if(difference > 0) "+$difference"
+            else difference.toString()
+    }
+
+    override fun setMetaPoints(metaPoints: Int) { groupPointsText.text = metaPoints.toString() }
 }
