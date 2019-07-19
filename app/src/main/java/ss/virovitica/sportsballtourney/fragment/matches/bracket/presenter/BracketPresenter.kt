@@ -52,6 +52,11 @@ class BracketPresenter(private val view: IBracketView, private val database: ILi
         for(match in recentLevel) {
             if(!match.finished) return
         }
+        //if it's the last level (size 1) we can't make another level
+        if(recentLevel.size == 1) {
+            tournament.finishTournament()
+            database.updateTournament(tournament)
+        }
         //create the next level if we've made it this far
         val nextLevel = generateNextBracketLevel(recentLevel)
         tournament.addMatches(nextLevel)

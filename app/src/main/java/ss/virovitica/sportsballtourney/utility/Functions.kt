@@ -32,6 +32,7 @@ fun generateFirstLevelOfBracket(tournament: Tournament, matches: Map<String, Mat
 }
 
 fun generateNextBracketLevel(matches: List<Match>): List<Match> {
+    if(matches.size % 2 == 1) return ArrayList() //error protection
     //find the winners of the old matches
     val winningTeams: MutableList<String> = ArrayList(matches.size)
     for(match in matches) {

@@ -37,6 +37,10 @@ data class Tournament(val name: String) {
         return true
     }
 
+    fun finishTournament() {
+        finished = true
+    }
+
     fun startBracket() {
         bracketStarted = true
     }
