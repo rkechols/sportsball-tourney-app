@@ -19,7 +19,6 @@ class TeamsPresenter(private val view: ITeamsView, private val database: ILiveDa
     private lateinit var tournament: Tournament
     private var teams: List<Team> = ArrayList()
     private val matches: MutableMap<String, Match> = HashMap()
-    private var groupStandings: Map<Int, List<String>> = HashMap()
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
 
     //functions
@@ -62,7 +61,7 @@ class TeamsPresenter(private val view: ITeamsView, private val database: ILiveDa
         this.matches.clear()
         for(match in matches) this.matches[match.id] = match
         //figure out standings
-        groupStandings = generateGroupStandings(tournament, this.matches)
+        val (groupStandings, _) = generateGroupStandings(tournament, this.matches)
         view.setStandings(groupStandings)
         //figure out meta-points and difference points
         val allMetaPointsMap = HashMap<String, Int>()
