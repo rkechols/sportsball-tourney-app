@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import kotlinx.android.synthetic.main.activity_simple_recycler.*
+import kotlinx.android.synthetic.main.activity_team.*
 import org.jetbrains.anko.find
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
@@ -34,7 +34,7 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_simple_recycler)
+        setContentView(R.layout.activity_team)
         //get info from the intent
         val teamID = intent.getStringExtra(KEY_TEAM_ID) ?: ""
         //get stuff from the database

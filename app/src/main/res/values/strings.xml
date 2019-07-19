@@ -90,6 +90,9 @@
     <string name="player">Player:</string>
     <string name="generic_minutes_number">%1$d minutes</string>
 
+    <string name="group_points">Group points</string>
+    <string name="points_for">Points For</string>
+    <string name="points_against">Points Against</string>
     <string name="number_of_goals">Number of goals:</string>
     <string name="number_of_points">Number of points:</string>
     <string name="average_points_per_goal">Average points per goal:</string>
@@ -97,4 +100,5 @@
     <string name="quarter_finals">Quarter-finals</string>
     <string name="semi_finals">Semi-finals</string>
     <string name="final_word">Final</string>
+    <string name="points_difference">Points Difference</string>
 </resources>
