@@ -82,11 +82,11 @@ fun countMetaPoints(group: Group, matches: Map<String, Match>): HashMap<String, 
     return metaPointsMap
 }
 
-fun countLiteralPoints(group: Group, matches: Map<String, Match>): HashMap<String, Int> {
-    //initialize a place to store literal-point totals for each team
-    val totalPointsMap = HashMap<String, Int>()
+fun countDifferencePoints(group: Group, matches: Map<String, Match>): HashMap<String, Int> {
+    //initialize a place to store difference point totals for each team
+    val differencePointsMap = HashMap<String, Int>()
     for(teamID in group.getTeamIDs()) {
-        totalPointsMap[teamID] = 0
+        differencePointsMap[teamID] = 0
     }
     //count points
     for(matchID in group.getMatchIDs()) {
@@ -95,13 +95,13 @@ fun countLiteralPoints(group: Group, matches: Map<String, Match>): HashMap<Strin
             val scoreA = match.scoreTeamA
             val scoreB = match.scoreTeamB
             //count literal points
-            val oldTotalA = totalPointsMap[match.teamIdA]
-            if(oldTotalA != null) totalPointsMap[match.teamIdA] = oldTotalA + scoreA
-            val oldTotalB = totalPointsMap[match.teamIdB]
-            if(oldTotalB != null) totalPointsMap[match.teamIdB] = oldTotalB + scoreB
+            val oldTotalA = differencePointsMap[match.teamIdA]
+            if(oldTotalA != null) differencePointsMap[match.teamIdA] = oldTotalA + scoreA - scoreB
+            val oldTotalB = differencePointsMap[match.teamIdB]
+            if(oldTotalB != null) differencePointsMap[match.teamIdB] = oldTotalB + scoreB - scoreA
         }
     }
-    return totalPointsMap
+    return differencePointsMap
 }
 
 fun generateGroupStandings(tournament: Tournament, matches: Map<String, Match>): Map<Int, List<String>> {
@@ -109,7 +109,7 @@ fun generateGroupStandings(tournament: Tournament, matches: Map<String, Match>):
     for(group in tournament.getGroups()) {
         //count points
         val metaPointsMap = countMetaPoints(group, matches)
-        val totalPointsMap = countLiteralPoints(group, matches)
+        val differencePointsMap = countDifferencePoints(group, matches)
         //sort the group's teams according to standing
         val standingsList = ArrayList<String>(metaPointsMap.size)
         while(metaPointsMap.isNotEmpty()) {
@@ -128,21 +128,21 @@ fun generateGroupStandings(tournament: Tournament, matches: Map<String, Match>):
             //check for ties in meta-points
             if(subList.size <= 1) standingsList.addAll(subList) //no tie
             else { //yes tie
-                //extract the total point sums for the teams that are tied by meta-points
-                val totalPointsMiniMap: MutableMap<String, Int> = HashMap()
-                for(id in subList) totalPointsMiniMap[id] = totalPointsMap[id] ?: 0
-                //sort out the teams based on total point sums
-                while(totalPointsMiniMap.isNotEmpty()) {
-                    val highestScore = totalPointsMiniMap.values.max()
+                //extract the total point differences for the teams that are tied by meta-points
+                val differencePointsMiniMap: MutableMap<String, Int> = HashMap()
+                for(id in subList) differencePointsMiniMap[id] = differencePointsMap[id] ?: 0
+                //sort out the teams based on total point differences
+                while(differencePointsMiniMap.isNotEmpty()) {
+                    val highestScore = differencePointsMiniMap.values.max()
                     //copy the map for iteration purposes
                     val totalPointsMiniMapCopy = HashMap<String, Int>()
-                    totalPointsMiniMapCopy.putAll(totalPointsMiniMap)
+                    totalPointsMiniMapCopy.putAll(differencePointsMiniMap)
                     for(pair in totalPointsMiniMapCopy) {
                         //if teams are still tied, their order in the map is taken as an arbitrary tie-breaker
                         if(pair.value == highestScore) {
                             //move the teamID from the map of scores to the standings list
                             standingsList.add(pair.key)
-                            totalPointsMiniMap.remove(pair.key)
+                            differencePointsMiniMap.remove(pair.key)
                         }
                     }
                 }

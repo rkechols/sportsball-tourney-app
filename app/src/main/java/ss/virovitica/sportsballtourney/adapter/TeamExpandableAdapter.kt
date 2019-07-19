@@ -17,6 +17,7 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
     private var teams: Map<String, Team> = HashMap()
     private var groupStandings: Map<Int, List<String>> = HashMap()
     private var metaPoints: Map<String, Int> = HashMap()
+    private var differencePoints: Map<String, Int> = HashMap()
 
     //functions
 
@@ -38,6 +39,10 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
     }
     fun setMetaPoints(metaPointsIn: Map<String, Int>) {
         metaPoints = metaPointsIn
+        notifyDataSetChanged()
+    }
+    fun setDifferencePoints(differencePointsIn: Map<String, Int>) {
+        differencePoints = differencePointsIn
         notifyDataSetChanged()
     }
 
@@ -70,10 +75,16 @@ class TeamExpandableAdapter: BaseExpandableListAdapter() {
         val inflater = LayoutInflater.from(parent.context)
         val childView = inflater.inflate(R.layout.view_team_standing, parent, false)
         val team = getChild(groupPosition, childPosition)
+        //team info
         childView.teamRankingText.text = parent.context.getString(R.string.generic_number, childPosition + 1)
         childView.teamNameText.text = team.name
+        //meta-points
         val metaPointVal = metaPoints[team.id]
         if(metaPointVal != null) childView.metaPointsText.text = metaPointVal.toString()
+        //difference in points for this team and points against this team
+        val differencePointVal = differencePoints[team.id]
+        if(differencePointVal != null) childView.pointsDifferenceText.text =
+            parent.context.getString(R.string.number_in_parentheses, differencePointVal)
         return childView
     }
     override fun getChildId(groupPosition: Int, childPosition: Int): Long = (groupPosition*childPosition).toLong()

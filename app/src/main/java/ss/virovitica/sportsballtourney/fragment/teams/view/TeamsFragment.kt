@@ -75,4 +75,7 @@ class TeamsFragment: Fragment(), ITeamsView {
         }
     }
     override fun setMetaPoints(metaPoints: HashMap<String, Int>) { adapter.setMetaPoints(metaPoints) }
+    override fun setDifferencePoints(differencePoints: HashMap<String, Int>) {
+        adapter.setDifferencePoints(differencePoints)
+    }
 }

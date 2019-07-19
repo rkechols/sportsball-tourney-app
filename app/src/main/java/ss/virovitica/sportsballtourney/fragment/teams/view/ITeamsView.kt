@@ -10,4 +10,5 @@ interface ITeamsView: IView {
     fun setTeams(teams: List<Team>)
     fun setStandings(groupStandings: Map<Int, List<String>>)
     fun setMetaPoints(metaPoints: HashMap<String, Int>)
+    fun setDifferencePoints(differencePoints: HashMap<String, Int>)
 }
