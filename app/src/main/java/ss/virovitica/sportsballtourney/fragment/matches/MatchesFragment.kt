@@ -17,6 +17,7 @@ import ss.virovitica.sportsballtourney.utility.switchToFragment
 
 class MatchesFragment: Fragment() {
     companion object {
+        const val KEY_GROUPS_FINISHED = "ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment.KEY_GROUPS_FINISHED"
         const val KEY_TOURNAMENT_ID = "ss.virovitica.sportsballtourney.fragment.matches.MatchesFragment.KEY_TOURNAMENT_ID"
     }
 
@@ -24,6 +25,7 @@ class MatchesFragment: Fragment() {
     private var groupsShown = false
     private val groupsFragment = GroupsFragment()
     private val bracketFragment = BracketFragment()
+    private var groupsFinished = false
 
     //functions
 
@@ -60,8 +62,10 @@ class MatchesFragment: Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //get info from the arguments, forward it to child fragments
+        //get info from the arguments
+        groupsFinished = arguments?.getBoolean(KEY_GROUPS_FINISHED) ?: false
         val tournamentID = arguments?.getString(KEY_TOURNAMENT_ID)
+        //forward tournament ID to child fragments
         if(tournamentID != null) {
             //Groups tab
             val groupsArgs = Bundle()
@@ -83,6 +87,11 @@ class MatchesFragment: Fragment() {
         //set up the custom bottom navigation
         groupsNavigation.setOnClickListener { selectGroupsTab() }
         bracketNavigation.setOnClickListener { selectBracketTab() }
-        selectGroupsTab() //select the first tab
+        //select the first tab
+        if(groupsFinished) {
+            groupsShown = true
+            selectBracketTab()
+        }
+        else selectGroupsTab()
     }
 }

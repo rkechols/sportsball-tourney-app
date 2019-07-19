@@ -44,6 +44,17 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
         if(matchesIn.size >= BREAK_INDEX_3) finalMatch = matchesIn.subList(BREAK_INDEX_2, BREAK_INDEX_3)
         notifyDataSetChanged()
     }
+    fun isLevelFinished(groupPosition: Int): Boolean {
+        //figure out if this level is finished
+        val thisLevel = getGroup(groupPosition)
+        if(thisLevel.isEmpty()) return false
+        for(match in thisLevel) {
+            if(!match.finished) {
+                return false
+            }
+        }
+        return true
+    }
 
     override fun getGroup(groupPosition: Int): List<Match> =
         when(groupPosition) {
@@ -57,6 +68,15 @@ class BracketMatchesExpandableAdapter: BaseExpandableListAdapter() {
     override fun getGroupView(groupPosition: Int, isExpanded: Boolean, convertView: View?, parent: ViewGroup): View {
         val inflater = LayoutInflater.from(parent.context)
         val groupView = inflater.inflate(R.layout.view_bracket_level, parent, false)
+        //figure out if this level is finished
+        val levelFinished = isLevelFinished(groupPosition)
+        //set background color to indicate if the level is finished or not
+        val colorID =
+            if(levelFinished) R.color.colorLightGreen
+            else R.color.colorLightRed
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) groupView.setBackgroundColor(parent.resources.getColor(colorID, null))
+        else groupView.setBackgroundColor(parent.resources.getColor(R.color.colorLightGreen))
+        //set remaining views
         val textID = when(groupPosition) {
             QUARTER_FINAL_INDEX -> R.string.quarter_finals
             SEMI_FINAL_INDEX -> R.string.semi_finals

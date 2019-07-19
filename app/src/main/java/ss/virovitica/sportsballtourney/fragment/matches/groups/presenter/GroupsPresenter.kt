@@ -28,6 +28,7 @@ class GroupsPresenter(private val view: IGroupsView, private val database: ILive
     private fun checkGroupCompletion() {
         var update = false
         var allFinished = true
+        if(tournament.getGroups().isEmpty()) allFinished = false
         for(group in tournament.getGroups()) {
             //figure out if its finished
             var finished = true

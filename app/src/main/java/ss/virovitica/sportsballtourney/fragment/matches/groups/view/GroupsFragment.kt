@@ -73,7 +73,9 @@ class GroupsFragment: Fragment(), IGroupsView {
         adapter.setMatches(matches)
         if(firstOpen) {
             firstOpen = false
-            for (i in 0 until adapter.groupCount) groupMatchesExpandableList.expandGroup(i)
+            for (i in 0 until adapter.groupCount) {
+                if(!adapter.getGroup(i).finished) groupMatchesExpandableList.expandGroup(i)
+            }
         }
     }
 }

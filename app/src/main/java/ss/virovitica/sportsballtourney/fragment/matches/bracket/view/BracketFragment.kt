@@ -27,6 +27,7 @@ class BracketFragment: Fragment(), IBracketView {
     private val presenter: IBracketPresenter by inject{ parametersOf(this) }
     private val adapter = BracketMatchesExpandableAdapter()
     private var tournamentID = ""
+    private var firstOpen = true
 
     //functions
 
@@ -65,5 +66,16 @@ class BracketFragment: Fragment(), IBracketView {
 
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
 
-    override fun setMatches(matches: List<Match>) { adapter.setMatches(matches) }
+    override fun setMatches(matches: List<Match>) {
+        adapter.setMatches(matches)
+        if(firstOpen) {
+            firstOpen = false
+            for (i in 0 until adapter.groupCount) {
+                val level = adapter.getGroup(i)
+                if(level.isEmpty()) continue //if a level is empty, leave it collapsed
+                //if it's the final or an unfinished level, expand it
+                if(i == adapter.groupCount-1 || !adapter.isLevelFinished(i)) bracketMatchesExpandableList.expandGroup(i)
+            }
+        }
+    }
 }

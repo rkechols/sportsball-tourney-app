@@ -17,7 +17,6 @@ import kotlinx.android.synthetic.main.app_bar_main.*
 import kotlinx.android.synthetic.main.nav_header_main.view.*
 import org.jetbrains.anko.clearTop
 import org.jetbrains.anko.intentFor
-import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
 import ss.virovitica.sportsballtourney.R
@@ -130,6 +129,8 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
                 val newFragment = MatchesFragment()
                 if(tournamentID != "") {
                     val args = Bundle()
+                    val groupsFinished = presenter.getTournament()?.bracketStarted ?: false
+                    args.putBoolean(MatchesFragment.KEY_GROUPS_FINISHED, groupsFinished)
                     args.putString(MatchesFragment.KEY_TOURNAMENT_ID, tournamentID)
                     newFragment.arguments = args
                 }
