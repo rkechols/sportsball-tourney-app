@@ -55,7 +55,7 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
                 else scoringPlayer.name
         }
         else goalView.goalPlayerText.text = goal.scoringPlayerName
-        goalView.goalTimeText.text = ctx.getString(R.string.generic_minutes_number, goal.time)
+        goalView.goalTimeText.text = ctx.resources.getQuantityString(R.plurals.generic_minutes_number, goal.time, goal.time)
         return goalView
     }
 
