@@ -2,6 +2,7 @@ package ss.virovitica.sportsballtourney.activity.tournaments.view
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.FragmentManager
@@ -64,7 +65,14 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
 
     //***ITournamentsView***//
 
-    override fun setTournaments(tournaments: List<Tournament>) { adapter.setTournaments(tournaments) }
+    override fun setTournaments(tournaments: List<Tournament>) {
+        //hide the loading bar and show the list
+        progressView.visibility = View.GONE
+        if(tournaments.isEmpty()) emptyView.visibility = View.VISIBLE
+        else tournamentRecycler.visibility = View.VISIBLE
+        //put the data in
+        adapter.setTournaments(tournaments)
+    }
 
     //***NewTournamentDialog.Listener***//
 

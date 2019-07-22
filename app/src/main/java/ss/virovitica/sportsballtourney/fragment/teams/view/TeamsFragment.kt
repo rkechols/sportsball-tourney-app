@@ -6,7 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import kotlinx.android.synthetic.main.activity_tournaments.*
 import kotlinx.android.synthetic.main.fragment_teams.*
+import kotlinx.android.synthetic.main.fragment_teams.emptyView
+import kotlinx.android.synthetic.main.fragment_teams.progressView
 import org.jetbrains.anko.startActivity
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
@@ -68,6 +71,11 @@ class TeamsFragment: Fragment(), ITeamsView {
     override fun setGroups(groups: List<Group>) { adapter.setGroups(groups) }
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
     override fun setStandings(groupStandings: Map<Int, List<String>>) {
+        //hide the loading bar and show the list
+        progressView.visibility = View.GONE
+        if(groupStandings.isEmpty()) emptyView.visibility = View.VISIBLE
+        else teamsExpandableList.visibility = View.VISIBLE
+        //put the data in
         adapter.setStandings(groupStandings)
         if(firstOpen) {
             firstOpen = false

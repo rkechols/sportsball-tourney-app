@@ -2,11 +2,14 @@ package ss.virovitica.sportsballtourney.activity.team.view
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.android.synthetic.main.activity_team.*
+import kotlinx.android.synthetic.main.activity_team.emptyView
+import kotlinx.android.synthetic.main.activity_team.progressView
 import org.jetbrains.anko.find
 import org.koin.android.ext.android.inject
 import org.koin.core.parameter.parametersOf
@@ -59,7 +62,14 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
 
     override fun setTitle(title: String) { toolbarTitle = title }
 
-    override fun setPlayers(players: List<Player>) { adapter.setPlayers(players) }
+    override fun setPlayers(players: List<Player>) {
+        //hide the loading bar and show the list
+        progressView.visibility = View.GONE
+        if(players.isEmpty()) emptyView.visibility = View.VISIBLE
+        else simpleRecycler.visibility = View.VISIBLE
+        //put the data in
+        adapter.setPlayers(players)
+    }
 
     override fun setTeamStats(forPoints: Int, againstPoints: Int) {
         pointsForText.text = forPoints.toString()

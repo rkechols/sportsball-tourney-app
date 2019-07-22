@@ -122,6 +122,9 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     override fun fillViews(tournament: Tournament) {
+        //hide the loading bar and show the list of managing users
+        progressViewManagers.visibility = GONE
+        managingUsersLayout.visibility = VISIBLE
         //fill info about managers
         managingUsersLayout.removeAllViews()
         if(tournament.managers.size == 0) {
@@ -155,6 +158,10 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     override fun addTeams(teams: List<Team>) {
+        //hide the loading bar and show the list of teams
+        progressViewTeams.visibility = GONE
+        teamsLayout.visibility = VISIBLE
+        //put the data in
         teamsLayout.removeAllViews()
         for(team in teams) {
             val newView = layoutInflater.inflate(R.layout.view_team, null, false)

@@ -10,6 +10,8 @@ import android.view.ViewGroup
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.android.synthetic.main.view_goal.view.*
 import kotlinx.android.synthetic.main.view_match_detail.*
+import kotlinx.android.synthetic.main.view_match_detail.emptyView
+import kotlinx.android.synthetic.main.view_match_detail.progressView
 import kotlinx.android.synthetic.main.view_match_preview.nameTeamA
 import kotlinx.android.synthetic.main.view_match_preview.nameTeamB
 import kotlinx.android.synthetic.main.view_match_preview.scoreTeamA
@@ -93,9 +95,15 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
         scoreTeamB.text = match.scoreTeamB.toString()
         //enable or disable the "finalize results" button depending on scores
         finalizeResultsButton.isEnabled = (tieAllowed || match.scoreTeamA != match.scoreTeamB)
-        //if there are no goals, hide the view that would hold them
-        if(match.getGoalsTeamA().isEmpty() && match.getGoalsTeamB().isEmpty()) pointsDetails.visibility = GONE
-        else pointsDetails.visibility = VISIBLE
+        //if there are no goals, hide the view that would hold them and show the no goals message
+        if(match.getGoalsTeamA().isEmpty() && match.getGoalsTeamB().isEmpty()) {
+            pointsDetails.visibility = GONE
+            emptyView.visibility = VISIBLE
+        }
+        else {
+            pointsDetails.visibility = VISIBLE
+            emptyView.visibility = GONE
+        }
         //if the match is finished, hide the buttons to add or finish results
         if(!authorizedManager || match.finished) resultButtonBar.visibility = GONE
         else resultButtonBar.visibility = VISIBLE
@@ -109,6 +117,10 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
 
     override fun setPlayers(players: Map<String, Player>) {
         if(pointsTeamA == null || pointsTeamB == null) return
+        //hide the loading bar and show the list
+        progressView.visibility = GONE
+        if(players.isEmpty()) emptyView.visibility = VISIBLE
+        else pointDetailsScroll.visibility = VISIBLE
         //fill in individual points (since we now have data on which players scored them)
         pointsTeamA.removeAllViews()
         pointsTeamB.removeAllViews()

@@ -2,11 +2,15 @@ package ss.virovitica.sportsballtourney.activity.editplayers.view
 
 import android.content.Context
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.android.synthetic.main.activity_simple_recycler.*
+import kotlinx.android.synthetic.main.activity_simple_recycler.emptyView
+import kotlinx.android.synthetic.main.activity_simple_recycler.progressView
+import kotlinx.android.synthetic.main.activity_tournaments.*
 import org.jetbrains.anko.find
 import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
@@ -66,6 +70,14 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
     }
 
     override fun setPlayers(players: List<Player>) {
+        //hide the loading bar and show the list
+        progressView.visibility = View.GONE
+        if(players.isEmpty()) {
+            emptyView.visibility = View.VISIBLE
+            emptyViewText.text = getString(R.string.no_players)
+        }
+        else simpleRecycler.visibility = View.VISIBLE
+        //put the data in
         adapter.setPlayers(players)
     }
 

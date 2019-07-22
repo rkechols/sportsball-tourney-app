@@ -54,7 +54,7 @@
     <string name="relinquish_privileges_confirmation">Are you sure you want to remove yourself from the list of managing users and relinquish privileges to manage this tournament?</string>
     <string name="remove_me">Remove Me</string>
     <string name="request_to_be_a_manager">Request to be a manager</string>
-    <string name="no_teams">No teams</string>
+    <string name="no_teams">No Teams</string>
     <string name="edit_teams">Edit Teams</string>
     <string name="insufficient_teams">Not enough teams to start tournament</string>
 
@@ -103,4 +103,11 @@
     <string name="final_word">Final</string>
     <string name="points_difference">Points Difference</string>
     <string name="no_value">-</string>
+
+    <string name="no_tournaments">No Tournaments</string>
+    <string name="tournament_not_yet_started">Tournament Not Yet Started</string>
+    <string name="bracket_not_yet_started">Bracket Not Yet Started</string>
+    <string name="no_players">No Players</string>
+    <string name="no_users">No Users</string>
+    <string name="no_points_scored">No Points Scored</string>
 </resources>

@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.ValueEventListener
-import kotlinx.android.synthetic.main.dialog_select_users.view.usersRecycler
+import kotlinx.android.synthetic.main.dialog_select_users.view.*
 import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
 import ss.virovitica.sportsballtourney.R
@@ -100,6 +100,11 @@ class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: 
     override fun usersAllUpdate(users: List<User>, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         this.users = users.sortedWith(compareBy { it.name })
+        //hide the loading bar and show the list
+        dialogView.progressView.visibility = View.GONE
+        if(users.isEmpty()) dialogView.emptyView.visibility = View.VISIBLE
+        else dialogView.usersRecycler.visibility = View.VISIBLE
+        //put the data in
         adapter.setUsers(this.users)
     }
 
