@@ -3,6 +3,8 @@ package ss.virovitica.sportsballtourney.activity.team.view
 import android.content.Context
 import android.os.Bundle
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.DividerItemDecoration
@@ -64,9 +66,12 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
 
     override fun setPlayers(players: List<Player>) {
         //hide the loading bar and show the list
-        progressView.visibility = View.GONE
-        if(players.isEmpty()) emptyView.visibility = View.VISIBLE
-        else simpleRecycler.visibility = View.VISIBLE
+        progressView.visibility = GONE
+        if(players.isEmpty()) {
+            simpleRecycler.visibility = GONE
+            emptyView.visibility = VISIBLE
+        }
+        else simpleRecycler.visibility = VISIBLE
         //put the data in
         adapter.setPlayers(players)
     }

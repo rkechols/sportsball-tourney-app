@@ -144,6 +144,11 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
         //fill info about teams
         teamsLayout.removeAllViews()
         if(tournament.teamIDs.size == 0) {
+            //hide the loading bar and show the (empty) list of teams
+            progressViewTeams.visibility = GONE
+            teamsLayout.visibility = VISIBLE
+            //show the message about there being no teams
+            teamsLayout.removeAllViews()
             val newView = layoutInflater.inflate(R.layout.view_team, teamsLayout, true)
             newView.teamNameText.text = getString(R.string.no_teams)
         }
@@ -158,11 +163,16 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
     }
 
     override fun addTeams(teams: List<Team>) {
+        teamsLayout.removeAllViews()
         //hide the loading bar and show the list of teams
         progressViewTeams.visibility = GONE
         teamsLayout.visibility = VISIBLE
+        if(teams.isEmpty()) {
+            //show the message about there being no teams
+            val newView = layoutInflater.inflate(R.layout.view_team, teamsLayout, true)
+            newView.teamNameText.text = getString(R.string.no_teams)
+        }
         //put the data in
-        teamsLayout.removeAllViews()
         for(team in teams) {
             val newView = layoutInflater.inflate(R.layout.view_team, null, false)
             newView.teamNameText.text = team.name

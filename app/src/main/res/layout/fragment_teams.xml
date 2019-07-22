@@ -46,7 +46,7 @@
                 android:padding="@dimen/gap_normal"
                 android:gravity="center_horizontal"
                 android:textSize="@dimen/text_large"
-                android:text="@string/no_teams"/>
+                android:text="@string/no_standings_yet"/>
     </LinearLayout>
 
 </RelativeLayout>

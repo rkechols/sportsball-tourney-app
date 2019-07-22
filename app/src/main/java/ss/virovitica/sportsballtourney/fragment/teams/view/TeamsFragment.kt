@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import kotlinx.android.synthetic.main.activity_tournaments.*
@@ -72,9 +74,12 @@ class TeamsFragment: Fragment(), ITeamsView {
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
     override fun setStandings(groupStandings: Map<Int, List<String>>) {
         //hide the loading bar and show the list
-        progressView.visibility = View.GONE
-        if(groupStandings.isEmpty()) emptyView.visibility = View.VISIBLE
-        else teamsExpandableList.visibility = View.VISIBLE
+        progressView.visibility = GONE
+        if(groupStandings.isEmpty()) {
+            teamsExpandableList.visibility = GONE
+            emptyView.visibility = VISIBLE
+        }
+        else teamsExpandableList.visibility = VISIBLE
         //put the data in
         adapter.setStandings(groupStandings)
         if(firstOpen) {

@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import kotlinx.android.synthetic.main.activity_tournaments.*
@@ -71,9 +73,12 @@ class BracketFragment: Fragment(), IBracketView {
 
     override fun setMatches(matches: List<Match>) {
         //hide the loading bar and show the list
-        progressView.visibility = View.GONE
-        if(matches.isEmpty()) emptyView.visibility = View.VISIBLE
-        else bracketMatchesExpandableList.visibility = View.VISIBLE
+        progressView.visibility = GONE
+        if(matches.isEmpty()) {
+            bracketMatchesExpandableList.visibility = GONE
+            emptyView.visibility = VISIBLE
+        }
+        else bracketMatchesExpandableList.visibility = VISIBLE
         //put the data in
         adapter.setMatches(matches)
         if(firstOpen) {

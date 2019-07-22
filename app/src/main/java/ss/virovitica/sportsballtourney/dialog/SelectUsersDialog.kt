@@ -6,6 +6,8 @@ import android.content.DialogInterface
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import androidx.fragment.app.DialogFragment
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -36,6 +38,7 @@ class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: 
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
     private val adapter = ManagingUsersRecyclerAdapter(initialManagingUsers)
     private lateinit var users: List<User>
+    private var loaded = false
 
     //functions
 
@@ -64,26 +67,31 @@ class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: 
             builder.setView(dialogView)
                 .setTitle(R.string.select_managing_users)
                 .setPositiveButton(R.string.save) { _, _ ->
-                    //find out which users are currently checked
-                    val selectedUsers = adapter.getSelectedUsers()
-                    //check if the current user is still in the list of managing users
-                    val currentUser = auth.currentUser
-                    if(currentUser == null) {
-                        context?.toast(R.string.unauthorized_action)
-                        Log.e("SelectUsersDialog", "Anonymous user pressed the save button to change managing users")
-                    }
+                    if(!loaded) dialog.cancel()
                     else {
-                        var containsCurrentUser = false
-                        for (user in selectedUsers) {
-                            if(user.id == currentUser.uid) {
-                                containsCurrentUser = true
-                                break
+                        //find out which users are currently checked
+                        val selectedUsers = adapter.getSelectedUsers()
+                        //check if the current user is still in the list of managing users
+                        val currentUser = auth.currentUser
+                        if (currentUser == null) {
+                            context?.toast(R.string.unauthorized_action)
+                            Log.e(
+                                "SelectUsersDialog",
+                                "Anonymous user pressed the save button to change managing users"
+                            )
+                        } else {
+                            var containsCurrentUser = false
+                            for (user in selectedUsers) {
+                                if (user.id == currentUser.uid) {
+                                    containsCurrentUser = true
+                                    break
+                                }
                             }
+                            //send the result to be handled
+                            listener.onSaveManagers(selectedUsers, !containsCurrentUser)
                         }
-                        //send the result to be handled
-                        listener.onSaveManagers(selectedUsers, !containsCurrentUser)
+                        dialog.dismiss()
                     }
-                    dialog.dismiss()
                 }
                 .setNeutralButton(R.string.cancel) { dialog, _ -> dialog.cancel() }
                 .create()
@@ -98,12 +106,16 @@ class SelectUsersDialog(initialManagingUsers: List<User>, private val listener: 
     //***ILiveDatabase.Listener***//
 
     override fun usersAllUpdate(users: List<User>, listener: ValueEventListener) {
+        loaded = true
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
         this.users = users.sortedWith(compareBy { it.name })
         //hide the loading bar and show the list
-        dialogView.progressView.visibility = View.GONE
-        if(users.isEmpty()) dialogView.emptyView.visibility = View.VISIBLE
-        else dialogView.usersRecycler.visibility = View.VISIBLE
+        dialogView.progressView.visibility = GONE
+        if(users.isEmpty()) {
+            dialogView.usersRecycler.visibility = GONE
+                dialogView.emptyView.visibility = VISIBLE
+        }
+        else dialogView.usersRecycler.visibility = VISIBLE
         //put the data in
         adapter.setUsers(this.users)
     }

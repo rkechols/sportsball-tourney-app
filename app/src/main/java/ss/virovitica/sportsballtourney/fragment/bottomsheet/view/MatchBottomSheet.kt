@@ -119,7 +119,10 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
         if(pointsTeamA == null || pointsTeamB == null) return
         //hide the loading bar and show the list
         progressView.visibility = GONE
-        if(players.isEmpty()) emptyView.visibility = VISIBLE
+        if(players.isEmpty()) {
+            pointDetailsScroll.visibility = GONE
+            emptyView.visibility = VISIBLE
+        }
         else pointDetailsScroll.visibility = VISIBLE
         //fill in individual points (since we now have data on which players scored them)
         pointsTeamA.removeAllViews()
