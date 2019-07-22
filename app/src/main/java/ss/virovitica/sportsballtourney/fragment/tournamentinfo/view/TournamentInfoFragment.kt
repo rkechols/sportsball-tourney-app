@@ -123,50 +123,50 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
 
     override fun fillViews(tournament: Tournament) {
         //hide the loading bar and show the list of managing users
-        progressViewManagers.visibility = GONE
-        managingUsersLayout.visibility = VISIBLE
+        progressViewManagers?.visibility = GONE
+        managingUsersLayout?.visibility = VISIBLE
         //fill info about managers
-        managingUsersLayout.removeAllViews()
+        managingUsersLayout?.removeAllViews()
         if(tournament.managers.size == 0) {
             val newView = layoutInflater.inflate(R.layout.view_manager, managingUsersLayout, true)
             newView.usernameText.text = getString(R.string.no_managers)
             //show the delete button so the manager-less tournament can be removed
-            deleteTournamentButton.visibility = VISIBLE
+            deleteTournamentButton?.visibility = VISIBLE
         }
         else {
             for(manager in tournament.managers) {
                 val newView = layoutInflater.inflate(R.layout.view_manager, null, false)
                 newView.usernameText.text = manager.name
                 newView.userDetailText.text = manager.detail
-                managingUsersLayout.addView(newView)
+                managingUsersLayout?.addView(newView)
             }
         }
         //fill info about teams
-        teamsLayout.removeAllViews()
+        teamsLayout?.removeAllViews()
         if(tournament.teamIDs.size == 0) {
             //hide the loading bar and show the (empty) list of teams
-            progressViewTeams.visibility = GONE
-            teamsLayout.visibility = VISIBLE
+            progressViewTeams?.visibility = GONE
+            teamsLayout?.visibility = VISIBLE
             //show the message about there being no teams
-            teamsLayout.removeAllViews()
+            teamsLayout?.removeAllViews()
             val newView = layoutInflater.inflate(R.layout.view_team, teamsLayout, true)
             newView.teamNameText.text = getString(R.string.no_teams)
         }
         else { presenter.fetchTeams(tournament.teamIDs) }
         if(isOwner) {
-            if (tournament.teamIDs.size == Tournament.TOURNAMENT_SIZE) startTournamentButton.visibility = VISIBLE
-            else startTournamentButton.visibility = GONE
+            if (tournament.teamIDs.size == Tournament.TOURNAMENT_SIZE) startTournamentButton?.visibility = VISIBLE
+            else startTournamentButton?.visibility = GONE
         }
         if(tournament.started) {
-            startTournamentButton.visibility = GONE
+            startTournamentButton?.visibility = GONE
         }
     }
 
     override fun addTeams(teams: List<Team>) {
-        teamsLayout.removeAllViews()
+        teamsLayout?.removeAllViews()
         //hide the loading bar and show the list of teams
-        progressViewTeams.visibility = GONE
-        teamsLayout.visibility = VISIBLE
+        progressViewTeams?.visibility = GONE
+        teamsLayout?.visibility = VISIBLE
         if(teams.isEmpty()) {
             //show the message about there being no teams
             val newView = layoutInflater.inflate(R.layout.view_team, teamsLayout, true)
@@ -180,9 +180,9 @@ class TournamentInfoFragment: Fragment(), ITournamentInfoView, DeleteTournamentD
             newView.setOnClickListener {
                 activity!!.startActivity<EditPlayersActivity>(KEY_TEAM_ID to team.id, KEY_IS_OWNER to isOwner)
             }
-            teamsLayout.addView(newView)
+            teamsLayout?.addView(newView)
         }
-        teamsLayout.requestLayout()
+        teamsLayout?.requestLayout()
     }
 
     //***DeleteTournamentDialog.Listener***//

@@ -74,17 +74,17 @@ class TeamsFragment: Fragment(), ITeamsView {
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
     override fun setStandings(groupStandings: Map<Int, List<String>>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(groupStandings.isEmpty()) {
-            teamsExpandableList.visibility = GONE
-            emptyView.visibility = VISIBLE
+            teamsExpandableList?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
-        else teamsExpandableList.visibility = VISIBLE
+        else teamsExpandableList?.visibility = VISIBLE
         //put the data in
         adapter.setStandings(groupStandings)
         if(firstOpen) {
             firstOpen = false
-            for (i in 0 until adapter.groupCount) teamsExpandableList.expandGroup(i)
+            for (i in 0 until adapter.groupCount) teamsExpandableList?.expandGroup(i)
         }
     }
     override fun setMetaPoints(metaPoints: HashMap<String, Int>) { adapter.setMetaPoints(metaPoints) }

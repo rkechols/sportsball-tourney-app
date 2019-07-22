@@ -91,49 +91,49 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
     override fun setMatch(match: Match) {
         //fill in total points
         this.match = match
-        scoreTeamA.text = match.scoreTeamA.toString()
-        scoreTeamB.text = match.scoreTeamB.toString()
+        scoreTeamA?.text = match.scoreTeamA.toString()
+        scoreTeamB?.text = match.scoreTeamB.toString()
         //enable or disable the "finalize results" button depending on scores
-        finalizeResultsButton.isEnabled = (tieAllowed || match.scoreTeamA != match.scoreTeamB)
+        finalizeResultsButton?.isEnabled = (tieAllowed || match.scoreTeamA != match.scoreTeamB)
         //if there are no goals, hide the view that would hold them and show the no goals message
         if(match.getGoalsTeamA().isEmpty() && match.getGoalsTeamB().isEmpty()) {
-            pointsDetails.visibility = GONE
-            emptyView.visibility = VISIBLE
+            pointsDetails?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
         else {
-            pointsDetails.visibility = VISIBLE
-            emptyView.visibility = GONE
+            pointsDetails?.visibility = VISIBLE
+            emptyView?.visibility = GONE
         }
         //if the match is finished, hide the buttons to add or finish results
-        if(!authorizedManager || match.finished) resultButtonBar.visibility = GONE
-        else resultButtonBar.visibility = VISIBLE
+        if(!authorizedManager || match.finished) resultButtonBar?.visibility = GONE
+        else resultButtonBar?.visibility = VISIBLE
     }
 
     override fun setTeams(teamA: Team?, teamB: Team?) {
         //fill in team names
-        nameTeamA.text = teamA?.name
-        nameTeamB.text = teamB?.name
+        nameTeamA?.text = teamA?.name
+        nameTeamB?.text = teamB?.name
     }
 
     override fun setPlayers(players: Map<String, Player>) {
         if(pointsTeamA == null || pointsTeamB == null) return
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(players.isEmpty()) {
-            pointDetailsScroll.visibility = GONE
-            emptyView.visibility = VISIBLE
+            pointDetailsScroll?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
-        else pointDetailsScroll.visibility = VISIBLE
+        else pointDetailsScroll?.visibility = VISIBLE
         //fill in individual points (since we now have data on which players scored them)
-        pointsTeamA.removeAllViews()
-        pointsTeamB.removeAllViews()
+        pointsTeamA?.removeAllViews()
+        pointsTeamB?.removeAllViews()
         for (goal in match.getGoalsTeamA()) {
-            pointsTeamA.addView(makeGoalView(goal, players))
+            pointsTeamA?.addView(makeGoalView(goal, players))
         }
         for (goal in match.getGoalsTeamB()) {
-            pointsTeamB.addView(makeGoalView(goal, players))
+            pointsTeamB?.addView(makeGoalView(goal, players))
         }
-        pointDetailsScroll.post {
+        pointDetailsScroll?.post {
             val maxHeight = (getScreenHeight() * 2) / 3
             val currentHeight = pointDetailsScroll.height
             if(currentHeight > maxHeight) {

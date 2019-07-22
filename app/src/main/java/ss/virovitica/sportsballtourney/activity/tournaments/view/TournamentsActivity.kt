@@ -69,12 +69,12 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
 
     override fun setTournaments(tournaments: List<Tournament>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(tournaments.isEmpty()) {
-            tournamentRecycler.visibility = GONE
-            emptyView.visibility = VISIBLE
+            tournamentRecycler?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
-        else tournamentRecycler.visibility = VISIBLE
+        else tournamentRecycler?.visibility = VISIBLE
         //put the data in
         adapter.setTournaments(tournaments)
     }

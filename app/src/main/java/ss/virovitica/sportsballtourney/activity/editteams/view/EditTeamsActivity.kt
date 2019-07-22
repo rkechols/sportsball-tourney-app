@@ -66,13 +66,13 @@ class EditTeamsActivity: AppCompatActivity(), IEditTeamsView, ToolbarManager, Te
 
     override fun setTeams(teams: List<Team>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(teams.isEmpty()) {
-            simpleRecycler.visibility = GONE
-            emptyView.visibility = VISIBLE
-            emptyViewText.text = getString(R.string.no_teams)
+            simpleRecycler?.visibility = GONE
+            emptyView?.visibility = VISIBLE
+            emptyViewText?.text = getString(R.string.no_teams)
         }
-        else simpleRecycler.visibility = VISIBLE
+        else simpleRecycler?.visibility = VISIBLE
         //put the data in
         adapter.setTeams(teams)
     }

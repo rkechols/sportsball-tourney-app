@@ -95,17 +95,17 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     //***IMainView***//
 
     override fun setToolbarTitle(title: String) {
-        mainToolbar.title = title
+        mainToolbar?.title = title
     }
 
     override fun goToFirstTab() { //switch to the first fragment
         if(presenter.getTournament()?.started == true) {
-            navView.setCheckedItem(R.id.nav_matches)
-            navView.menu.performIdentifierAction(R.id.nav_matches, 0)
+            navView?.setCheckedItem(R.id.nav_matches)
+            navView?.menu?.performIdentifierAction(R.id.nav_matches, 0)
         }
         else {
-            navView.setCheckedItem(R.id.nav_tourney_details)
-            navView.menu.performIdentifierAction(R.id.nav_tourney_details, 0)
+            navView?.setCheckedItem(R.id.nav_tourney_details)
+            navView?.menu?.performIdentifierAction(R.id.nav_tourney_details, 0)
         }
     }
 

@@ -22,7 +22,7 @@ class EditPlayersPresenter(private val view: IEditPlayersView, private val datab
 
     //functions
 
-    //***ILiveDatabase.Listener***//
+    //***IEditPlayersPresenter***//
 
     override fun fetchTeam(teamID: String) {
         database.getTeam(this, teamID)

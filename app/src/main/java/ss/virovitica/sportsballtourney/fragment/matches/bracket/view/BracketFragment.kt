@@ -73,12 +73,12 @@ class BracketFragment: Fragment(), IBracketView {
 
     override fun setMatches(matches: List<Match>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(matches.isEmpty()) {
-            bracketMatchesExpandableList.visibility = GONE
-            emptyView.visibility = VISIBLE
+            bracketMatchesExpandableList?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
-        else bracketMatchesExpandableList.visibility = VISIBLE
+        else bracketMatchesExpandableList?.visibility = VISIBLE
         //put the data in
         adapter.setMatches(matches)
         if(firstOpen) {
@@ -87,7 +87,7 @@ class BracketFragment: Fragment(), IBracketView {
                 val level = adapter.getGroup(i)
                 if(level.isEmpty()) continue //if a level is empty, leave it collapsed
                 //if it's the final or an unfinished level, expand it
-                if(i == adapter.groupCount-1 || !adapter.isLevelFinished(i)) bracketMatchesExpandableList.expandGroup(i)
+                if(i == adapter.groupCount-1 || !adapter.isLevelFinished(i)) bracketMatchesExpandableList?.expandGroup(i)
             }
         }
     }

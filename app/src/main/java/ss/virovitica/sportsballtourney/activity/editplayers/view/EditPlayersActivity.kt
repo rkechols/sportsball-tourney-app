@@ -73,13 +73,13 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
 
     override fun setPlayers(players: List<Player>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(players.isEmpty()) {
-            simpleRecycler.visibility = GONE
-            emptyView.visibility = VISIBLE
-            emptyViewText.text = getString(R.string.no_players)
+            simpleRecycler?.visibility = GONE
+            emptyView?.visibility = VISIBLE
+            emptyViewText?.text = getString(R.string.no_players)
         }
-        else simpleRecycler.visibility = VISIBLE
+        else simpleRecycler?.visibility = VISIBLE
         //put the data in
         adapter.setPlayers(players)
     }

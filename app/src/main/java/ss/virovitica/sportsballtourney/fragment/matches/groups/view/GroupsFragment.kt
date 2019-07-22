@@ -76,18 +76,18 @@ class GroupsFragment: Fragment(), IGroupsView {
     override fun setTeams(teams: List<Team>) { adapter.setTeams(teams) }
     override fun setMatches(matches: List<Match>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(matches.isEmpty()) {
-            groupMatchesExpandableList.visibility = GONE
-            emptyView.visibility = VISIBLE
+            groupMatchesExpandableList?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
-        else groupMatchesExpandableList.visibility = VISIBLE
+        else groupMatchesExpandableList?.visibility = VISIBLE
         //put the data in
         adapter.setMatches(matches)
         if(firstOpen) {
             firstOpen = false
             for (i in 0 until adapter.groupCount) {
-                if(!adapter.getGroup(i).finished) groupMatchesExpandableList.expandGroup(i)
+                if(!adapter.getGroup(i).finished) groupMatchesExpandableList?.expandGroup(i)
             }
         }
     }

@@ -24,7 +24,7 @@ class EditTeamsPresenter(private val view: IEditTeamsView, private val database:
 
     //functions
 
-    //***ILiveDatabase.Listener***//
+    //***IEditTeamsPresenter***//
 
     override fun fetchTournament(tournamentID: String) {
         database.getTournament(this, tournamentID)

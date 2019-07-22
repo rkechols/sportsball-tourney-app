@@ -66,24 +66,24 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
 
     override fun setPlayers(players: List<Player>) {
         //hide the loading bar and show the list
-        progressView.visibility = GONE
+        progressView?.visibility = GONE
         if(players.isEmpty()) {
-            simpleRecycler.visibility = GONE
-            emptyView.visibility = VISIBLE
+            simpleRecycler?.visibility = GONE
+            emptyView?.visibility = VISIBLE
         }
-        else simpleRecycler.visibility = VISIBLE
+        else simpleRecycler?.visibility = VISIBLE
         //put the data in
         adapter.setPlayers(players)
     }
 
     override fun setTeamStats(forPoints: Int, againstPoints: Int) {
-        pointsForText.text = forPoints.toString()
-        pointsAgainstText.text = againstPoints.toString()
+        pointsForText?.text = forPoints.toString()
+        pointsAgainstText?.text = againstPoints.toString()
         val difference = forPoints - againstPoints
-        pointsDifferenceText.text =
+        pointsDifferenceText?.text =
             if(difference > 0) "+$difference"
             else difference.toString()
     }
 
-    override fun setMetaPoints(metaPoints: Int) { groupPointsText.text = metaPoints.toString() }
+    override fun setMetaPoints(metaPoints: Int) { groupPointsText?.text = metaPoints.toString() }
 }
