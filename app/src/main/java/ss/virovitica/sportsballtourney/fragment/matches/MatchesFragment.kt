@@ -32,7 +32,7 @@ class MatchesFragment: Fragment() {
     private fun selectGroupsTab() {
         if(groupsShown) return
         groupsShown = true
-        tintViewDrawable(groupsNavigation, R.color.colorPrimaryDark)
+        tintViewDrawable(groupsNavigation, R.color.colorSecondaryDark)
         tintViewDrawable(bracketNavigation, R.color.colorWhite)
         switchToFragment(activity!!.supportFragmentManager, R.id.innerFragmentHolder, groupsFragment)
     }
@@ -41,7 +41,7 @@ class MatchesFragment: Fragment() {
         if(!groupsShown) return
         groupsShown = false
         tintViewDrawable(groupsNavigation, R.color.colorWhite)
-        tintViewDrawable(bracketNavigation, R.color.colorPrimaryDark)
+        tintViewDrawable(bracketNavigation, R.color.colorSecondaryDark)
         switchToFragment(activity!!.supportFragmentManager, R.id.innerFragmentHolder, bracketFragment)
     }
 

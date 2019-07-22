@@ -32,7 +32,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/center_line"
             app:layout_constraintTop_toBottomOf="@id/nameTeamA"
-            android:background="@color/colorPrimaryDark"
+            android:background="@color/colorSecondaryDark"
             android:id="@+id/team_a_underline"/>
 
     <TextView
@@ -61,7 +61,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/center_line"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:background="@color/colorPrimaryDark"
+            android:background="@color/colorSecondaryDark"
             android:id="@+id/team_b_underline"/>
 
     <View
@@ -72,7 +72,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/team_a_underline"
             app:layout_constraintBottom_toBottomOf="@id/team_b_underline"
-            android:background="@color/colorPrimaryDark"
+            android:background="@color/colorSecondaryDark"
             android:id="@+id/center_line"/>
 
     <TextView
@@ -94,7 +94,7 @@
             app:layout_constraintStart_toEndOf="@id/center_line"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/victorName"
-            android:background="@color/colorPrimaryDark"
+            android:background="@color/colorSecondaryDark"
             android:id="@+id/victor_underline"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

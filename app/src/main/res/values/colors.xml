@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#2196F3</color>
-    <color name="colorPrimaryDark">#673AB7</color>
+    <color name="colorPrimaryDark">#1B74FA</color>
+    <color name="colorPrimaryLight">#21C2F3</color>
+    <color name="colorSecondaryDark">#673AB7</color>
     <color name="colorAccent">#67C400</color>
     <color name="colorWhite">#FFFFFF</color>
     <color name="colorLightRed">#40FFA0A0</color>

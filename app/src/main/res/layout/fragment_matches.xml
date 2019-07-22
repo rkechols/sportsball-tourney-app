@@ -35,8 +35,7 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:text="@string/groups"
                 android:textColor="@color/colorWhite"
-                android:drawableTop="@mipmap/ic_groups"
-                android:drawableTint="@color/colorWhite"
+                android:drawableTop="@mipmap/ic_groups_small"
                 android:id="@+id/groupsNavigation"/>
 
         <View
@@ -56,8 +55,7 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:text="@string/bracket"
                 android:textColor="@color/colorWhite"
-                android:drawableTop="@mipmap/ic_bracket"
-                android:drawableTint="@color/colorWhite"
+                android:drawableTop="@mipmap/ic_bracket_small"
                 android:id="@+id/bracketNavigation"/>
 
     </RelativeLayout>
