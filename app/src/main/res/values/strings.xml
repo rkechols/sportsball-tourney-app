@@ -1,11 +1,10 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Sportsball Tourney</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
     <string name="nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Navigation header</string>
-    <string name="action_settings">Settings</string>
     <string name="unknown_option">Error: unknown option</string>
     <string name="please_login">Error: please login</string>
     <string name="database_error">Error: could not reach server</string>
@@ -26,7 +25,7 @@
     <string name="cancel">Cancel</string>
     <string name="logout">Log out</string>
     <string name="logout_confirm_message">Are you sure you want to log out?</string>
-    <string name="logged_out">Logged out</string>
+    <string name="logged_out" tools:keep="@string/logged_out">Logged out</string>
 
     <string name="all_tournaments">All Tournaments</string>
     <string name="new_tournament">New tournament</string>
@@ -53,7 +52,6 @@
     <string name="relinquish_privileges">Relinquish Privileges</string>
     <string name="relinquish_privileges_confirmation">Are you sure you want to remove yourself from the list of managing users and relinquish privileges to manage this tournament?</string>
     <string name="remove_me">Remove Me</string>
-    <string name="request_to_be_a_manager">Request to be a manager</string>
     <string name="no_teams">No Teams</string>
     <string name="edit_teams">Edit Teams</string>
     <string name="insufficient_teams">Not enough teams to start tournament</string>

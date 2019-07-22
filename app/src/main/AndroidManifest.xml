@@ -7,9 +7,9 @@
             tools:ignore="GoogleAppIndexingWarning"
             android:allowBackup="true"
             android:fullBackupContent="true"
-            android:icon="@drawable/ic_sportsball"
+            android:icon="@mipmap/ic_sportsball"
             android:label="@string/app_name"
-            android:roundIcon="@drawable/ic_sportsball"
+            android:roundIcon="@mipmap/ic_sportsball"
             android:supportsRtl="true"
             android:name=".SportsballApplication"
             android:theme="@style/AppTheme">

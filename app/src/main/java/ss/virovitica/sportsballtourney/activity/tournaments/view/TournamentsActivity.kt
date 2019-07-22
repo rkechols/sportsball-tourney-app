@@ -2,7 +2,6 @@ package ss.virovitica.sportsballtourney.activity.tournaments.view
 
 import android.content.Context
 import android.os.Bundle
-import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AppCompatActivity
@@ -30,7 +29,7 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
     //members
     override val ctx: Context
         get() = this
-    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
+    override val toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: ITournamentsPresenter by inject { parametersOf(this) }
     override val context: Context
         get() = this

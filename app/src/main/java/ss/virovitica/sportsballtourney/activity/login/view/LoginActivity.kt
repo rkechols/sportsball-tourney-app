@@ -23,7 +23,7 @@ class LoginActivity: AppCompatActivity(), ILoginView, ToolbarManager {
     //members
     override val ctx: Context
         get() = this
-    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
+    override val toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: ILoginPresenter by inject { parametersOf(this) }
 
     //functions

@@ -2,7 +2,6 @@ package ss.virovitica.sportsballtourney.activity.editplayers.view
 
 import android.content.Context
 import android.os.Bundle
-import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AppCompatActivity
@@ -12,7 +11,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import kotlinx.android.synthetic.main.activity_simple_recycler.*
 import kotlinx.android.synthetic.main.activity_simple_recycler.emptyView
 import kotlinx.android.synthetic.main.activity_simple_recycler.progressView
-import kotlinx.android.synthetic.main.activity_tournaments.*
 import org.jetbrains.anko.find
 import org.jetbrains.anko.toast
 import org.koin.android.ext.android.inject
@@ -34,7 +32,7 @@ class EditPlayersActivity: AppCompatActivity(), IEditPlayersView, ToolbarManager
     //members
     override val ctx: Context
         get() = this
-    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
+    override val toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: IEditPlayersPresenter by inject { parametersOf(this) }
     private lateinit var adapter: EditPlayerRecyclerAdapter
     private var isOwner = false

@@ -2,7 +2,6 @@ package ss.virovitica.sportsballtourney.activity.team.view
 
 import android.content.Context
 import android.os.Bundle
-import android.view.View
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AppCompatActivity
@@ -30,7 +29,7 @@ class TeamActivity: AppCompatActivity(), ITeamView, ToolbarManager {
     //members
     override val ctx: Context
         get() = this
-    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
+    override val toolbar by lazy { find<Toolbar>(R.id.mainToolbar) }
     private val presenter: ITeamPresenter by inject{ parametersOf(this) }
     private val adapter = PlayerDetailRecyclerAdapter()
 
