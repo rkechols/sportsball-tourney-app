@@ -11,7 +11,7 @@
     <string name="team_not_found">Napaka: ekipa ni najdena</string>
     <string name="player_not_found">Napaka: igralec ni najden</string>
     <string name="match_not_found">Napaka: tekma ni najdena</string>
-    <string name="no_tournament">Napaka: izbranega turnira ni</string>
+    <string name="no_tournament">Napaka: izbranega turnirja ni</string>
     <string name="unauthorized_action">Napaka: nepooblaščeno dejanje</string>
     <string name="empty_field">Prosim vas da izpolnite vsa zahtevana polja</string>
 
@@ -25,9 +25,9 @@
     <string name="logout_confirm_message">Ali ste prepričani da se želite odjaviti?</string>
     <string name="logged_out" tools:keep="@string/logged_out">Odjavljeni</string>
 
-    <string name="all_tournaments">Vsi turniri</string>
+    <string name="all_tournaments">Vsi turnirji</string>
     <string name="new_tournament">Nov turnir</string>
-    <string name="tournament_name">Naslov turnira</string>
+    <string name="tournament_name">Naslov turnirja</string>
     <string name="search">Iskanje:</string>
     <string name="clear_search_query">Izbriši poizvedbo za iskanje</string>
     <string name="not_started">se še ni začel</string>
@@ -50,7 +50,7 @@
     <string name="edit_users">Upravljaj uporabnike</string>
     <string name="select_managing_users">Izberi upravljačke uporabnike</string>
     <string name="relinquish_privileges">Opusti povlastice</string>
-    <string name="relinquish_privileges_confirmation">Ali ste prepričani da želite odstraniti sebe s seznama upravljačkih uporabnikov in opustiti privilegije upravljanja tega turnira?</string>
+    <string name="relinquish_privileges_confirmation">Ali ste prepričani da želite odstraniti sebe s seznama upravljačkih uporabnikov in opustiti privilegije upravljanja tega turnirja?</string>
     <string name="remove_me">Odstrani me</string>
     <string name="no_teams">Ekip ni</string>
     <string name="edit_teams">Upravljaj ekipe</string>
@@ -104,7 +104,7 @@
     <string name="final_word">Finale</string>
     <string name="points_difference">Razlika v golih</string>
 
-    <string name="no_tournaments">Turnira ni</string>
+    <string name="no_tournaments">Turnirjev ni</string>
     <string name="tournament_not_yet_started">Turnir ni još začeo</string>
     <string name="bracket_not_yet_started">Oklepaj ni još začeo</string>
     <string name="no_players">Igralcev ni</string>
