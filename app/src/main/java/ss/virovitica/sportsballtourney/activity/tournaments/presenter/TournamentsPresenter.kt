@@ -11,6 +11,7 @@ import ss.virovitica.sportsballtourney.model.Tournament
 import ss.virovitica.sportsballtourney.utility.detail
 import ss.virovitica.sportsballtourney.utility.safeDisplayName
 import java.util.*
+import kotlin.collections.ArrayList
 
 class TournamentsPresenter(private val view: ITournamentsView, private val database: ILiveDatabase, private val auth: FirebaseAuth):
     ITournamentsPresenter, ILiveDatabase.Listener {
@@ -19,6 +20,7 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
     override val loggedIn
         get() = (auth.currentUser != null)
     private val databaseListeners: MutableList<ValueEventListener> = LinkedList()
+    private var tournaments: List<Tournament> = ArrayList()
 
     //functions
 
@@ -28,10 +30,23 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
         database.getAllTournaments(this)
     }
 
+    override fun filterTournaments(query: String) {
+        if(query == "") { //no query, show all
+            view.setTournaments(tournaments)
+            return
+        }
+        //find tournaments that have the query in their name
+        val filteredTournaments: MutableList<Tournament> = ArrayList()
+        for(tournament in tournaments) {
+            if(tournament.name.contains(query, true)) filteredTournaments.add(tournament)
+        }
+        view.setTournaments(filteredTournaments)
+    }
+
     override fun makeTournament(tourneyName: String) {
         val user = auth.currentUser
         if(user == null) {
-            Log.e("TournamentsPresenter", "Unauthorized tournament creation")
+            Log.e("TournamentsPresenter", "Unauthorized tournament creation attempt")
             view.ctx.toast(R.string.please_login)
             return
         }
@@ -51,6 +66,7 @@ class TournamentsPresenter(private val view: ITournamentsView, private val datab
 
     override fun tournamentsAllUpdate(tournaments: List<Tournament>, listener: ValueEventListener) {
         if(!databaseListeners.contains(listener)) databaseListeners.add(listener)
+        this.tournaments = tournaments
         view.setTournaments(tournaments)
     }
 

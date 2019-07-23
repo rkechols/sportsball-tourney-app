@@ -2,6 +2,8 @@ package ss.virovitica.sportsballtourney.activity.tournaments.view
 
 import android.content.Context
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View.GONE
 import android.view.View.VISIBLE
 import androidx.appcompat.app.AppCompatActivity
@@ -53,6 +55,18 @@ class TournamentsActivity: AppCompatActivity(), ITournamentsView, LogoutDialog.L
         tournamentRecycler.layoutManager = LinearLayoutManager(this)
         tournamentRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         tournamentRecycler.adapter = adapter
+        //set up the search bar
+        searchQueryInput.addTextChangedListener(object: TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                if(s != null) presenter.filterTournaments(s.toString())
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+        //set up the clear query button
+        clearButton.setOnClickListener {
+            searchQueryInput.text.clear()
+        }
         //pull tournaments from the database
         presenter.fetchTournaments()
     }

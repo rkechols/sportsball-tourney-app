@@ -30,6 +30,8 @@
     <string name="all_tournaments">All Tournaments</string>
     <string name="new_tournament">New tournament</string>
     <string name="tournament_name">Tournament name</string>
+    <string name="search">Search:</string>
+    <string name="clear_search_query">Clear Search Query</string>
     <string name="not_started">not yet started</string>
     <string name="in_progress">in progress</string>
     <string name="finished">finished</string>
