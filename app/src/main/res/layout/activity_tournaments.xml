@@ -41,7 +41,6 @@
         <ImageButton
                 android:layout_width="@dimen/clear_button_size"
                 android:layout_height="@dimen/clear_button_size"
-                android:padding="@dimen/gap_small"
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentRight="true"
                 android:layout_centerVertical="true"
