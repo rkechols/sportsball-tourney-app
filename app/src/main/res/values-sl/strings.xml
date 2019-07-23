@@ -1,0 +1,114 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Turnir športožoge</string>
+    <string name="navigation_drawer_open">Odpri predal navigacije</string>
+    <string name="navigation_drawer_close">Zapri predal navigacije</string>
+    <string name="nav_header_desc">Ikon aplikacije</string>
+    <string name="unknown_option">Napaka: neznana opcija</string>
+    <string name="please_login">Napaka: vpišite se, prosim</string>
+    <string name="database_error">Napaka: komunikacija s serverjem ni uspela</string>
+    <string name="user_not_found">Napaka: uporabnik ni najden</string>
+    <string name="tournament_not_found">Napaka: turnir ni najden</string>
+    <string name="team_not_found">Napaka: ekipa ni najdena</string>
+    <string name="player_not_found">Napaka: igralec ni najden</string>
+    <string name="match_not_found">Napaka: tekma ni najdena</string>
+    <string name="no_tournament">Napaka: izbranega turnira ni</string>
+    <string name="unauthorized_action">Napaka: nepooblaščeno dejanje</string>
+    <string name="empty_field">Prosim vas da izpolnite vsa zahtevana polja</string>
+
+    <string name="login">Vpiši se</string>
+    <string name="continue_as_guest">Nadaljevaj kot gost</string>
+    <string name="guest">Gost</string>
+    <string name="ok">OK</string>
+    <string name="save">Shrani</string>
+    <string name="cancel">Odnehaj</string>
+    <string name="logout">Odjavi se</string>
+    <string name="logout_confirm_message">Ali ste prepričani da se želite odjaviti?</string>
+    <string name="logged_out" tools:keep="@string/logged_out">Odjavljeni</string>
+
+    <string name="all_tournaments">Vsi turniri</string>
+    <string name="new_tournament">Nov turnir</string>
+    <string name="tournament_name">Naslov turnira</string>
+    <string name="search">Iskanje:</string>
+    <string name="clear_search_query">Izbriši poizvedbo za iskanje</string>
+    <string name="not_started">se še ni začel</string>
+    <string name="in_progress">v teku</string>
+    <string name="finished">končal</string>
+    <string name="teams">Ekipe</string>
+    <string name="team_standings">Razvrstitev ekip</string>
+    <string name="matches">Tekme</string>
+    <string name="manage_tournament">Upravljaj turnir</string>
+
+    <string name="delete_tournament">Izbriši turnir</string>
+    <string name="delete_tournament_confirm_message">Ali ste prepričani da želite izbrisati turnir?</string>
+    <string name="delete">Izbriši</string>
+    <string name="start_tournament">Začni turnir</string>
+    <string name="start_tournament_confirm_message">Ali ste prepričani da želite začeti turnir?</string>
+    <string name="start">Začni</string>
+    <string name="start_failed">Turnir ni uspel začeti</string>
+    <string name="managing_users">Upravljački uporabniki</string>
+    <string name="no_managers">Upravljačkih uporabnikov ni</string>
+    <string name="edit_users">Upravljaj uporabnike</string>
+    <string name="select_managing_users">Izberi upravljačke uporabnike</string>
+    <string name="relinquish_privileges">Opusti povlastice</string>
+    <string name="relinquish_privileges_confirmation">Ali ste prepričani da želite odstraniti sebe s seznama upravljačkih uporabnikov in opustiti privilegije upravljanja tega turnira?</string>
+    <string name="remove_me">Odstrani me</string>
+    <string name="no_teams">Ekip ni</string>
+    <string name="edit_teams">Upravljaj ekipe</string>
+    <string name="insufficient_teams">Dosti ekip ni da se turnir začne</string>
+
+    <string name="new_team">Nova ekipa</string>
+    <string name="edit_team">Upravljaj ekipo</string>
+    <string name="team_name">Ime ekipe</string>
+    <string name="tournament_full">Turnir je poln</string>
+    <string name="team_add_failed">Ekipa se ni uspela dodati</string>
+    <string name="player_add_failed">Igrač se ni uspel dodati</string>
+    <string name="team_full">Ekipa je polna</string>
+    <string name="generic_number">št.%1$d</string>
+    <string name="new_player">Nov igralec</string>
+    <string name="edit_player">Upravljaj igralca</string>
+    <string name="player_name">Ime igralca</string>
+    <string name="player_number_optional">Številka dresa (nepotrebna)</string>
+    <string name="groups">Skupine</string>
+    <string name="bracket">Oklepaj</string>
+    <string name="generic_group_name">%1$d. skupina</string>
+    <string name="generic_player">%2$s, št.%1$d</string>
+
+    <string name="add_results">Dodaj rezultate</string>
+    <string name="finalize_results">Dokončaj rezultate</string>
+    <string name="finalize_results_confirmation">Ali ste prepričani da želite dokončati rezultate te tekme? Ne morete poništiti tega dejanja.</string>
+    <string name="finalize">Dokončaj</string>
+    <string name="scoring_team">Zadela ekipa:</string>
+    <string name="scoring_player">Zadel igralec:</string>
+    <string name="time">Čas:</string>
+    <string name="goal_time_hint">Koliko minut</string>
+    <string name="invalid_time">Vnesen neveljaven čas</string>
+    <string name="points">Točke:</string>
+    <string name="goal_value_hint">Koliko točk</string>
+    <string name="player">Igrač:</string>
+    <plurals name="generic_minutes_number">
+        <item quantity="one">%1$d minuta</item>
+        <item quantity="two">%1$d minuti</item>
+        <item quantity="few">%1$d minute</item>
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+
+    <string name="group_points">Skupinske točke</string>
+    <string name="points_for">Zadete točke</string>
+    <string name="points_against">Prejete točke</string>
+    <string name="number_of_goals">Število golov:</string>
+    <string name="number_of_points">Število točk</string>
+    <string name="average_points_per_goal">Povprečne točke po golu:</string>
+
+    <string name="quarter_finals">Četvrtfinale</string>
+    <string name="semi_finals">Polfinale</string>
+    <string name="final_word">Finale</string>
+    <string name="points_difference">Razlika v golih</string>
+
+    <string name="no_tournaments">Turnira ni</string>
+    <string name="tournament_not_yet_started">Turnir ni još začeo</string>
+    <string name="bracket_not_yet_started">Oklepaj ni još začeo</string>
+    <string name="no_players">Igralcev ni</string>
+    <string name="no_users">Uporabnikov ni</string>
+    <string name="no_points_scored">Zadetih točk ni</string>
+    <string name="no_standings_yet">Poretka še ni</string>
+</resources>
