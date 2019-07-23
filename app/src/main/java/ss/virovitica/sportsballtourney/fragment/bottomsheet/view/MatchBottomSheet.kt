@@ -54,7 +54,7 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
                 if(scoringPlayer.number != null) getString(R.string.generic_player, scoringPlayer.number, scoringPlayer.name)
                 else scoringPlayer.name
         }
-        else goalView.goalPlayerText.text = goal.scoringPlayerName
+        else goalView.playerLayout.visibility = GONE
         goalView.goalTimeText.text = ctx.resources.getQuantityString(R.plurals.generic_minutes_number, goal.time, goal.time)
         return goalView
     }
@@ -119,11 +119,7 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
         if(pointsTeamA == null || pointsTeamB == null) return
         //hide the loading bar and show the list
         progressView?.visibility = GONE
-        if(players.isEmpty()) {
-            pointDetailsScroll?.visibility = GONE
-            emptyView?.visibility = VISIBLE
-        }
-        else pointDetailsScroll?.visibility = VISIBLE
+        pointDetailsScroll?.visibility = VISIBLE
         //fill in individual points (since we now have data on which players scored them)
         pointsTeamA?.removeAllViews()
         pointsTeamB?.removeAllViews()
@@ -146,7 +142,9 @@ class MatchBottomSheet(private val matchID: String, private val tieAllowed: Bool
 
     //***AddGoalDialog.Listener***//
 
-    override fun onSaveGoal(goal: Goal, byTeamA: Boolean) { presenter.addGoal(goal, byTeamA)}
+    override fun onSaveGoal(goal: Goal, byTeamA: Boolean) {
+        presenter.addGoal(goal, byTeamA)
+    }
 
     //***FinalizeResultsDialog.Listener***//
 
