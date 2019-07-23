@@ -4,7 +4,7 @@
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Android Studio</string>
     <string name="nav_header_subtitle">android.studio@android.com</string>
-    <string name="nav_header_desc">Navigation header</string>
+    <string name="nav_header_desc">App icon</string>
     <string name="unknown_option">Error: unknown option</string>
     <string name="please_login">Error: please login</string>
     <string name="database_error">Error: could not reach server</string>
@@ -20,6 +20,7 @@
 
     <string name="login">Login</string>
     <string name="continue_as_guest">Continue as guest</string>
+    <string name="guest">Guest</string>
     <string name="ok">OK</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>

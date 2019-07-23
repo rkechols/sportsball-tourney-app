@@ -9,6 +9,8 @@ import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 import androidx.appcompat.app.AppCompatActivity
 import android.view.Menu
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import androidx.fragment.app.FragmentManager
 import com.firebase.ui.auth.AuthUI
 import com.google.firebase.auth.FirebaseAuth
@@ -110,8 +112,13 @@ class MainActivity : AppCompatActivity(), IMainView, NavigationView.OnNavigation
     }
 
     override fun setUserDetails(user: User) {
-        navView.getHeaderView(0).usernameText.text = user.name
+        navView.getHeaderView(0).usernameText.text =
+            if(user.name == User.ANONYMOUS) getString(R.string.guest)
+            else user.name
         navView.getHeaderView(0).usernameDetailText.text = user.detail
+        navView.getHeaderView(0).usernameDetailText.visibility =
+            if(user.detail == "") GONE
+            else VISIBLE
     }
 
     override fun notifyOfDelete() {

@@ -23,6 +23,7 @@
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/nav_header_vertical_spacing"
             android:text="@string/nav_header_title"
+            android:textSize="@dimen/text_normal"
             android:id="@+id/usernameText"
             android:textAppearance="@style/TextAppearance.AppCompat.Body1"/>
 
@@ -30,6 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nav_header_subtitle"
+            android:textSize="@dimen/text_small"
             android:id="@+id/usernameDetailText"/>
 
 </LinearLayout>
