@@ -7,6 +7,8 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.view.View.GONE
+import android.view.View.VISIBLE
 import android.widget.AdapterView
 import androidx.fragment.app.DialogFragment
 import ss.virovitica.sportsballtourney.R
@@ -124,6 +126,15 @@ class AddGoalDialog(private val listener: Listener, private val teamA: Team, pri
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 scoringPlayerID = if(isTeamA) teamA.playerIDs[position] else teamB.playerIDs[position]
             }
+        }
+        //if there are no players on the selected team, hide the player selection (for aesthetics)
+        if(playerNamesArray.isEmpty()) {
+            dialogView.scoringPlayerLabel.visibility = GONE
+            dialogView.scoringPlayerSpinner.visibility = GONE
+        }
+        else {
+            dialogView.scoringPlayerLabel.visibility = VISIBLE
+            dialogView.scoringPlayerSpinner.visibility = VISIBLE
         }
     }
 }
