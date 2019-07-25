@@ -134,6 +134,14 @@ class FirebaseDao: ILiveDatabase {
                     for(teamID in tournament.teamIDs) {
                         deleteTeam(teamID)
                     }
+                    for(matchID in tournament.getBracketMatchIDs()) {
+                        deleteMatch(matchID)
+                    }
+                    for(group in tournament.getGroups()) {
+                        for(matchID in group.getMatchIDs()) {
+                            deleteMatch(matchID)
+                        }
+                    }
                 }
             }
             override fun onCancelled(e: DatabaseError) { logError(e) }
