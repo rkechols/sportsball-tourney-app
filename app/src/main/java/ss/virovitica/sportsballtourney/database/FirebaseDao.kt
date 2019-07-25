@@ -71,7 +71,10 @@ class FirebaseDao: ILiveDatabase {
                         listener.userUpdate(user, this)
                     } else error = true
                 }
-                if(error) listener.dataError(R.string.user_not_found)
+                if(error) {
+                    //listener.dataError(R.string.user_not_found)
+                    Log.i("FirebaseDao.getUser", "user requested but not found")
+                }
             }
         })
     }
@@ -114,7 +117,10 @@ class FirebaseDao: ILiveDatabase {
                         listener.tournamentUpdate(tournament, this)
                     } else error = true
                 }
-                if(error) listener.dataError(R.string.tournament_not_found)
+                if(error) {
+                    //listener.dataError(R.string.tournament_not_found)
+                    Log.i("FirebaseDao.getTourname", "tournament requested but not found")
+                }
             }
         })
     }
@@ -168,7 +174,10 @@ class FirebaseDao: ILiveDatabase {
                     }
                     if(error) teamMissing = true
                 }
-                if(teamMissing) listener.dataError(R.string.team_not_found)
+                if(teamMissing) {
+                    //listener.dataError(R.string.team_not_found)
+                    Log.i("FirebaseDao.getTeams", "team requested but not found")
+                }
                 listener.teamsUpdate(teams, this)
             }
         })
@@ -190,7 +199,10 @@ class FirebaseDao: ILiveDatabase {
                         listener.teamUpdate(team, this)
                     } else error = true
                 }
-                if(error) listener.dataError(R.string.team_not_found)
+                if(error) {
+                    //listener.dataError(R.string.team_not_found)
+                    Log.i("FirebaseDao.getTeam", "team requested but not found")
+                }
             }
         })
     }
@@ -244,7 +256,10 @@ class FirebaseDao: ILiveDatabase {
                     }
                     if(error) playerMissing = true
                 }
-                if(playerMissing) listener.dataError(R.string.player_not_found)
+                if(playerMissing) {
+                    //listener.dataError(R.string.player_not_found)
+                    Log.i("FirebaseDao.getPlayers", "player requested but not found")
+                }
                 listener.playersUpdate(players, this)
             }
         })
@@ -293,7 +308,10 @@ class FirebaseDao: ILiveDatabase {
                     }
                     if(error) matchMissing = true
                 }
-                if(matchMissing) listener.dataError(R.string.match_not_found)
+                if(matchMissing) {
+                    //listener.dataError(R.string.match_not_found)
+                    Log.i("FirebaseDao.getMatches", "match requested but not found")
+                }
                 listener.matchesUpdate(matches, this)
             }
         })
@@ -315,7 +333,10 @@ class FirebaseDao: ILiveDatabase {
                         listener.matchUpdate(match, this)
                     } else error = true
                 }
-                if(error) listener.dataError(R.string.match_not_found)
+                if(error) {
+                    //listener.dataError(R.string.match_not_found)
+                    Log.i("FirebaseDao.getMatch", "match requested but not found")
+                }
             }
         })
     }
