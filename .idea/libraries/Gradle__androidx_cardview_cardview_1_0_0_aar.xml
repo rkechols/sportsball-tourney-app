@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.cardview:cardview:1.0.0@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/1668157f16bb97d67add4822f7aa5849/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/1668157f16bb97d67add4822f7aa5849/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3df3d9c15b27bf40ef89de07a5f53b55/cardview-1.0.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/3df3d9c15b27bf40ef89de07a5f53b55/cardview-1.0.0/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

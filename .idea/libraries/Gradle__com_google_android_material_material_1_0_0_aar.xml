@@ -1,11 +1,11 @@
 <component name="libraryTable">
   <library name="Gradle: com.google.android.material:material:1.0.0@aar">
     <ANNOTATIONS>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/61b795960f9eb7d25c051a8a1ebb4ca7/annotations.zip!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/851eac55438b8268743b864f7a720d2a/material-1.0.0/annotations.zip!/" />
     </ANNOTATIONS>
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/61b795960f9eb7d25c051a8a1ebb4ca7/res" />
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/61b795960f9eb7d25c051a8a1ebb4ca7/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/851eac55438b8268743b864f7a720d2a/material-1.0.0/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/851eac55438b8268743b864f7a720d2a/material-1.0.0/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
